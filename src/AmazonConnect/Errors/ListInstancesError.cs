@@ -1,0 +1,73 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
+using System.Threading.Tasks;
+using AmazonConnect.Core.ErrorResponse;
+using AmazonConnect.Core.Models;
+using AmazonConnect.Models;
+
+namespace AmazonConnect.Errors;
+
+public sealed class ListInstancesError : ApiError
+{
+    private readonly Optional<InternalServiceException> _internalServiceExceptionValue;
+
+    private readonly Optional<InvalidRequestException> _invalidRequestExceptionValue;
+
+    private ListInstancesError(Optional<InternalServiceException> internalServiceExceptionValue,
+        Optional<InvalidRequestException> invalidRequestExceptionValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _internalServiceExceptionValue = internalServiceExceptionValue;
+        _invalidRequestExceptionValue = invalidRequestExceptionValue;
+    }
+
+    private static ListInstancesError AsInternalServiceException(InternalServiceException value) =>
+        new(Optional<InternalServiceException>.Some(value), default, default);
+
+    private static ListInstancesError AsInvalidRequestException(InvalidRequestException value) =>
+        new(default, Optional<InvalidRequestException>.Some(value), default);
+
+    private static ListInstancesError AsFallback(RawError value) =>
+        new(default, default, Optional<RawError>.Some(value));
+
+    public bool TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value) =>
+        _internalServiceExceptionValue.TryGetValue(out value);
+
+    public bool TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value) =>
+        _invalidRequestExceptionValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<InternalServiceException, TResult> onInternalServiceException,
+        Func<InvalidRequestException, TResult> onInvalidRequestException,
+        Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetInternalServiceException(out var internalServiceExceptionValue) => onInternalServiceException(
+                internalServiceExceptionValue),
+            _ when TryGetInvalidRequestException(out var invalidRequestExceptionValue) => onInvalidRequestException(
+                invalidRequestExceptionValue),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException($"{nameof(ListInstancesError)} holds no value.")
+        };
+
+    public void Match(Action<InternalServiceException> onInternalServiceException,
+        Action<InvalidRequestException> onInvalidRequestException,
+        Action<RawError> otherwise)
+    {
+        if (TryGetInternalServiceException(out var internalServiceExceptionValue)) onInternalServiceException(
+            internalServiceExceptionValue);
+        else if (TryGetInvalidRequestException(out var invalidRequestExceptionValue)) onInvalidRequestException(
+            invalidRequestExceptionValue);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException($"{nameof(ListInstancesError)} holds no value.");
+    }
+
+    private static Task<ListInstancesError> Create(FailedResponse response) =>
+        response.StatusCode switch
+        {
+            400 => response.Json<InvalidRequestException>().As(AsInvalidRequestException),
+            500 => response.Json<InternalServiceException>().As(AsInternalServiceException),
+            _ => response.RawBody().As(AsFallback)
+        };
+
+    internal static ApiErrorResponse<ListInstancesError> Response { get; } = new(Create);
+}
