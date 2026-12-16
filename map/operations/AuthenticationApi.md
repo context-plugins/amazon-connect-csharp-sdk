@@ -12,6 +12,7 @@ Accessor: `client.AuthenticationApi` · Source: `src/AmazonConnect/Api/Authentic
 - **Signature**: `GetFederationToken(GetFederationTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `GetFederationTokenResponse`
+- **Result**: `Task<ApiResult<GetFederationTokenResponse, GetFederationTokenError>> GetFederationTokenAsResult(GetFederationTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFederationTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.TestCases` · Source: `src/AmazonConnect/Api/TestCases.cs` · 
 - **Signature**: `CreateTestCase(CreateTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateTestCaseResponse`
+- **Result**: `Task<ApiResult<CreateTestCaseResponse, CreateTestCaseError>> CreateTestCaseAsResult(CreateTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTestCaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.TestCases` · Source: `src/AmazonConnect/Api/TestCases.cs` · 
 - **Signature**: `DeleteTestCase(DeleteTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `TestCaseId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteTestCaseError>> DeleteTestCaseAsResult(DeleteTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTestCaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.TestCases` · Source: `src/AmazonConnect/Api/TestCases.cs` · 
   - required: `InstanceId`, `TestCaseId`
 - **Query params (wire ← C#)**: `status` ← `Status`
 - **Returns**: `DescribeTestCaseResponse`
+- **Result**: `Task<ApiResult<DescribeTestCaseResponse, DescribeTestCaseError>> DescribeTestCaseAsResult(DescribeTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTestCaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +79,7 @@ Accessor: `client.TestCases` · Source: `src/AmazonConnect/Api/TestCases.cs` · 
 - **Signature**: `UpdateTestCase(UpdateTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `TestCaseId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateTestCaseError>> UpdateTestCaseAsResult(UpdateTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTestCaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

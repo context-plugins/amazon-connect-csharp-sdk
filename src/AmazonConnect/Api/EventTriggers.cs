@@ -57,6 +57,35 @@ public sealed class EventTriggers
             cancellationToken);
 
     /// <summary>
+    /// Create Event Trigger
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateEventTriggerResponse"/> of <see cref="CreateEventTriggerError"/> instance.</returns>
+    /// <remarks>
+    /// Creates an event trigger, which specifies the rules when to perform action based on customer's ingested data. Each event stream can be associated with only one integration in the same region and AWS account as the event stream.
+    /// </remarks>
+    public Task<ApiResult<CreateEventTriggerResponse, CreateEventTriggerError>> CreateEventTriggerAsResult(CreateEventTriggerRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Secondary("/domains/{DomainName}/event-triggers/{EventTriggerName}"),
+            [
+                new TemplateParam("DomainName", request.DomainName),
+                new TemplateParam("EventTriggerName", request.EventTriggerName),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateEventTriggerResponse>(),
+            CreateEventTriggerError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Event Trigger
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +100,35 @@ public sealed class EventTriggers
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Secondary("/domains/{DomainName}/event-triggers/{EventTriggerName}"),
+            [
+                new TemplateParam("DomainName", request.DomainName),
+                new TemplateParam("EventTriggerName", request.EventTriggerName),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteEventTriggerResponse>(),
+            DeleteEventTriggerError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Event Trigger
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteEventTriggerResponse"/> of <see cref="DeleteEventTriggerError"/> instance.</returns>
+    /// <remarks>
+    /// Disable and deletes the Event Trigger. You cannot delete an Event Trigger with an active Integration associated.
+    /// </remarks>
+    public Task<ApiResult<DeleteEventTriggerResponse, DeleteEventTriggerError>> DeleteEventTriggerAsResult(DeleteEventTriggerRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Secondary("/domains/{DomainName}/event-triggers/{EventTriggerName}"),
             [
                 new TemplateParam("DomainName", request.DomainName),
@@ -117,6 +175,35 @@ public sealed class EventTriggers
             cancellationToken);
 
     /// <summary>
+    /// Get Event Trigger
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetEventTriggerResponse"/> of <see cref="GetEventTriggerError"/> instance.</returns>
+    /// <remarks>
+    /// Get a specific Event Trigger from the domain.
+    /// </remarks>
+    public Task<ApiResult<GetEventTriggerResponse, GetEventTriggerError>> GetEventTriggerAsResult(GetEventTriggerRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Secondary("/domains/{DomainName}/event-triggers/{EventTriggerName}"),
+            [
+                new TemplateParam("DomainName", request.DomainName),
+                new TemplateParam("EventTriggerName", request.EventTriggerName),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetEventTriggerResponse>(),
+            GetEventTriggerError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Event Triggers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -144,6 +231,32 @@ public sealed class EventTriggers
             cancellationToken);
 
     /// <summary>
+    /// List Event Triggers
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListEventTriggersResponse"/> of <see cref="ListEventTriggersError"/> instance.</returns>
+    /// <remarks>
+    /// List all Event Triggers under a domain.
+    /// </remarks>
+    public Task<ApiResult<ListEventTriggersResponse, ListEventTriggersError>> ListEventTriggersAsResult(ListEventTriggersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Secondary("/domains/{DomainName}/event-triggers"),
+            [new TemplateParam("DomainName", request.DomainName)],
+            [new Param("next-token", request.NextToken), new Param("max-results", request.MaxResults)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListEventTriggersResponse>(),
+            ListEventTriggersError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Event Trigger
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -158,6 +271,35 @@ public sealed class EventTriggers
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Secondary("/domains/{DomainName}/event-triggers/{EventTriggerName}"),
+            [
+                new TemplateParam("DomainName", request.DomainName),
+                new TemplateParam("EventTriggerName", request.EventTriggerName),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateEventTriggerResponse>(),
+            UpdateEventTriggerError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Event Trigger
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateEventTriggerResponse"/> of <see cref="UpdateEventTriggerError"/> instance.</returns>
+    /// <remarks>
+    /// Update the properties of an Event Trigger.
+    /// </remarks>
+    public Task<ApiResult<UpdateEventTriggerResponse, UpdateEventTriggerError>> UpdateEventTriggerAsResult(UpdateEventTriggerRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Secondary("/domains/{DomainName}/event-triggers/{EventTriggerName}"),
             [
                 new TemplateParam("DomainName", request.DomainName),

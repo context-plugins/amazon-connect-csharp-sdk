@@ -11,6 +11,7 @@ Accessor: `client.Instances` · Source: `src/AmazonConnect/Api/Instances.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateInstance(CreateInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateInstanceResponse`
+- **Result**: `Task<ApiResult<CreateInstanceResponse, CreateInstanceError>> CreateInstanceAsResult(CreateInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Instances` · Source: `src/AmazonConnect/Api/Instances.cs` · 
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteInstanceError>> DeleteInstanceAsResult(DeleteInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Instances` · Source: `src/AmazonConnect/Api/Instances.cs` · 
 - **Signature**: `DescribeInstance(DescribeInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `DescribeInstanceResponse`
+- **Result**: `Task<ApiResult<DescribeInstanceResponse, DescribeInstanceError>> DescribeInstanceAsResult(DescribeInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.Instances` · Source: `src/AmazonConnect/Api/Instances.cs` · 
 - **Signature**: `ListInstances(ListInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListInstancesResponse`
+- **Result**: `Task<ApiResult<ListInstancesResponse, ListInstancesError>> ListInstancesAsResult(ListInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

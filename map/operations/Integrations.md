@@ -13,6 +13,7 @@ Accessor: `client.Integrations` · Source: `src/AmazonConnect/Api/Integrations.c
 - **Signature**: `DeleteConnectInstanceIntegration(DeleteConnectInstanceIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteConnectInstanceIntegrationError>> DeleteConnectInstanceIntegrationAsResult(DeleteConnectInstanceIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteConnectInstanceIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Integrations` · Source: `src/AmazonConnect/Api/Integrations.c
 - **Signature**: `DeleteIntegration(DeleteIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DeleteIntegrationResponse`
+- **Result**: `Task<ApiResult<DeleteIntegrationResponse, DeleteIntegrationError>> DeleteIntegrationAsResult(DeleteIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +58,7 @@ Accessor: `client.Integrations` · Source: `src/AmazonConnect/Api/Integrations.c
 - **Signature**: `GetIntegration(GetIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `GetIntegrationResponse`
+- **Result**: `Task<ApiResult<GetIntegrationResponse, GetIntegrationError>> GetIntegrationAsResult(GetIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +81,7 @@ Accessor: `client.Integrations` · Source: `src/AmazonConnect/Api/Integrations.c
 - **Signature**: `ListAccountIntegrations(ListAccountIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`, `include-hidden` ← `IncludeHidden`
 - **Returns**: `ListAccountIntegrationsResponse`
+- **Result**: `Task<ApiResult<ListAccountIntegrationsResponse, ListAccountIntegrationsError>> ListAccountIntegrationsAsResult(ListAccountIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAccountIntegrationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +105,7 @@ Accessor: `client.Integrations` · Source: `src/AmazonConnect/Api/Integrations.c
   - required: `ConnectInstanceId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListConnectInstanceIntegrationsResponse`
+- **Result**: `Task<ApiResult<ListConnectInstanceIntegrationsResponse, ListConnectInstanceIntegrationsError>> ListConnectInstanceIntegrationsAsResult(ListConnectInstanceIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListConnectInstanceIntegrationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -123,6 +128,7 @@ Accessor: `client.Integrations` · Source: `src/AmazonConnect/Api/Integrations.c
   - required: `DomainName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`, `include-hidden` ← `IncludeHidden`
 - **Returns**: `ListIntegrationsResponse`
+- **Result**: `Task<ApiResult<ListIntegrationsResponse, ListIntegrationsError>> ListIntegrationsAsResult(ListIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIntegrationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -144,6 +150,7 @@ Accessor: `client.Integrations` · Source: `src/AmazonConnect/Api/Integrations.c
 - **Signature**: `PutConnectInstanceIntegration(PutConnectInstanceIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, PutConnectInstanceIntegrationError>> PutConnectInstanceIntegrationAsResult(PutConnectInstanceIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutConnectInstanceIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -166,6 +173,7 @@ Accessor: `client.Integrations` · Source: `src/AmazonConnect/Api/Integrations.c
 - **Signature**: `PutIntegration(PutIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `PutIntegrationResponse`
+- **Result**: `Task<ApiResult<PutIntegrationResponse, PutIntegrationError>> PutIntegrationAsResult(PutIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

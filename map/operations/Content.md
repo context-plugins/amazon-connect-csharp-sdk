@@ -12,6 +12,7 @@ Accessor: `client.Content` · Source: `src/AmazonConnect/Api/Content.cs` · 3 op
 - **Signature**: `UpdateContactFlowContent(UpdateContactFlowContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactFlowId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateContactFlowContentError>> UpdateContactFlowContentAsResult(UpdateContactFlowContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContactFlowContentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidContactFlowException([NotNullWhen(true)] out InvalidContactFlowException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Content` · Source: `src/AmazonConnect/Api/Content.cs` · 3 op
 - **Signature**: `UpdateContactFlowModuleContent(UpdateContactFlowModuleContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactFlowModuleId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateContactFlowModuleContentError>> UpdateContactFlowModuleContentAsResult(UpdateContactFlowModuleContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContactFlowModuleContentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidContactFlowModuleException([NotNullWhen(true)] out InvalidContactFlowModuleException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Content` · Source: `src/AmazonConnect/Api/Content.cs` · 3 op
 - **Signature**: `UpdateMetricContent(UpdateMetricContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `MetricId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateMetricContentError>> UpdateMetricContentAsResult(UpdateMetricContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMetricContentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

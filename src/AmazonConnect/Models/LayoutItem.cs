@@ -48,8 +48,9 @@ public record LayoutItem
     /// <summary>
     /// The type of layout that can be used to view data under customer profiles domain.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("LayoutType")]
-    public string LayoutType { get; } = "PROFILE_EXPLORER";
+    public string LayoutType { get; private init; } = "PROFILE_EXPLORER";
 
     /// <summary>
     /// The tags used to organize, track, or control access for this resource.

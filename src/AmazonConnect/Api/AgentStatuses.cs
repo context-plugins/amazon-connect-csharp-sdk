@@ -55,4 +55,34 @@ public sealed class AgentStatuses
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// List Agent Statuses
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListAgentStatusResponse"/> of <see cref="ListAgentStatuses2Error"/> instance.</returns>
+    /// <remarks>
+    /// Lists agent statuses.
+    /// </remarks>
+    public Task<ApiResult<ListAgentStatusResponse, ListAgentStatuses2Error>> ListAgentStatuses2AsResult(ListAgentStatuses2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/agent-status/{InstanceId}"),
+            [new TemplateParam("InstanceId", request.InstanceId)],
+            [
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+                new Param("AgentStatusTypes", request.AgentStatusTypes),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListAgentStatusResponse>(),
+            ListAgentStatuses2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

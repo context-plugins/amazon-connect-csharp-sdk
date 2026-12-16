@@ -13,6 +13,7 @@ Accessor: `client.AttachedFiles` · Source: `src/AmazonConnect/Api/AttachedFiles
   - required: `InstanceId`, `AssociatedResourceArn`
 - **Query params (wire ← C#)**: `associatedResourceArn` ← `AssociatedResourceArn`
 - **Returns**: `BatchGetAttachedFileMetadataResponse`
+- **Result**: `Task<ApiResult<BatchGetAttachedFileMetadataResponse, BatchGetAttachedFileMetadataError>> BatchGetAttachedFileMetadataAsResult(BatchGetAttachedFileMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetAttachedFileMetadataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.AttachedFiles` · Source: `src/AmazonConnect/Api/AttachedFiles
   - required: `InstanceId`, `FileId`, `AssociatedResourceArn`
 - **Query params (wire ← C#)**: `associatedResourceArn` ← `AssociatedResourceArn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CompleteAttachedFileUploadError>> CompleteAttachedFileUploadAsResult(CompleteAttachedFileUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CompleteAttachedFileUploadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.AttachedFiles` · Source: `src/AmazonConnect/Api/AttachedFiles
   - required: `InstanceId`, `FileId`, `AssociatedResourceArn`
 - **Query params (wire ← C#)**: `associatedResourceArn` ← `AssociatedResourceArn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteAttachedFileError>> DeleteAttachedFileAsResult(DeleteAttachedFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAttachedFileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.AttachedFiles` · Source: `src/AmazonConnect/Api/AttachedFiles
   - required: `InstanceId`, `FileId`, `AssociatedResourceArn`
 - **Query params (wire ← C#)**: `associatedResourceArn` ← `AssociatedResourceArn`, `urlExpiryInSeconds` ← `UrlExpiryInSeconds`, `urlContentDisposition` ← `UrlContentDisposition`
 - **Returns**: `GetAttachedFileResponse`
+- **Result**: `Task<ApiResult<GetAttachedFileResponse, GetAttachedFileError>> GetAttachedFileAsResult(GetAttachedFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAttachedFileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +101,7 @@ Accessor: `client.AttachedFiles` · Source: `src/AmazonConnect/Api/AttachedFiles
   - required: `InstanceId`, `AssociatedResourceArn`
 - **Query params (wire ← C#)**: `associatedResourceArn` ← `AssociatedResourceArn`
 - **Returns**: `StartAttachedFileUploadResponse`
+- **Result**: `Task<ApiResult<StartAttachedFileUploadResponse, StartAttachedFileUploadError>> StartAttachedFileUploadAsResult(StartAttachedFileUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartAttachedFileUploadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

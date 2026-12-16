@@ -8,8 +8,9 @@ public record OutboundStrategy
     /// <summary>
     /// Type of the outbound strategy.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Type")]
-    public string Type { get; } = "AGENT_FIRST";
+    public string Type { get; private init; } = "AGENT_FIRST";
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Config")]

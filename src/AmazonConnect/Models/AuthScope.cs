@@ -18,8 +18,9 @@ public record AuthScope
     /// <summary>
     /// The type of entity to scope the session to.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("EntityType")]
-    public string EntityType { get; } = "CUSTOMER_PROFILE";
+    public string EntityType { get; private init; } = "CUSTOMER_PROFILE";
 
     /// <summary>
     /// The identifier of the entity to scope the session to.

@@ -12,6 +12,7 @@ Accessor: `client.SecurityProfiles` · Source: `src/AmazonConnect/Api/SecurityPr
 - **Signature**: `CreateSecurityProfile(CreateSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateSecurityProfileResponse`
+- **Result**: `Task<ApiResult<CreateSecurityProfileResponse, CreateSecurityProfileError>> CreateSecurityProfileAsResult(CreateSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSecurityProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.SecurityProfiles` · Source: `src/AmazonConnect/Api/SecurityPr
 - **Signature**: `DeleteSecurityProfile(DeleteSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `SecurityProfileId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteSecurityProfileError>> DeleteSecurityProfileAsResult(DeleteSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSecurityProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.SecurityProfiles` · Source: `src/AmazonConnect/Api/SecurityPr
 - **Signature**: `DescribeSecurityProfile(DescribeSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SecurityProfileId`, `InstanceId`
 - **Returns**: `DescribeSecurityProfileResponse`
+- **Result**: `Task<ApiResult<DescribeSecurityProfileResponse, DescribeSecurityProfileError>> DescribeSecurityProfileAsResult(DescribeSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeSecurityProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.SecurityProfiles` · Source: `src/AmazonConnect/Api/SecurityPr
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListSecurityProfilesResponse`
+- **Result**: `Task<ApiResult<ListSecurityProfilesResponse, ListSecurityProfiles2Error>> ListSecurityProfiles2AsResult(ListSecurityProfiles2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSecurityProfiles2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.SecurityProfiles` · Source: `src/AmazonConnect/Api/SecurityPr
 - **Signature**: `UpdateSecurityProfile(UpdateSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SecurityProfileId`, `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateSecurityProfileError>> UpdateSecurityProfileAsResult(UpdateSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSecurityProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -111,6 +116,7 @@ Accessor: `client.SecurityProfiles` · Source: `src/AmazonConnect/Api/SecurityPr
 - **Signature**: `UpdateUserSecurityProfiles(UpdateUserSecurityProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateUserSecurityProfilesError>> UpdateUserSecurityProfilesAsResult(UpdateUserSecurityProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateUserSecurityProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

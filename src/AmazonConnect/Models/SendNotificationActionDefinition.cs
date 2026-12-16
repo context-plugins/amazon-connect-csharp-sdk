@@ -9,8 +9,9 @@ public record SendNotificationActionDefinition
     /// <summary>
     /// Notification delivery method.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("DeliveryMethod")]
-    public string DeliveryMethod { get; } = "EMAIL";
+    public string DeliveryMethod { get; private init; } = "EMAIL";
 
     /// <summary>
     /// The subject of the email if the delivery method is EMAIL. Supports variable injection. For more information, see JSONPath reference in the Connect Customer Administrators Guide.
@@ -32,8 +33,9 @@ public record SendNotificationActionDefinition
     /// <summary>
     /// Content type format.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("ContentType")]
-    public string ContentType { get; } = "PLAIN_TEXT";
+    public string ContentType { get; private init; } = "PLAIN_TEXT";
 
     [JsonPropertyName("Recipient")]
     public required NotificationRecipientType Recipient

@@ -12,6 +12,7 @@ Accessor: `client.Rules` · Source: `src/AmazonConnect/Api/Rules.cs` · 5 operat
 - **Signature**: `CreateRule(CreateRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateRuleResponse`
+- **Result**: `Task<ApiResult<CreateRuleResponse, CreateRuleError>> CreateRuleAsResult(CreateRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.Rules` · Source: `src/AmazonConnect/Api/Rules.cs` · 5 operat
 - **Signature**: `DeleteRule(DeleteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `RuleId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteRuleError>> DeleteRuleAsResult(DeleteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Rules` · Source: `src/AmazonConnect/Api/Rules.cs` · 5 operat
 - **Signature**: `DescribeRule(DescribeRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `RuleId`
 - **Returns**: `DescribeRuleResponse`
+- **Result**: `Task<ApiResult<DescribeRuleResponse, DescribeRuleError>> DescribeRuleAsResult(DescribeRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.Rules` · Source: `src/AmazonConnect/Api/Rules.cs` · 5 operat
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `publishStatus` ← `PublishStatus`, `eventSourceName` ← `EventSourceName`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListRulesResponse`
+- **Result**: `Task<ApiResult<ListRulesResponse, ListRulesError>> ListRulesAsResult(ListRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +101,7 @@ Accessor: `client.Rules` · Source: `src/AmazonConnect/Api/Rules.cs` · 5 operat
 - **Signature**: `UpdateRule(UpdateRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `RuleId`, `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateRuleError>> UpdateRuleAsResult(UpdateRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

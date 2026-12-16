@@ -13,6 +13,7 @@ Accessor: `client.Onboarding` · Source: `src/AmazonConnect/Api/Onboarding.cs` �
 - **Signature**: `DeleteInstanceOnboardingJob(DeleteInstanceOnboardingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteInstanceOnboardingJobError>> DeleteInstanceOnboardingJobAsResult(DeleteInstanceOnboardingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteInstanceOnboardingJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetInvalidStateException([NotNullWhen(true)] out InvalidStateException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Onboarding` · Source: `src/AmazonConnect/Api/Onboarding.cs` �
 - **Signature**: `DeleteInstanceOnboardingJob1(DeleteInstanceOnboardingJob1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteInstanceOnboardingJob1Error>> DeleteInstanceOnboardingJob1AsResult(DeleteInstanceOnboardingJob1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteInstanceOnboardingJob1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetInvalidStateException([NotNullWhen(true)] out InvalidStateException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Onboarding` · Source: `src/AmazonConnect/Api/Onboarding.cs` �
 - **Signature**: `GetInstanceOnboardingJobStatus(GetInstanceOnboardingJobStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `GetInstanceOnboardingJobStatusResponse`
+- **Result**: `Task<ApiResult<GetInstanceOnboardingJobStatusResponse, GetInstanceOnboardingJobStatusError>> GetInstanceOnboardingJobStatusAsResult(GetInstanceOnboardingJobStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInstanceOnboardingJobStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.Onboarding` · Source: `src/AmazonConnect/Api/Onboarding.cs` �
 - **Signature**: `GetInstanceOnboardingJobStatus1(GetInstanceOnboardingJobStatus1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `GetInstanceOnboardingJobStatusResponse`
+- **Result**: `Task<ApiResult<GetInstanceOnboardingJobStatusResponse, GetInstanceOnboardingJobStatus1Error>> GetInstanceOnboardingJobStatus1AsResult(GetInstanceOnboardingJobStatus1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInstanceOnboardingJobStatus1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +97,7 @@ Accessor: `client.Onboarding` · Source: `src/AmazonConnect/Api/Onboarding.cs` �
 - **Signature**: `StartInstanceOnboardingJob(StartInstanceOnboardingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `StartInstanceOnboardingJobResponse`
+- **Result**: `Task<ApiResult<StartInstanceOnboardingJobResponse, StartInstanceOnboardingJobError>> StartInstanceOnboardingJobAsResult(StartInstanceOnboardingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartInstanceOnboardingJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -116,6 +121,7 @@ Accessor: `client.Onboarding` · Source: `src/AmazonConnect/Api/Onboarding.cs` �
 - **Signature**: `StartInstanceOnboardingJob1(StartInstanceOnboardingJob1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `StartInstanceOnboardingJobResponse`
+- **Result**: `Task<ApiResult<StartInstanceOnboardingJobResponse, StartInstanceOnboardingJob1Error>> StartInstanceOnboardingJob1AsResult(StartInstanceOnboardingJob1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartInstanceOnboardingJob1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

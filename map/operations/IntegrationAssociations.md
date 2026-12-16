@@ -12,6 +12,7 @@ Accessor: `client.IntegrationAssociations` · Source: `src/AmazonConnect/Api/Int
 - **Signature**: `CreateIntegrationAssociation(CreateIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateIntegrationAssociationResponse`
+- **Result**: `Task<ApiResult<CreateIntegrationAssociationResponse, CreateIntegrationAssociationError>> CreateIntegrationAssociationAsResult(CreateIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateIntegrationAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.IntegrationAssociations` · Source: `src/AmazonConnect/Api/Int
 - **Signature**: `DeleteIntegrationAssociation(DeleteIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `IntegrationAssociationId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteIntegrationAssociationError>> DeleteIntegrationAssociationAsResult(DeleteIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIntegrationAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.IntegrationAssociations` · Source: `src/AmazonConnect/Api/Int
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `integrationType` ← `IntegrationType`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `integrationArn` ← `IntegrationArn`
 - **Returns**: `ListIntegrationAssociationsResponse`
+- **Result**: `Task<ApiResult<ListIntegrationAssociationsResponse, ListIntegrationAssociationsError>> ListIntegrationAssociationsAsResult(ListIntegrationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIntegrationAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -13,6 +13,7 @@ Accessor: `client.Media` · Source: `src/AmazonConnect/Api/Media.cs` · 3 operat
   - required: `InstanceId`, `WorkspaceId`, `MediaType`
 - **Query params (wire ← C#)**: `mediaType` ← `MediaType`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteWorkspaceMediaError>> DeleteWorkspaceMediaAsResult(DeleteWorkspaceMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWorkspaceMediaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Media` · Source: `src/AmazonConnect/Api/Media.cs` · 3 operat
 - **Signature**: `ImportWorkspaceMedia(ImportWorkspaceMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `WorkspaceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, ImportWorkspaceMediaError>> ImportWorkspaceMediaAsResult(ImportWorkspaceMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ImportWorkspaceMediaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Media` · Source: `src/AmazonConnect/Api/Media.cs` · 3 operat
 - **Signature**: `ListWorkspaceMedia(ListWorkspaceMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `WorkspaceId`
 - **Returns**: `ListWorkspaceMediaResponse`
+- **Result**: `Task<ApiResult<ListWorkspaceMediaResponse, ListWorkspaceMediaError>> ListWorkspaceMediaAsResult(ListWorkspaceMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWorkspaceMediaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

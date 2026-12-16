@@ -49,8 +49,9 @@ public record DataTablesRequest
     /// <summary>
     /// The status of the data table. One of PUBLISHED or SAVED. Required parameter that determines the initial state of the table.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Status")]
-    public string Status { get; } = "PUBLISHED";
+    public string Status { get; private init; } = "PUBLISHED";
 
     /// <summary>
     /// Key value pairs for attribute based access control (TBAC or ABAC). Optional tags to apply to the data table for organization and access control purposes.

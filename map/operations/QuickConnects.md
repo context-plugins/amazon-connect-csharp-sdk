@@ -12,6 +12,7 @@ Accessor: `client.QuickConnects` · Source: `src/AmazonConnect/Api/QuickConnects
 - **Signature**: `CreateQuickConnect(CreateQuickConnectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateQuickConnectResponse`
+- **Result**: `Task<ApiResult<CreateQuickConnectResponse, CreateQuickConnectError>> CreateQuickConnectAsResult(CreateQuickConnectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateQuickConnectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.QuickConnects` · Source: `src/AmazonConnect/Api/QuickConnects
 - **Signature**: `DeleteQuickConnect(DeleteQuickConnectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QuickConnectId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteQuickConnectError>> DeleteQuickConnectAsResult(DeleteQuickConnectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteQuickConnectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.QuickConnects` · Source: `src/AmazonConnect/Api/QuickConnects
 - **Signature**: `DescribeQuickConnect(DescribeQuickConnectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QuickConnectId`
 - **Returns**: `DescribeQuickConnectResponse`
+- **Result**: `Task<ApiResult<DescribeQuickConnectResponse, DescribeQuickConnectError>> DescribeQuickConnectAsResult(DescribeQuickConnectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeQuickConnectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.QuickConnects` · Source: `src/AmazonConnect/Api/QuickConnects
   - required: `InstanceId`, `QueueId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListQueueQuickConnectsResponse`
+- **Result**: `Task<ApiResult<ListQueueQuickConnectsResponse, ListQueueQuickConnectsError>> ListQueueQuickConnectsAsResult(ListQueueQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListQueueQuickConnectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +95,7 @@ Accessor: `client.QuickConnects` · Source: `src/AmazonConnect/Api/QuickConnects
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `QuickConnectTypes` ← `QuickConnectTypes`
 - **Returns**: `ListQuickConnectsResponse`
+- **Result**: `Task<ApiResult<ListQuickConnectsResponse, ListQuickConnectsError>> ListQuickConnectsAsResult(ListQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListQuickConnectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

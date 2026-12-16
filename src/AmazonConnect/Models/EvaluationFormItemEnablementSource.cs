@@ -8,8 +8,9 @@ public record EvaluationFormItemEnablementSource
     /// <summary>
     /// A type of source item.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Type")]
-    public string Type { get; } = "QUESTION_REF_ID";
+    public string Type { get; private init; } = "QUESTION_REF_ID";
 
     /// <summary>
     /// A referenceId of the source item.

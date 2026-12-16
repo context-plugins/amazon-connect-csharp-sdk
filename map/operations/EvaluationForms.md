@@ -12,6 +12,7 @@ Accessor: `client.EvaluationForms` · Source: `src/AmazonConnect/Api/EvaluationF
 - **Signature**: `CreateEvaluationForm(CreateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateEvaluationFormResponse`
+- **Result**: `Task<ApiResult<CreateEvaluationFormResponse, CreateEvaluationFormError>> CreateEvaluationFormAsResult(CreateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateEvaluationFormError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.EvaluationForms` · Source: `src/AmazonConnect/Api/EvaluationF
   - required: `InstanceId`, `EvaluationFormId`
 - **Query params (wire ← C#)**: `version` ← `Version`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteEvaluationFormError>> DeleteEvaluationFormAsResult(DeleteEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteEvaluationFormError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.EvaluationForms` · Source: `src/AmazonConnect/Api/EvaluationF
   - required: `InstanceId`, `EvaluationFormId`
 - **Query params (wire ← C#)**: `version` ← `Version`
 - **Returns**: `DescribeEvaluationFormResponse`
+- **Result**: `Task<ApiResult<DescribeEvaluationFormResponse, DescribeEvaluationFormError>> DescribeEvaluationFormAsResult(DescribeEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEvaluationFormError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.EvaluationForms` · Source: `src/AmazonConnect/Api/EvaluationF
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListEvaluationFormsResponse`
+- **Result**: `Task<ApiResult<ListEvaluationFormsResponse, ListEvaluationFormsError>> ListEvaluationFormsAsResult(ListEvaluationFormsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEvaluationFormsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +98,7 @@ Accessor: `client.EvaluationForms` · Source: `src/AmazonConnect/Api/EvaluationF
 - **Signature**: `UpdateEvaluationForm(UpdateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `EvaluationFormId`
 - **Returns**: `UpdateEvaluationFormResponse`
+- **Result**: `Task<ApiResult<UpdateEvaluationFormResponse, UpdateEvaluationFormError>> UpdateEvaluationFormAsResult(UpdateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateEvaluationFormError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

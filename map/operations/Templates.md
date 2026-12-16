@@ -13,6 +13,7 @@ Accessor: `client.Templates` · Source: `src/AmazonConnect/Api/Templates.cs` · 
 - **Signature**: `CreateTemplate(CreateTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`
 - **Returns**: `CreateTemplateResponse`
+- **Result**: `Task<ApiResult<CreateTemplateResponse, CreateTemplateError>> CreateTemplateAsResult(CreateTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesServiceQuotaExceededException([NotNullWhen(true)] out CasesServiceQuotaExceededException? value)` [402] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesConflictException([NotNullWhen(true)] out CasesConflictException? value)` [409] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -37,6 +38,7 @@ Accessor: `client.Templates` · Source: `src/AmazonConnect/Api/Templates.cs` · 
 - **Signature**: `DeleteTemplate(DeleteTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`, `TemplateId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteTemplateError>> DeleteTemplateAsResult(DeleteTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesConflictException([NotNullWhen(true)] out CasesConflictException? value)` [409] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +60,7 @@ Accessor: `client.Templates` · Source: `src/AmazonConnect/Api/Templates.cs` · 
 - **Signature**: `GetProfileObjectTypeTemplate(GetProfileObjectTypeTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TemplateId`
 - **Returns**: `GetProfileObjectTypeTemplateResponse`
+- **Result**: `Task<ApiResult<GetProfileObjectTypeTemplateResponse, GetProfileObjectTypeTemplateError>> GetProfileObjectTypeTemplateAsResult(GetProfileObjectTypeTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetProfileObjectTypeTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +82,7 @@ Accessor: `client.Templates` · Source: `src/AmazonConnect/Api/Templates.cs` · 
 - **Signature**: `GetTemplate(GetTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`, `TemplateId`
 - **Returns**: `GetTemplateResponse`
+- **Result**: `Task<ApiResult<GetTemplateResponse, GetTemplateError>> GetTemplateAsResult(GetTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -100,6 +104,7 @@ Accessor: `client.Templates` · Source: `src/AmazonConnect/Api/Templates.cs` · 
 - **Signature**: `ListProfileObjectTypeTemplates(ListProfileObjectTypeTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `ListProfileObjectTypeTemplatesResponse`
+- **Result**: `Task<ApiResult<ListProfileObjectTypeTemplatesResponse, ListProfileObjectTypeTemplatesError>> ListProfileObjectTypeTemplatesAsResult(ListProfileObjectTypeTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListProfileObjectTypeTemplatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -121,6 +126,7 @@ Accessor: `client.Templates` · Source: `src/AmazonConnect/Api/Templates.cs` · 
 - **Signature**: `UpdateTemplate(UpdateTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`, `TemplateId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateTemplateError>> UpdateTemplateAsResult(UpdateTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesServiceQuotaExceededException([NotNullWhen(true)] out CasesServiceQuotaExceededException? value)` [402] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesConflictException([NotNullWhen(true)] out CasesConflictException? value)` [409] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

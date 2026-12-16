@@ -56,6 +56,32 @@ public sealed class Applications
             cancellationToken);
 
     /// <summary>
+    /// Create Application
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateApplicationResponse"/> of <see cref="CreateApplicationError"/> instance.</returns>
+    /// <remarks>
+    /// Creates and persists an Application resource.
+    /// </remarks>
+    public Task<ApiResult<CreateApplicationResponse, CreateApplicationError>> CreateApplicationAsResult(CreateApplicationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonConnectServiceApplicationsApi("/applications"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateApplicationResponse>(),
+            CreateApplicationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Application
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +109,32 @@ public sealed class Applications
             cancellationToken);
 
     /// <summary>
+    /// Delete Application
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteApplicationError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes an application. If the application has associations, you must delete them first. Alternatively, use the force option to delete the application and remove its associations.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteApplicationError>> DeleteApplicationAsResult(DeleteApplicationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonConnectServiceApplicationsApi("/applications/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [new Param("force", request.Force)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteApplicationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Application
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +149,32 @@ public sealed class Applications
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonConnectServiceApplicationsApi("/applications/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetApplicationResponse>(),
+            GetApplicationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Application
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetApplicationResponse"/> of <see cref="GetApplicationError"/> instance.</returns>
+    /// <remarks>
+    /// Get an Application resource.
+    /// </remarks>
+    public Task<ApiResult<GetApplicationResponse, GetApplicationError>> GetApplicationAsResult(GetApplicationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonConnectServiceApplicationsApi("/applications/{Arn}"),
             [new TemplateParam("Arn", request.Arn)],
             [],
@@ -141,6 +219,36 @@ public sealed class Applications
             cancellationToken);
 
     /// <summary>
+    /// List Applications
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListApplicationsResponse"/> of <see cref="ListApplicationsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists applications in the account.
+    /// </remarks>
+    public Task<ApiResult<ListApplicationsResponse, ListApplicationsError>> ListApplicationsAsResult(ListApplicationsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonConnectServiceApplicationsApi("/applications"),
+            [],
+            [
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+                new Param("applicationType", request.ApplicationType),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListApplicationsResponse>(),
+            ListApplicationsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Application
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -155,6 +263,32 @@ public sealed class Applications
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonConnectServiceApplicationsApi("/applications/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            UpdateApplicationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Application
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="UpdateApplicationError"/> instance.</returns>
+    /// <remarks>
+    /// Updates and persists an Application resource.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateApplicationError>> UpdateApplicationAsResult(UpdateApplicationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonConnectServiceApplicationsApi("/applications/{Arn}"),
             [new TemplateParam("Arn", request.Arn)],
             [],

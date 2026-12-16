@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -52,6 +52,33 @@ catch (ApiException<CreateAgentStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentStatusApi.CreateAgentStatusAsResult(new CreateAgentStatusRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAgentStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -70,6 +97,8 @@ catch (ApiException<CreateAgentStatusError> ex)
 **OnSuccess**: <code>[CreateAgentStatusResponse](src/AmazonConnect/Models/CreateAgentStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateAgentStatusError](src/AmazonConnect/Errors/CreateAgentStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAgentStatusResponse, CreateAgentStatusError&gt;&gt; CreateAgentStatusAsResult(CreateAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -122,6 +151,34 @@ catch (ApiException<DescribeAgentStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentStatusApi.DescribeAgentStatusAsResult(new DescribeAgentStatusRequest
+{
+    InstanceId = "some example string",
+    AgentStatusId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAgentStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -140,6 +197,8 @@ catch (ApiException<DescribeAgentStatusError> ex)
 **OnSuccess**: <code>[DescribeAgentStatusResponse](src/AmazonConnect/Models/DescribeAgentStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeAgentStatusError](src/AmazonConnect/Errors/DescribeAgentStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAgentStatusResponse, DescribeAgentStatusError&gt;&gt; DescribeAgentStatusAsResult(DescribeAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -191,6 +250,33 @@ catch (ApiException<ListAgentStatusesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentStatusApi.ListAgentStatusesAsResult(new ListAgentStatusesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAgentStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -209,6 +295,8 @@ catch (ApiException<ListAgentStatusesError> ex)
 **OnSuccess**: <code>[ListAgentStatusResponse](src/AmazonConnect/Models/ListAgentStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListAgentStatusesError](src/AmazonConnect/Errors/ListAgentStatusesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAgentStatusResponse, ListAgentStatusesError&gt;&gt; ListAgentStatusesAsResult(ListAgentStatusesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -261,6 +349,34 @@ catch (ApiException<UpdateAgentStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentStatusApi.UpdateAgentStatusAsResult(new UpdateAgentStatusRequest
+{
+    InstanceId = "some example string",
+    AgentStatusId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -279,6 +395,8 @@ catch (ApiException<UpdateAgentStatusError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateAgentStatusError](src/AmazonConnect/Errors/UpdateAgentStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateAgentStatusError&gt;&gt; UpdateAgentStatusAsResult(UpdateAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -334,6 +452,33 @@ catch (ApiException<ListAgentStatuses2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AgentStatuses.ListAgentStatuses2AsResult(new ListAgentStatuses2Request
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAgentStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -352,6 +497,8 @@ catch (ApiException<ListAgentStatuses2Error> ex)
 **OnSuccess**: <code>[ListAgentStatusResponse](src/AmazonConnect/Models/ListAgentStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListAgentStatuses2Error](src/AmazonConnect/Errors/ListAgentStatuses2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAgentStatusResponse, ListAgentStatuses2Error&gt;&gt; ListAgentStatuses2AsResult(ListAgentStatuses2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -408,6 +555,34 @@ catch (ApiException<CreateContactFlowAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alias.CreateContactFlowAliasAsResult(new CreateContactFlowAliasRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateContactFlowAliasResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -426,6 +601,8 @@ catch (ApiException<CreateContactFlowAliasError> ex)
 **OnSuccess**: <code>[CreateContactFlowAliasResponse](src/AmazonConnect/Models/CreateContactFlowAliasResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateContactFlowAliasError](src/AmazonConnect/Errors/CreateContactFlowAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateContactFlowAliasResponse, CreateContactFlowAliasError&gt;&gt; CreateContactFlowAliasAsResult(CreateContactFlowAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -478,6 +655,34 @@ catch (ApiException<CreateContactFlowModuleAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alias.CreateContactFlowModuleAliasAsResult(new CreateContactFlowModuleAliasRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateContactFlowModuleAliasResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -496,6 +701,8 @@ catch (ApiException<CreateContactFlowModuleAliasError> ex)
 **OnSuccess**: <code>[CreateContactFlowModuleAliasResponse](src/AmazonConnect/Models/CreateContactFlowModuleAliasResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateContactFlowModuleAliasError](src/AmazonConnect/Errors/CreateContactFlowModuleAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateContactFlowModuleAliasResponse, CreateContactFlowModuleAliasError&gt;&gt; CreateContactFlowModuleAliasAsResult(CreateContactFlowModuleAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -549,6 +756,35 @@ catch (ApiException<DeleteContactFlowAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alias.DeleteContactFlowAliasAsResult(new DeleteContactFlowAliasRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+    AliasId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -567,6 +803,8 @@ catch (ApiException<DeleteContactFlowAliasError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteContactFlowAliasError](src/AmazonConnect/Errors/DeleteContactFlowAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteContactFlowAliasError&gt;&gt; DeleteContactFlowAliasAsResult(DeleteContactFlowAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -620,6 +858,35 @@ catch (ApiException<DeleteContactFlowModuleAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alias.DeleteContactFlowModuleAliasAsResult(new DeleteContactFlowModuleAliasRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+    AliasId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -638,6 +905,8 @@ catch (ApiException<DeleteContactFlowModuleAliasError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteContactFlowModuleAliasError](src/AmazonConnect/Errors/DeleteContactFlowModuleAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteContactFlowModuleAliasError&gt;&gt; DeleteContactFlowModuleAliasAsResult(DeleteContactFlowModuleAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -691,6 +960,35 @@ catch (ApiException<DescribeContactFlowAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alias.DescribeContactFlowAliasAsResult(new DescribeContactFlowAliasRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+    AliasId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeContactFlowAliasResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -709,6 +1007,8 @@ catch (ApiException<DescribeContactFlowAliasError> ex)
 **OnSuccess**: <code>[DescribeContactFlowAliasResponse](src/AmazonConnect/Models/DescribeContactFlowAliasResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeContactFlowAliasError](src/AmazonConnect/Errors/DescribeContactFlowAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeContactFlowAliasResponse, DescribeContactFlowAliasError&gt;&gt; DescribeContactFlowAliasAsResult(DescribeContactFlowAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -762,6 +1062,35 @@ catch (ApiException<DescribeContactFlowModuleAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alias.DescribeContactFlowModuleAliasAsResult(new DescribeContactFlowModuleAliasRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+    AliasId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeContactFlowModuleAliasResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -780,6 +1109,8 @@ catch (ApiException<DescribeContactFlowModuleAliasError> ex)
 **OnSuccess**: <code>[DescribeContactFlowModuleAliasResponse](src/AmazonConnect/Models/DescribeContactFlowModuleAliasResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeContactFlowModuleAliasError](src/AmazonConnect/Errors/DescribeContactFlowModuleAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeContactFlowModuleAliasResponse, DescribeContactFlowModuleAliasError&gt;&gt; DescribeContactFlowModuleAliasAsResult(DescribeContactFlowModuleAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -833,6 +1164,35 @@ catch (ApiException<UpdateContactFlowAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alias.UpdateContactFlowAliasAsResult(new UpdateContactFlowAliasRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+    AliasId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -851,6 +1211,8 @@ catch (ApiException<UpdateContactFlowAliasError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactFlowAliasError](src/AmazonConnect/Errors/UpdateContactFlowAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactFlowAliasError&gt;&gt; UpdateContactFlowAliasAsResult(UpdateContactFlowAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -904,6 +1266,35 @@ catch (ApiException<UpdateContactFlowModuleAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Alias.UpdateContactFlowModuleAliasAsResult(new UpdateContactFlowModuleAliasRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+    AliasId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -922,6 +1313,8 @@ catch (ApiException<UpdateContactFlowModuleAliasError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactFlowModuleAliasError](src/AmazonConnect/Errors/UpdateContactFlowModuleAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactFlowModuleAliasError&gt;&gt; UpdateContactFlowModuleAliasAsResult(UpdateContactFlowModuleAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -986,6 +1379,42 @@ catch (ApiException<CreateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.CreateApplicationAsResult(new CreateApplicationRequest
+{
+    Body = new ApplicationsRequest
+    {
+        Name = "My Application",
+        Namespace = "myapplication",
+        Description = "My first application.",
+        ApplicationSourceConfig = new ApplicationSourceConfig
+        {
+            ExternalUrlConfig = new ExternalUrlConfig { AccessUrl = "https://example.com" },
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1004,6 +1433,8 @@ catch (ApiException<CreateApplicationError> ex)
 **OnSuccess**: <code>[CreateApplicationResponse](src/AmazonConnect/Models/CreateApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateApplicationError](src/AmazonConnect/Errors/CreateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateApplicationResponse, CreateApplicationError&gt;&gt; CreateApplicationAsResult(CreateApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1055,6 +1486,33 @@ catch (ApiException<DeleteApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.DeleteApplicationAsResult(new DeleteApplicationRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1073,6 +1531,8 @@ catch (ApiException<DeleteApplicationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteApplicationError](src/AmazonConnect/Errors/DeleteApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteApplicationError&gt;&gt; DeleteApplicationAsResult(DeleteApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1121,6 +1581,33 @@ catch (ApiException<GetApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.GetApplicationAsResult(new GetApplicationRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1139,6 +1626,8 @@ catch (ApiException<GetApplicationError> ex)
 **OnSuccess**: <code>[GetApplicationResponse](src/AmazonConnect/Models/GetApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetApplicationError](src/AmazonConnect/Errors/GetApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetApplicationResponse, GetApplicationError&gt;&gt; GetApplicationAsResult(GetApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1187,6 +1676,30 @@ catch (ApiException<ListApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.ListApplicationsAsResult(new ListApplicationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListApplicationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1205,6 +1718,8 @@ catch (ApiException<ListApplicationsError> ex)
 **OnSuccess**: <code>[ListApplicationsResponse](src/AmazonConnect/Models/ListApplicationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListApplicationsError](src/AmazonConnect/Errors/ListApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListApplicationsResponse, ListApplicationsError&gt;&gt; ListApplicationsAsResult(ListApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1257,6 +1772,34 @@ catch (ApiException<UpdateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.UpdateApplicationAsResult(new UpdateApplicationRequest
+{
+    Arn = "some example string",
+    Body = new ApplicationsRequestUpdateApplication { Name = "My New Application Name" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1275,6 +1818,8 @@ catch (ApiException<UpdateApplicationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateApplicationError](src/AmazonConnect/Errors/UpdateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateApplicationError&gt;&gt; UpdateApplicationAsResult(UpdateApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1330,6 +1875,33 @@ catch (ApiException<AssociateAnalyticsDataSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.AssociateAnalyticsDataSetAsResult(new AssociateAnalyticsDataSetRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateAnalyticsDataSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1348,6 +1920,8 @@ catch (ApiException<AssociateAnalyticsDataSetError> ex)
 **OnSuccess**: <code>[AssociateAnalyticsDataSetResponse](src/AmazonConnect/Models/AssociateAnalyticsDataSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateAnalyticsDataSetError](src/AmazonConnect/Errors/AssociateAnalyticsDataSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateAnalyticsDataSetResponse, AssociateAnalyticsDataSetError&gt;&gt; AssociateAnalyticsDataSetAsResult(AssociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1399,6 +1973,33 @@ catch (ApiException<BatchAssociateAnalyticsDataSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.BatchAssociateAnalyticsDataSetAsResult(new BatchAssociateAnalyticsDataSetRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchAssociateAnalyticsDataSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1417,6 +2018,8 @@ catch (ApiException<BatchAssociateAnalyticsDataSetError> ex)
 **OnSuccess**: <code>[BatchAssociateAnalyticsDataSetResponse](src/AmazonConnect/Models/BatchAssociateAnalyticsDataSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateAnalyticsDataSetError](src/AmazonConnect/Errors/BatchAssociateAnalyticsDataSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchAssociateAnalyticsDataSetResponse, BatchAssociateAnalyticsDataSetError&gt;&gt; BatchAssociateAnalyticsDataSetAsResult(BatchAssociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1466,6 +2069,31 @@ catch (ApiException<BatchDisassociateAnalyticsDataSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.BatchDisassociateAnalyticsDataSetAsResult(
+    new BatchDisassociateAnalyticsDataSetRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDisassociateAnalyticsDataSetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1484,6 +2112,8 @@ catch (ApiException<BatchDisassociateAnalyticsDataSetError> ex)
 **OnSuccess**: <code>[BatchDisassociateAnalyticsDataSetResponse](src/AmazonConnect/Models/BatchDisassociateAnalyticsDataSetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateAnalyticsDataSetError](src/AmazonConnect/Errors/BatchDisassociateAnalyticsDataSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDisassociateAnalyticsDataSetResponse, BatchDisassociateAnalyticsDataSetError&gt;&gt; BatchDisassociateAnalyticsDataSetAsResult(BatchDisassociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1535,6 +2165,31 @@ catch (ApiException<CreateDataIntegrationAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.CreateDataIntegrationAssociationAsResult(
+    new CreateDataIntegrationAssociationRequest { DataIntegrationIdentifier = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDataIntegrationAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1553,6 +2208,8 @@ catch (ApiException<CreateDataIntegrationAssociationError> ex)
 **OnSuccess**: <code>[CreateDataIntegrationAssociationResponse](src/AmazonConnect/Models/CreateDataIntegrationAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDataIntegrationAssociationError](src/AmazonConnect/Errors/CreateDataIntegrationAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDataIntegrationAssociationResponse, CreateDataIntegrationAssociationError&gt;&gt; CreateDataIntegrationAssociationAsResult(CreateDataIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1604,6 +2261,33 @@ catch (ApiException<DisassociateAnalyticsDataSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.DisassociateAnalyticsDataSetAsResult(new DisassociateAnalyticsDataSetRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1622,6 +2306,8 @@ catch (ApiException<DisassociateAnalyticsDataSetError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateAnalyticsDataSetError](src/AmazonConnect/Errors/DisassociateAnalyticsDataSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateAnalyticsDataSetError&gt;&gt; DisassociateAnalyticsDataSetAsResult(DisassociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1673,6 +2359,33 @@ catch (ApiException<ListAnalyticsDataAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.ListAnalyticsDataAssociationsAsResult(new ListAnalyticsDataAssociationsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAnalyticsDataAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1691,6 +2404,8 @@ catch (ApiException<ListAnalyticsDataAssociationsError> ex)
 **OnSuccess**: <code>[ListAnalyticsDataAssociationsResponse](src/AmazonConnect/Models/ListAnalyticsDataAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListAnalyticsDataAssociationsError](src/AmazonConnect/Errors/ListAnalyticsDataAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAnalyticsDataAssociationsResponse, ListAnalyticsDataAssociationsError&gt;&gt; ListAnalyticsDataAssociationsAsResult(ListAnalyticsDataAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1742,6 +2457,33 @@ catch (ApiException<ListApplicationAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.ListApplicationAssociationsAsResult(new ListApplicationAssociationsRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListApplicationAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1760,6 +2502,8 @@ catch (ApiException<ListApplicationAssociationsError> ex)
 **OnSuccess**: <code>[ListApplicationAssociationsResponse](src/AmazonConnect/Models/ListApplicationAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListApplicationAssociationsError](src/AmazonConnect/Errors/ListApplicationAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListApplicationAssociationsResponse, ListApplicationAssociationsError&gt;&gt; ListApplicationAssociationsAsResult(ListApplicationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1811,6 +2555,33 @@ catch (ApiException<ListDataIntegrationAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.ListDataIntegrationAssociationsAsResult(new ListDataIntegrationAssociationsRequest
+{
+    DataIntegrationIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataIntegrationAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1829,6 +2600,8 @@ catch (ApiException<ListDataIntegrationAssociationsError> ex)
 **OnSuccess**: <code>[ListDataIntegrationAssociationsResponse](src/AmazonConnect/Models/ListDataIntegrationAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDataIntegrationAssociationsError](src/AmazonConnect/Errors/ListDataIntegrationAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataIntegrationAssociationsResponse, ListDataIntegrationAssociationsError&gt;&gt; ListDataIntegrationAssociationsAsResult(ListDataIntegrationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1880,6 +2653,31 @@ catch (ApiException<ListEventIntegrationAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.ListEventIntegrationAssociationsAsResult(
+    new ListEventIntegrationAssociationsRequest { EventIntegrationName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEventIntegrationAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1898,6 +2696,8 @@ catch (ApiException<ListEventIntegrationAssociationsError> ex)
 **OnSuccess**: <code>[ListEventIntegrationAssociationsResponse](src/AmazonConnect/Models/ListEventIntegrationAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListEventIntegrationAssociationsError](src/AmazonConnect/Errors/ListEventIntegrationAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEventIntegrationAssociationsResponse, ListEventIntegrationAssociationsError&gt;&gt; ListEventIntegrationAssociationsAsResult(ListEventIntegrationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1950,6 +2750,35 @@ catch (ApiException<UpdateDataIntegrationAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Association.UpdateDataIntegrationAssociationAsResult(
+    new UpdateDataIntegrationAssociationRequest
+    {
+        DataIntegrationIdentifier = "some example string",
+        DataIntegrationAssociationIdentifier = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1968,6 +2797,8 @@ catch (ApiException<UpdateDataIntegrationAssociationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDataIntegrationAssociationError](src/AmazonConnect/Errors/UpdateDataIntegrationAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateDataIntegrationAssociationError&gt;&gt; UpdateDataIntegrationAssociationAsResult(UpdateDataIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2024,6 +2855,34 @@ catch (ApiException<BatchGetAttachedFileMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttachedFiles.BatchGetAttachedFileMetadataAsResult(new BatchGetAttachedFileMetadataRequest
+{
+    InstanceId = "some example string",
+    AssociatedResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetAttachedFileMetadataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2042,6 +2901,8 @@ catch (ApiException<BatchGetAttachedFileMetadataError> ex)
 **OnSuccess**: <code>[BatchGetAttachedFileMetadataResponse](src/AmazonConnect/Models/BatchGetAttachedFileMetadataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetAttachedFileMetadataError](src/AmazonConnect/Errors/BatchGetAttachedFileMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetAttachedFileMetadataResponse, BatchGetAttachedFileMetadataError&gt;&gt; BatchGetAttachedFileMetadataAsResult(BatchGetAttachedFileMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2095,6 +2956,35 @@ catch (ApiException<CompleteAttachedFileUploadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttachedFiles.CompleteAttachedFileUploadAsResult(new CompleteAttachedFileUploadRequest
+{
+    InstanceId = "some example string",
+    FileId = "some example string",
+    AssociatedResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2113,6 +3003,8 @@ catch (ApiException<CompleteAttachedFileUploadError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CompleteAttachedFileUploadError](src/AmazonConnect/Errors/CompleteAttachedFileUploadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CompleteAttachedFileUploadError&gt;&gt; CompleteAttachedFileUploadAsResult(CompleteAttachedFileUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2166,6 +3058,35 @@ catch (ApiException<DeleteAttachedFileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttachedFiles.DeleteAttachedFileAsResult(new DeleteAttachedFileRequest
+{
+    InstanceId = "some example string",
+    FileId = "some example string",
+    AssociatedResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2184,6 +3105,8 @@ catch (ApiException<DeleteAttachedFileError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteAttachedFileError](src/AmazonConnect/Errors/DeleteAttachedFileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteAttachedFileError&gt;&gt; DeleteAttachedFileAsResult(DeleteAttachedFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2237,6 +3160,35 @@ catch (ApiException<GetAttachedFileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttachedFiles.GetAttachedFileAsResult(new GetAttachedFileRequest
+{
+    InstanceId = "some example string",
+    FileId = "some example string",
+    AssociatedResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAttachedFileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2255,6 +3207,8 @@ catch (ApiException<GetAttachedFileError> ex)
 **OnSuccess**: <code>[GetAttachedFileResponse](src/AmazonConnect/Models/GetAttachedFileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetAttachedFileError](src/AmazonConnect/Errors/GetAttachedFileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAttachedFileResponse, GetAttachedFileError&gt;&gt; GetAttachedFileAsResult(GetAttachedFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2307,6 +3261,34 @@ catch (ApiException<StartAttachedFileUploadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttachedFiles.StartAttachedFileUploadAsResult(new StartAttachedFileUploadRequest
+{
+    InstanceId = "some example string",
+    AssociatedResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartAttachedFileUploadResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2325,6 +3307,8 @@ catch (ApiException<StartAttachedFileUploadError> ex)
 **OnSuccess**: <code>[StartAttachedFileUploadResponse](src/AmazonConnect/Models/StartAttachedFileUploadResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartAttachedFileUploadError](src/AmazonConnect/Errors/StartAttachedFileUploadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartAttachedFileUploadResponse, StartAttachedFileUploadError&gt;&gt; StartAttachedFileUploadAsResult(StartAttachedFileUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2382,6 +3366,35 @@ catch (ApiException<DescribeAttachedFilesConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttachedFilesConfigurations.DescribeAttachedFilesConfigurationAsResult(
+    new DescribeAttachedFilesConfigurationRequest
+    {
+        InstanceId = "some example string",
+        AttachmentScope = AttachmentScopeVariantRcslei.Email,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAttachedFilesConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2400,6 +3413,8 @@ catch (ApiException<DescribeAttachedFilesConfigurationError> ex)
 **OnSuccess**: <code>[DescribeAttachedFilesConfigurationResponse](src/AmazonConnect/Models/DescribeAttachedFilesConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeAttachedFilesConfigurationError](src/AmazonConnect/Errors/DescribeAttachedFilesConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAttachedFilesConfigurationResponse, DescribeAttachedFilesConfigurationError&gt;&gt; DescribeAttachedFilesConfigurationAsResult(DescribeAttachedFilesConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2449,6 +3464,31 @@ catch (ApiException<ListAttachedFilesConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttachedFilesConfigurations.ListAttachedFilesConfigurationsAsResult(
+    new ListAttachedFilesConfigurationsRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAttachedFilesConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2467,6 +3507,8 @@ catch (ApiException<ListAttachedFilesConfigurationsError> ex)
 **OnSuccess**: <code>[ListAttachedFilesConfigurationsResponse](src/AmazonConnect/Models/ListAttachedFilesConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListAttachedFilesConfigurationsError](src/AmazonConnect/Errors/ListAttachedFilesConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAttachedFilesConfigurationsResponse, ListAttachedFilesConfigurationsError&gt;&gt; ListAttachedFilesConfigurationsAsResult(ListAttachedFilesConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2520,6 +3562,35 @@ catch (ApiException<UpdateAttachedFilesConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttachedFilesConfigurations.UpdateAttachedFilesConfigurationAsResult(
+    new UpdateAttachedFilesConfigurationRequest
+    {
+        InstanceId = "some example string",
+        AttachmentScope = AttachmentScopeVariantRcslei.Email,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAttachedFilesConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2538,6 +3609,8 @@ catch (ApiException<UpdateAttachedFilesConfigurationError> ex)
 **OnSuccess**: <code>[UpdateAttachedFilesConfigurationResponse](src/AmazonConnect/Models/UpdateAttachedFilesConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateAttachedFilesConfigurationError](src/AmazonConnect/Errors/UpdateAttachedFilesConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAttachedFilesConfigurationResponse, UpdateAttachedFilesConfigurationError&gt;&gt; UpdateAttachedFilesConfigurationAsResult(UpdateAttachedFilesConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2594,6 +3667,34 @@ catch (ApiException<CreateDataTableAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributesApi.CreateDataTableAttributeAsResult(new CreateDataTableAttributeRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDataTableAttributeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2612,6 +3713,8 @@ catch (ApiException<CreateDataTableAttributeError> ex)
 **OnSuccess**: <code>[CreateDataTableAttributeResponse](src/AmazonConnect/Models/CreateDataTableAttributeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDataTableAttributeError](src/AmazonConnect/Errors/CreateDataTableAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDataTableAttributeResponse, CreateDataTableAttributeError&gt;&gt; CreateDataTableAttributeAsResult(CreateDataTableAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2665,6 +3768,35 @@ catch (ApiException<DeleteDataTableAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributesApi.DeleteDataTableAttributeAsResult(new DeleteDataTableAttributeRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+    AttributeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDataTableAttributeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2683,6 +3815,8 @@ catch (ApiException<DeleteDataTableAttributeError> ex)
 **OnSuccess**: <code>[DeleteDataTableAttributeResponse](src/AmazonConnect/Models/DeleteDataTableAttributeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDataTableAttributeError](src/AmazonConnect/Errors/DeleteDataTableAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDataTableAttributeResponse, DeleteDataTableAttributeError&gt;&gt; DeleteDataTableAttributeAsResult(DeleteDataTableAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2736,6 +3870,35 @@ catch (ApiException<DescribeDataTableAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributesApi.DescribeDataTableAttributeAsResult(new DescribeDataTableAttributeRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+    AttributeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDataTableAttributeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2754,6 +3917,8 @@ catch (ApiException<DescribeDataTableAttributeError> ex)
 **OnSuccess**: <code>[DescribeDataTableAttributeResponse](src/AmazonConnect/Models/DescribeDataTableAttributeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeDataTableAttributeError](src/AmazonConnect/Errors/DescribeDataTableAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDataTableAttributeResponse, DescribeDataTableAttributeError&gt;&gt; DescribeDataTableAttributeAsResult(DescribeDataTableAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2806,6 +3971,34 @@ catch (ApiException<DescribeInstanceAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributesApi.DescribeInstanceAttributeAsResult(new DescribeInstanceAttributeRequest
+{
+    InstanceId = "some example string",
+    AttributeType = AttributeTypeVariantVqqckn.InboundCalls,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeInstanceAttributeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2824,6 +4017,8 @@ catch (ApiException<DescribeInstanceAttributeError> ex)
 **OnSuccess**: <code>[DescribeInstanceAttributeResponse](src/AmazonConnect/Models/DescribeInstanceAttributeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeInstanceAttributeError](src/AmazonConnect/Errors/DescribeInstanceAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeInstanceAttributeResponse, DescribeInstanceAttributeError&gt;&gt; DescribeInstanceAttributeAsResult(DescribeInstanceAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2876,6 +4071,34 @@ catch (ApiException<ListDataTableAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributesApi.ListDataTableAttributesAsResult(new ListDataTableAttributesRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataTableAttributesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2894,6 +4117,8 @@ catch (ApiException<ListDataTableAttributesError> ex)
 **OnSuccess**: <code>[ListDataTableAttributesResponse](src/AmazonConnect/Models/ListDataTableAttributesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDataTableAttributesError](src/AmazonConnect/Errors/ListDataTableAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataTableAttributesResponse, ListDataTableAttributesError&gt;&gt; ListDataTableAttributesAsResult(ListDataTableAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2945,6 +4170,33 @@ catch (ApiException<ListInstanceAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributesApi.ListInstanceAttributesAsResult(new ListInstanceAttributesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInstanceAttributesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2963,6 +4215,8 @@ catch (ApiException<ListInstanceAttributesError> ex)
 **OnSuccess**: <code>[ListInstanceAttributesResponse](src/AmazonConnect/Models/ListInstanceAttributesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListInstanceAttributesError](src/AmazonConnect/Errors/ListInstanceAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInstanceAttributesResponse, ListInstanceAttributesError&gt;&gt; ListInstanceAttributesAsResult(ListInstanceAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3015,6 +4269,34 @@ catch (ApiException<ListObjectTypeAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributesApi.ListObjectTypeAttributesAsResult(new ListObjectTypeAttributesRequest
+{
+    DomainName = "some example string",
+    ObjectTypeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListObjectTypeAttributesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3033,6 +4315,8 @@ catch (ApiException<ListObjectTypeAttributesError> ex)
 **OnSuccess**: <code>[ListObjectTypeAttributesResponse](src/AmazonConnect/Models/ListObjectTypeAttributesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListObjectTypeAttributesError](src/AmazonConnect/Errors/ListObjectTypeAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListObjectTypeAttributesResponse, ListObjectTypeAttributesError&gt;&gt; ListObjectTypeAttributesAsResult(ListObjectTypeAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3086,6 +4370,35 @@ catch (ApiException<UpdateDataTableAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributesApi.UpdateDataTableAttributeAsResult(new UpdateDataTableAttributeRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+    AttributeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDataTableAttributeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3104,6 +4417,8 @@ catch (ApiException<UpdateDataTableAttributeError> ex)
 **OnSuccess**: <code>[UpdateDataTableAttributeResponse](src/AmazonConnect/Models/UpdateDataTableAttributeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDataTableAttributeError](src/AmazonConnect/Errors/UpdateDataTableAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDataTableAttributeResponse, UpdateDataTableAttributeError&gt;&gt; UpdateDataTableAttributeAsResult(UpdateDataTableAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3156,6 +4471,34 @@ catch (ApiException<UpdateInstanceAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributesApi.UpdateInstanceAttributeAsResult(new UpdateInstanceAttributeRequest
+{
+    InstanceId = "some example string",
+    AttributeType = AttributeTypeVariantVqqckn.InboundCalls,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3174,6 +4517,8 @@ catch (ApiException<UpdateInstanceAttributeError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateInstanceAttributeError](src/AmazonConnect/Errors/UpdateInstanceAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateInstanceAttributeError&gt;&gt; UpdateInstanceAttributeAsResult(UpdateInstanceAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3229,6 +4574,33 @@ catch (ApiException<GetFederationTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AuthenticationApi.GetFederationTokenAsResult(new GetFederationTokenRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFederationTokenResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3247,6 +4619,8 @@ catch (ApiException<GetFederationTokenError> ex)
 **OnSuccess**: <code>[GetFederationTokenResponse](src/AmazonConnect/Models/GetFederationTokenResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetFederationTokenError](src/AmazonConnect/Errors/GetFederationTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFederationTokenResponse, GetFederationTokenError&gt;&gt; GetFederationTokenAsResult(GetFederationTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3304,6 +4678,35 @@ catch (ApiException<CreateCalculatedAttributeDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculatedAttributes.CreateCalculatedAttributeDefinitionAsResult(
+    new CreateCalculatedAttributeDefinitionRequest
+    {
+        DomainName = "some example string",
+        CalculatedAttributeName = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCalculatedAttributeDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3322,6 +4725,8 @@ catch (ApiException<CreateCalculatedAttributeDefinitionError> ex)
 **OnSuccess**: <code>[CreateCalculatedAttributeDefinitionResponse](src/AmazonConnect/Models/CreateCalculatedAttributeDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateCalculatedAttributeDefinitionError](src/AmazonConnect/Errors/CreateCalculatedAttributeDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCalculatedAttributeDefinitionResponse, CreateCalculatedAttributeDefinitionError&gt;&gt; CreateCalculatedAttributeDefinitionAsResult(CreateCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3375,6 +4780,35 @@ catch (ApiException<DeleteCalculatedAttributeDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculatedAttributes.DeleteCalculatedAttributeDefinitionAsResult(
+    new DeleteCalculatedAttributeDefinitionRequest
+    {
+        DomainName = "some example string",
+        CalculatedAttributeName = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3393,6 +4827,8 @@ catch (ApiException<DeleteCalculatedAttributeDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteCalculatedAttributeDefinitionError](src/AmazonConnect/Errors/DeleteCalculatedAttributeDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteCalculatedAttributeDefinitionError&gt;&gt; DeleteCalculatedAttributeDefinitionAsResult(DeleteCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3446,6 +4882,35 @@ catch (ApiException<GetCalculatedAttributeDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculatedAttributes.GetCalculatedAttributeDefinitionAsResult(
+    new GetCalculatedAttributeDefinitionRequest
+    {
+        DomainName = "some example string",
+        CalculatedAttributeName = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCalculatedAttributeDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3464,6 +4929,8 @@ catch (ApiException<GetCalculatedAttributeDefinitionError> ex)
 **OnSuccess**: <code>[GetCalculatedAttributeDefinitionResponse](src/AmazonConnect/Models/GetCalculatedAttributeDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCalculatedAttributeDefinitionError](src/AmazonConnect/Errors/GetCalculatedAttributeDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCalculatedAttributeDefinitionResponse, GetCalculatedAttributeDefinitionError&gt;&gt; GetCalculatedAttributeDefinitionAsResult(GetCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3518,6 +4985,36 @@ catch (ApiException<GetCalculatedAttributeForProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculatedAttributes.GetCalculatedAttributeForProfileAsResult(
+    new GetCalculatedAttributeForProfileRequest
+    {
+        DomainName = "some example string",
+        ProfileId = "some example string",
+        CalculatedAttributeName = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCalculatedAttributeForProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3536,6 +5033,8 @@ catch (ApiException<GetCalculatedAttributeForProfileError> ex)
 **OnSuccess**: <code>[GetCalculatedAttributeForProfileResponse](src/AmazonConnect/Models/GetCalculatedAttributeForProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCalculatedAttributeForProfileError](src/AmazonConnect/Errors/GetCalculatedAttributeForProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCalculatedAttributeForProfileResponse, GetCalculatedAttributeForProfileError&gt;&gt; GetCalculatedAttributeForProfileAsResult(GetCalculatedAttributeForProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3585,6 +5084,31 @@ catch (ApiException<ListCalculatedAttributeDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculatedAttributes.ListCalculatedAttributeDefinitionsAsResult(
+    new ListCalculatedAttributeDefinitionsRequest { DomainName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCalculatedAttributeDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3603,6 +5127,8 @@ catch (ApiException<ListCalculatedAttributeDefinitionsError> ex)
 **OnSuccess**: <code>[ListCalculatedAttributeDefinitionsResponse](src/AmazonConnect/Models/ListCalculatedAttributeDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListCalculatedAttributeDefinitionsError](src/AmazonConnect/Errors/ListCalculatedAttributeDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCalculatedAttributeDefinitionsResponse, ListCalculatedAttributeDefinitionsError&gt;&gt; ListCalculatedAttributeDefinitionsAsResult(ListCalculatedAttributeDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3656,6 +5182,35 @@ catch (ApiException<ListCalculatedAttributesForProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculatedAttributes.ListCalculatedAttributesForProfileAsResult(
+    new ListCalculatedAttributesForProfileRequest
+    {
+        DomainName = "some example string",
+        ProfileId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCalculatedAttributesForProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3674,6 +5229,8 @@ catch (ApiException<ListCalculatedAttributesForProfileError> ex)
 **OnSuccess**: <code>[ListCalculatedAttributesForProfileResponse](src/AmazonConnect/Models/ListCalculatedAttributesForProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListCalculatedAttributesForProfileError](src/AmazonConnect/Errors/ListCalculatedAttributesForProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCalculatedAttributesForProfileResponse, ListCalculatedAttributesForProfileError&gt;&gt; ListCalculatedAttributesForProfileAsResult(ListCalculatedAttributesForProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3727,6 +5284,35 @@ catch (ApiException<UpdateCalculatedAttributeDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculatedAttributes.UpdateCalculatedAttributeDefinitionAsResult(
+    new UpdateCalculatedAttributeDefinitionRequest
+    {
+        DomainName = "some example string",
+        CalculatedAttributeName = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateCalculatedAttributeDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3745,6 +5331,8 @@ catch (ApiException<UpdateCalculatedAttributeDefinitionError> ex)
 **OnSuccess**: <code>[UpdateCalculatedAttributeDefinitionResponse](src/AmazonConnect/Models/UpdateCalculatedAttributeDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCalculatedAttributeDefinitionError](src/AmazonConnect/Errors/UpdateCalculatedAttributeDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateCalculatedAttributeDefinitionResponse, UpdateCalculatedAttributeDefinitionError&gt;&gt; UpdateCalculatedAttributeDefinitionAsResult(UpdateCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3797,6 +5385,30 @@ catch (ApiException<CreateCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.CreateCampaignAsResult(new CreateCampaignRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCampaignResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3815,6 +5427,8 @@ catch (ApiException<CreateCampaignError> ex)
 **OnSuccess**: <code>[CreateCampaignResponse](src/AmazonConnect/Models/CreateCampaignResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateCampaignError](src/AmazonConnect/Errors/CreateCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCampaignResponse, CreateCampaignError&gt;&gt; CreateCampaignAsResult(CreateCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3863,6 +5477,30 @@ catch (ApiException<CreateCampaign1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.CreateCampaign1AsResult(new CreateCampaign1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCampaignResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3881,6 +5519,8 @@ catch (ApiException<CreateCampaign1Error> ex)
 **OnSuccess**: <code>[CreateCampaignResponse](src/AmazonConnect/Models/CreateCampaignResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateCampaign1Error](src/AmazonConnect/Errors/CreateCampaign1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCampaignResponse, CreateCampaign1Error&gt;&gt; CreateCampaign1AsResult(CreateCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3929,6 +5569,30 @@ catch (ApiException<DeleteCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.DeleteCampaignAsResult(new DeleteCampaignRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3947,6 +5611,8 @@ catch (ApiException<DeleteCampaignError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteCampaignError](src/AmazonConnect/Errors/DeleteCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteCampaignError&gt;&gt; DeleteCampaignAsResult(DeleteCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3995,6 +5661,30 @@ catch (ApiException<DeleteCampaign1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.DeleteCampaign1AsResult(new DeleteCampaign1Request { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4013,6 +5703,8 @@ catch (ApiException<DeleteCampaign1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteCampaign1Error](src/AmazonConnect/Errors/DeleteCampaign1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteCampaign1Error&gt;&gt; DeleteCampaign1AsResult(DeleteCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4061,6 +5753,33 @@ catch (ApiException<DescribeCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.DescribeCampaignAsResult(new DescribeCampaignRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeCampaignResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4079,6 +5798,8 @@ catch (ApiException<DescribeCampaignError> ex)
 **OnSuccess**: <code>[DescribeCampaignResponse](src/AmazonConnect/Models/DescribeCampaignResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeCampaignError](src/AmazonConnect/Errors/DescribeCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeCampaignResponse, DescribeCampaignError&gt;&gt; DescribeCampaignAsResult(DescribeCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4130,6 +5851,33 @@ catch (ApiException<DescribeCampaign1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.DescribeCampaign1AsResult(new DescribeCampaign1Request
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ConnectCampaignsDescribeCampaignResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4148,6 +5896,8 @@ catch (ApiException<DescribeCampaign1Error> ex)
 **OnSuccess**: <code>[ConnectCampaignsDescribeCampaignResponse](src/AmazonConnect/Models/ConnectCampaignsDescribeCampaignResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeCampaign1Error](src/AmazonConnect/Errors/DescribeCampaign1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ConnectCampaignsDescribeCampaignResponse, DescribeCampaign1Error&gt;&gt; DescribeCampaign1AsResult(DescribeCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4203,6 +5953,33 @@ catch (ApiException<CreateCaseRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CaseRules.CreateCaseRuleAsResult(new CreateCaseRuleRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCaseRuleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4221,6 +5998,8 @@ catch (ApiException<CreateCaseRuleError> ex)
 **OnSuccess**: <code>[CreateCaseRuleResponse](src/AmazonConnect/Models/CreateCaseRuleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateCaseRuleError](src/AmazonConnect/Errors/CreateCaseRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCaseRuleResponse, CreateCaseRuleError&gt;&gt; CreateCaseRuleAsResult(CreateCaseRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4273,6 +6052,34 @@ catch (ApiException<DeleteCaseRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CaseRules.DeleteCaseRuleAsResult(new DeleteCaseRuleRequest
+{
+    DomainId = "some example string",
+    CaseRuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCasesAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type CasesAccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4291,6 +6098,8 @@ catch (ApiException<DeleteCaseRuleError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteCaseRuleError](src/AmazonConnect/Errors/DeleteCaseRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteCaseRuleError&gt;&gt; DeleteCaseRuleAsResult(DeleteCaseRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4343,6 +6152,34 @@ catch (ApiException<UpdateCaseRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CaseRules.UpdateCaseRuleAsResult(new UpdateCaseRuleRequest
+{
+    DomainId = "some example string",
+    CaseRuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4361,6 +6198,8 @@ catch (ApiException<UpdateCaseRuleError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCaseRuleError](src/AmazonConnect/Errors/UpdateCaseRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateCaseRuleError&gt;&gt; UpdateCaseRuleAsResult(UpdateCaseRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4413,6 +6252,30 @@ catch (ApiException<CreateCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cases.CreateCaseAsResult(new CreateCaseRequest { DomainId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateCaseResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4431,6 +6294,8 @@ catch (ApiException<CreateCaseError> ex)
 **OnSuccess**: <code>[CreateCaseResponse](src/AmazonConnect/Models/CreateCaseResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateCaseError](src/AmazonConnect/Errors/CreateCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateCaseResponse, CreateCaseError&gt;&gt; CreateCaseAsResult(CreateCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4483,6 +6348,34 @@ catch (ApiException<DeleteCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cases.DeleteCaseAsResult(new DeleteCaseRequest
+{
+    DomainId = "some example string",
+    CaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4501,6 +6394,8 @@ catch (ApiException<DeleteCaseError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteCaseError](src/AmazonConnect/Errors/DeleteCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteCaseError&gt;&gt; DeleteCaseAsResult(DeleteCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4553,6 +6448,34 @@ catch (ApiException<GetCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cases.GetCaseAsResult(new GetCaseRequest
+{
+    CaseId = "some example string",
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCaseResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4571,6 +6494,8 @@ catch (ApiException<GetCaseError> ex)
 **OnSuccess**: <code>[GetCaseResponse](src/AmazonConnect/Models/GetCaseResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCaseError](src/AmazonConnect/Errors/GetCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCaseResponse, GetCaseError&gt;&gt; GetCaseAsResult(GetCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4623,6 +6548,34 @@ catch (ApiException<UpdateCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cases.UpdateCaseAsResult(new UpdateCaseRequest
+{
+    DomainId = "some example string",
+    CaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4641,6 +6594,8 @@ catch (ApiException<UpdateCaseError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCaseError](src/AmazonConnect/Errors/UpdateCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateCaseError&gt;&gt; UpdateCaseAsResult(UpdateCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4694,6 +6649,31 @@ catch (ApiException<DeleteCampaignCommunicationLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommunicationLimitsApi.DeleteCampaignCommunicationLimitsAsResult(
+    new DeleteCampaignCommunicationLimitsRequest { Id = "some example string", Config = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4712,6 +6692,8 @@ catch (ApiException<DeleteCampaignCommunicationLimitsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteCampaignCommunicationLimitsError](src/AmazonConnect/Errors/DeleteCampaignCommunicationLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteCampaignCommunicationLimitsError&gt;&gt; DeleteCampaignCommunicationLimitsAsResult(DeleteCampaignCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4761,6 +6743,31 @@ catch (ApiException<GetInstanceCommunicationLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommunicationLimitsApi.GetInstanceCommunicationLimitsAsResult(
+    new GetInstanceCommunicationLimitsRequest { ConnectInstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInstanceCommunicationLimitsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4779,6 +6786,8 @@ catch (ApiException<GetInstanceCommunicationLimitsError> ex)
 **OnSuccess**: <code>[GetInstanceCommunicationLimitsResponse](src/AmazonConnect/Models/GetInstanceCommunicationLimitsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetInstanceCommunicationLimitsError](src/AmazonConnect/Errors/GetInstanceCommunicationLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInstanceCommunicationLimitsResponse, GetInstanceCommunicationLimitsError&gt;&gt; GetInstanceCommunicationLimitsAsResult(GetInstanceCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4828,6 +6837,31 @@ catch (ApiException<PutInstanceCommunicationLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommunicationLimitsApi.PutInstanceCommunicationLimitsAsResult(
+    new PutInstanceCommunicationLimitsRequest { ConnectInstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4846,6 +6880,8 @@ catch (ApiException<PutInstanceCommunicationLimitsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutInstanceCommunicationLimitsError](src/AmazonConnect/Errors/PutInstanceCommunicationLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, PutInstanceCommunicationLimitsError&gt;&gt; PutInstanceCommunicationLimitsAsResult(PutInstanceCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4895,6 +6931,31 @@ catch (ApiException<UpdateCampaignCommunicationLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommunicationLimitsApi.UpdateCampaignCommunicationLimitsAsResult(
+    new UpdateCampaignCommunicationLimitsRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4913,6 +6974,8 @@ catch (ApiException<UpdateCampaignCommunicationLimitsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignCommunicationLimitsError](src/AmazonConnect/Errors/UpdateCampaignCommunicationLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignCommunicationLimitsError&gt;&gt; UpdateCampaignCommunicationLimitsAsResult(UpdateCampaignCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4968,6 +7031,33 @@ catch (ApiException<DeleteConnectInstanceConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.DeleteConnectInstanceConfigAsResult(new DeleteConnectInstanceConfigRequest
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4986,6 +7076,8 @@ catch (ApiException<DeleteConnectInstanceConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectInstanceConfigError](src/AmazonConnect/Errors/DeleteConnectInstanceConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteConnectInstanceConfigError&gt;&gt; DeleteConnectInstanceConfigAsResult(DeleteConnectInstanceConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5038,6 +7130,31 @@ catch (ApiException<DeleteConnectInstanceConfigAmazonConnectServiceConfigApiErro
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.DeleteConnectInstanceConfigAmazonConnectServiceConfigApiAsResult(
+    new DeleteConnectInstanceConfigAmazonConnectServiceConfigApiRequest { ConnectInstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5056,6 +7173,8 @@ catch (ApiException<DeleteConnectInstanceConfigAmazonConnectServiceConfigApiErro
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectInstanceConfigAmazonConnectServiceConfigApiError](src/AmazonConnect/Errors/DeleteConnectInstanceConfigAmazonConnectServiceConfigApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteConnectInstanceConfigAmazonConnectServiceConfigApiError&gt;&gt; DeleteConnectInstanceConfigAmazonConnectServiceConfigApiAsResult(DeleteConnectInstanceConfigAmazonConnectServiceConfigApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5107,6 +7226,33 @@ catch (ApiException<GetConnectInstanceConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.GetConnectInstanceConfigAsResult(new GetConnectInstanceConfigRequest
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetConnectInstanceConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5125,6 +7271,8 @@ catch (ApiException<GetConnectInstanceConfigError> ex)
 **OnSuccess**: <code>[GetConnectInstanceConfigResponse](src/AmazonConnect/Models/GetConnectInstanceConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetConnectInstanceConfigError](src/AmazonConnect/Errors/GetConnectInstanceConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetConnectInstanceConfigResponse, GetConnectInstanceConfigError&gt;&gt; GetConnectInstanceConfigAsResult(GetConnectInstanceConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5176,6 +7324,33 @@ catch (ApiException<GetConnectInstanceConfig1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.GetConnectInstanceConfig1AsResult(new GetConnectInstanceConfig1Request
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetConnectInstanceConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5194,6 +7369,8 @@ catch (ApiException<GetConnectInstanceConfig1Error> ex)
 **OnSuccess**: <code>[GetConnectInstanceConfigResponse](src/AmazonConnect/Models/GetConnectInstanceConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetConnectInstanceConfig1Error](src/AmazonConnect/Errors/GetConnectInstanceConfig1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetConnectInstanceConfigResponse, GetConnectInstanceConfig1Error&gt;&gt; GetConnectInstanceConfig1AsResult(GetConnectInstanceConfig1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5246,6 +7423,34 @@ catch (ApiException<UpdateQuickConnectConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.UpdateQuickConnectConfigAsResult(new UpdateQuickConnectConfigRequest
+{
+    InstanceId = "some example string",
+    QuickConnectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5264,6 +7469,8 @@ catch (ApiException<UpdateQuickConnectConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateQuickConnectConfigError](src/AmazonConnect/Errors/UpdateQuickConnectConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateQuickConnectConfigError&gt;&gt; UpdateQuickConnectConfigAsResult(UpdateQuickConnectConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5316,6 +7523,34 @@ catch (ApiException<UpdateUserConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.UpdateUserConfigAsResult(new UpdateUserConfigRequest
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5334,6 +7569,8 @@ catch (ApiException<UpdateUserConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserConfigError](src/AmazonConnect/Errors/UpdateUserConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserConfigError&gt;&gt; UpdateUserConfigAsResult(UpdateUserConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5390,6 +7627,34 @@ catch (ApiException<DeleteContactEvaluationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactEvaluations.DeleteContactEvaluationAsResult(new DeleteContactEvaluationRequest
+{
+    InstanceId = "some example string",
+    EvaluationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5408,6 +7673,8 @@ catch (ApiException<DeleteContactEvaluationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteContactEvaluationError](src/AmazonConnect/Errors/DeleteContactEvaluationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteContactEvaluationError&gt;&gt; DeleteContactEvaluationAsResult(DeleteContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5460,6 +7727,34 @@ catch (ApiException<DescribeContactEvaluationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactEvaluations.DescribeContactEvaluationAsResult(new DescribeContactEvaluationRequest
+{
+    InstanceId = "some example string",
+    EvaluationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeContactEvaluationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5478,6 +7773,8 @@ catch (ApiException<DescribeContactEvaluationError> ex)
 **OnSuccess**: <code>[DescribeContactEvaluationResponse](src/AmazonConnect/Models/DescribeContactEvaluationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeContactEvaluationError](src/AmazonConnect/Errors/DescribeContactEvaluationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeContactEvaluationResponse, DescribeContactEvaluationError&gt;&gt; DescribeContactEvaluationAsResult(DescribeContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5530,6 +7827,34 @@ catch (ApiException<ListContactEvaluationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactEvaluations.ListContactEvaluationsAsResult(new ListContactEvaluationsRequest
+{
+    InstanceId = "some example string",
+    ContactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListContactEvaluationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5548,6 +7873,8 @@ catch (ApiException<ListContactEvaluationsError> ex)
 **OnSuccess**: <code>[ListContactEvaluationsResponse](src/AmazonConnect/Models/ListContactEvaluationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListContactEvaluationsError](src/AmazonConnect/Errors/ListContactEvaluationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListContactEvaluationsResponse, ListContactEvaluationsError&gt;&gt; ListContactEvaluationsAsResult(ListContactEvaluationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5599,6 +7926,33 @@ catch (ApiException<StartContactEvaluationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactEvaluations.StartContactEvaluationAsResult(new StartContactEvaluationRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartContactEvaluationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5617,6 +7971,8 @@ catch (ApiException<StartContactEvaluationError> ex)
 **OnSuccess**: <code>[StartContactEvaluationResponse](src/AmazonConnect/Models/StartContactEvaluationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartContactEvaluationError](src/AmazonConnect/Errors/StartContactEvaluationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartContactEvaluationResponse, StartContactEvaluationError&gt;&gt; StartContactEvaluationAsResult(StartContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5669,6 +8025,34 @@ catch (ApiException<UpdateContactEvaluationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactEvaluations.UpdateContactEvaluationAsResult(new UpdateContactEvaluationRequest
+{
+    InstanceId = "some example string",
+    EvaluationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateContactEvaluationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5687,6 +8071,8 @@ catch (ApiException<UpdateContactEvaluationError> ex)
 **OnSuccess**: <code>[UpdateContactEvaluationResponse](src/AmazonConnect/Models/UpdateContactEvaluationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactEvaluationError](src/AmazonConnect/Errors/UpdateContactEvaluationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateContactEvaluationResponse, UpdateContactEvaluationError&gt;&gt; UpdateContactEvaluationAsResult(UpdateContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5742,6 +8128,33 @@ catch (ApiException<CreateContactFlowModuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactFlowModules.CreateContactFlowModuleAsResult(new CreateContactFlowModuleRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateContactFlowModuleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidContactFlowModuleException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidContactFlowModuleException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5760,6 +8173,8 @@ catch (ApiException<CreateContactFlowModuleError> ex)
 **OnSuccess**: <code>[CreateContactFlowModuleResponse](src/AmazonConnect/Models/CreateContactFlowModuleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateContactFlowModuleError](src/AmazonConnect/Errors/CreateContactFlowModuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateContactFlowModuleResponse, CreateContactFlowModuleError&gt;&gt; CreateContactFlowModuleAsResult(CreateContactFlowModuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5812,6 +8227,34 @@ catch (ApiException<DeleteContactFlowModuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactFlowModules.DeleteContactFlowModuleAsResult(new DeleteContactFlowModuleRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5830,6 +8273,8 @@ catch (ApiException<DeleteContactFlowModuleError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteContactFlowModuleError](src/AmazonConnect/Errors/DeleteContactFlowModuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteContactFlowModuleError&gt;&gt; DeleteContactFlowModuleAsResult(DeleteContactFlowModuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5882,6 +8327,34 @@ catch (ApiException<DescribeContactFlowModuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactFlowModules.DescribeContactFlowModuleAsResult(new DescribeContactFlowModuleRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeContactFlowModuleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5900,6 +8373,8 @@ catch (ApiException<DescribeContactFlowModuleError> ex)
 **OnSuccess**: <code>[DescribeContactFlowModuleResponse](src/AmazonConnect/Models/DescribeContactFlowModuleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeContactFlowModuleError](src/AmazonConnect/Errors/DescribeContactFlowModuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeContactFlowModuleResponse, DescribeContactFlowModuleError&gt;&gt; DescribeContactFlowModuleAsResult(DescribeContactFlowModuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5955,6 +8430,31 @@ catch (ApiException<AssociatePhoneNumberContactFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactFlows.AssociatePhoneNumberContactFlowAsResult(
+    new AssociatePhoneNumberContactFlowRequest { PhoneNumberId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5973,6 +8473,8 @@ catch (ApiException<AssociatePhoneNumberContactFlowError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociatePhoneNumberContactFlowError](src/AmazonConnect/Errors/AssociatePhoneNumberContactFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociatePhoneNumberContactFlowError&gt;&gt; AssociatePhoneNumberContactFlowAsResult(AssociatePhoneNumberContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6024,6 +8526,33 @@ catch (ApiException<CreateContactFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactFlows.CreateContactFlowAsResult(new CreateContactFlowRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateContactFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidContactFlowException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidContactFlowException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6042,6 +8571,8 @@ catch (ApiException<CreateContactFlowError> ex)
 **OnSuccess**: <code>[CreateContactFlowResponse](src/AmazonConnect/Models/CreateContactFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateContactFlowError](src/AmazonConnect/Errors/CreateContactFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateContactFlowResponse, CreateContactFlowError&gt;&gt; CreateContactFlowAsResult(CreateContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6094,6 +8625,34 @@ catch (ApiException<DeleteContactFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactFlows.DeleteContactFlowAsResult(new DeleteContactFlowRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6112,6 +8671,8 @@ catch (ApiException<DeleteContactFlowError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteContactFlowError](src/AmazonConnect/Errors/DeleteContactFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteContactFlowError&gt;&gt; DeleteContactFlowAsResult(DeleteContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6164,6 +8725,34 @@ catch (ApiException<DescribeContactFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactFlows.DescribeContactFlowAsResult(new DescribeContactFlowRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeContactFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6182,6 +8771,8 @@ catch (ApiException<DescribeContactFlowError> ex)
 **OnSuccess**: <code>[DescribeContactFlowResponse](src/AmazonConnect/Models/DescribeContactFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeContactFlowError](src/AmazonConnect/Errors/DescribeContactFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeContactFlowResponse, DescribeContactFlowError&gt;&gt; DescribeContactFlowAsResult(DescribeContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6235,6 +8826,35 @@ catch (ApiException<DisassociatePhoneNumberContactFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactFlows.DisassociatePhoneNumberContactFlowAsResult(
+    new DisassociatePhoneNumberContactFlowRequest
+    {
+        PhoneNumberId = "some example string",
+        InstanceId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6253,6 +8873,8 @@ catch (ApiException<DisassociatePhoneNumberContactFlowError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociatePhoneNumberContactFlowError](src/AmazonConnect/Errors/DisassociatePhoneNumberContactFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociatePhoneNumberContactFlowError&gt;&gt; DisassociatePhoneNumberContactFlowAsResult(DisassociatePhoneNumberContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6304,6 +8926,33 @@ catch (ApiException<ListContactFlowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContactFlows.ListContactFlowsAsResult(new ListContactFlowsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListContactFlowsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6322,6 +8971,8 @@ catch (ApiException<ListContactFlowsError> ex)
 **OnSuccess**: <code>[ListContactFlowsResponse](src/AmazonConnect/Models/ListContactFlowsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListContactFlowsError](src/AmazonConnect/Errors/ListContactFlowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListContactFlowsResponse, ListContactFlowsError&gt;&gt; ListContactFlowsAsResult(ListContactFlowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6377,6 +9028,33 @@ catch (ApiException<BatchPutContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.BatchPutContactAsResult(new BatchPutContactRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchPutContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6395,6 +9073,8 @@ catch (ApiException<BatchPutContactError> ex)
 **OnSuccess**: <code>[BatchPutContactResponse](src/AmazonConnect/Models/BatchPutContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchPutContactError](src/AmazonConnect/Errors/BatchPutContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchPutContactResponse, BatchPutContactError&gt;&gt; BatchPutContactAsResult(BatchPutContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6443,6 +9123,30 @@ catch (ApiException<CreateContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.CreateContactAsResult(new CreateContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6461,6 +9165,8 @@ catch (ApiException<CreateContactError> ex)
 **OnSuccess**: <code>[CreateContactResponse](src/AmazonConnect/Models/CreateContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateContactError](src/AmazonConnect/Errors/CreateContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateContactResponse, CreateContactError&gt;&gt; CreateContactAsResult(CreateContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6509,6 +9215,30 @@ catch (ApiException<CreateParticipantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.CreateParticipantAsResult(new CreateParticipantRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateParticipantResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6527,6 +9257,8 @@ catch (ApiException<CreateParticipantError> ex)
 **OnSuccess**: <code>[CreateParticipantResponse](src/AmazonConnect/Models/CreateParticipantResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateParticipantError](src/AmazonConnect/Errors/CreateParticipantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateParticipantResponse, CreateParticipantError&gt;&gt; CreateParticipantAsResult(CreateParticipantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6580,6 +9312,35 @@ catch (ApiException<CreatePersistentContactAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.CreatePersistentContactAssociationAsResult(
+    new CreatePersistentContactAssociationRequest
+    {
+        InstanceId = "some example string",
+        InitialContactId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePersistentContactAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6598,6 +9359,8 @@ catch (ApiException<CreatePersistentContactAssociationError> ex)
 **OnSuccess**: <code>[CreatePersistentContactAssociationResponse](src/AmazonConnect/Models/CreatePersistentContactAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreatePersistentContactAssociationError](src/AmazonConnect/Errors/CreatePersistentContactAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePersistentContactAssociationResponse, CreatePersistentContactAssociationError&gt;&gt; CreatePersistentContactAssociationAsResult(CreatePersistentContactAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6650,6 +9413,34 @@ catch (ApiException<DeleteContactDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.DeleteContactDataAsResult(new DeleteContactDataRequest
+{
+    InstanceId = "some example string",
+    ContactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6668,6 +9459,8 @@ catch (ApiException<DeleteContactDataError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteContactDataError](src/AmazonConnect/Errors/DeleteContactDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteContactDataError&gt;&gt; DeleteContactDataAsResult(DeleteContactDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6720,6 +9513,34 @@ catch (ApiException<DescribeContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.DescribeContactAsResult(new DescribeContactRequest
+{
+    InstanceId = "some example string",
+    ContactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6738,6 +9559,8 @@ catch (ApiException<DescribeContactError> ex)
 **OnSuccess**: <code>[DescribeContactResponse](src/AmazonConnect/Models/DescribeContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeContactError](src/AmazonConnect/Errors/DescribeContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeContactResponse, DescribeContactError&gt;&gt; DescribeContactAsResult(DescribeContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6790,6 +9613,34 @@ catch (ApiException<DismissUserContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.DismissUserContactAsResult(new DismissUserContactRequest
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6808,6 +9659,8 @@ catch (ApiException<DismissUserContactError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DismissUserContactError](src/AmazonConnect/Errors/DismissUserContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DismissUserContactError&gt;&gt; DismissUserContactAsResult(DismissUserContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6860,6 +9713,34 @@ catch (ApiException<GetContactAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.GetContactAttributesAsResult(new GetContactAttributesRequest
+{
+    InstanceId = "some example string",
+    InitialContactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetContactAttributesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6878,6 +9759,8 @@ catch (ApiException<GetContactAttributesError> ex)
 **OnSuccess**: <code>[GetContactAttributesResponse](src/AmazonConnect/Models/GetContactAttributesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetContactAttributesError](src/AmazonConnect/Errors/GetContactAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetContactAttributesResponse, GetContactAttributesError&gt;&gt; GetContactAttributesAsResult(GetContactAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6930,6 +9813,34 @@ catch (ApiException<ListAssociatedContactsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.ListAssociatedContactsAsResult(new ListAssociatedContactsRequest
+{
+    InstanceId = "some example string",
+    ContactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssociatedContactsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6948,6 +9859,8 @@ catch (ApiException<ListAssociatedContactsError> ex)
 **OnSuccess**: <code>[ListAssociatedContactsResponse](src/AmazonConnect/Models/ListAssociatedContactsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListAssociatedContactsError](src/AmazonConnect/Errors/ListAssociatedContactsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssociatedContactsResponse, ListAssociatedContactsError&gt;&gt; ListAssociatedContactsAsResult(ListAssociatedContactsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7001,6 +9914,35 @@ catch (ApiException<ListContactReferencesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.ListContactReferencesAsResult(new ListContactReferencesRequest
+{
+    InstanceId = "some example string",
+    ContactId = "some example string",
+    ReferenceTypes = [ReferenceType.Url],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListContactReferencesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7019,6 +9961,8 @@ catch (ApiException<ListContactReferencesError> ex)
 **OnSuccess**: <code>[ListContactReferencesResponse](src/AmazonConnect/Models/ListContactReferencesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListContactReferencesError](src/AmazonConnect/Errors/ListContactReferencesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListContactReferencesResponse, ListContactReferencesError&gt;&gt; ListContactReferencesAsResult(ListContactReferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7072,6 +10016,35 @@ catch (ApiException<ListRealtimeContactAnalysisSegmentsV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.ListRealtimeContactAnalysisSegmentsV2AsResult(
+    new ListRealtimeContactAnalysisSegmentsV2Request
+    {
+        InstanceId = "some example string",
+        ContactId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRealtimeContactAnalysisSegmentsV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7090,6 +10063,8 @@ catch (ApiException<ListRealtimeContactAnalysisSegmentsV2Error> ex)
 **OnSuccess**: <code>[ListRealtimeContactAnalysisSegmentsV2Response](src/AmazonConnect/Models/ListRealtimeContactAnalysisSegmentsV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRealtimeContactAnalysisSegmentsV2Error](src/AmazonConnect/Errors/ListRealtimeContactAnalysisSegmentsV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRealtimeContactAnalysisSegmentsV2Response, ListRealtimeContactAnalysisSegmentsV2Error&gt;&gt; ListRealtimeContactAnalysisSegmentsV2AsResult(ListRealtimeContactAnalysisSegmentsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7138,6 +10113,30 @@ catch (ApiException<MonitorContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.MonitorContactAsResult(new MonitorContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MonitorContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7156,6 +10155,8 @@ catch (ApiException<MonitorContactError> ex)
 **OnSuccess**: <code>[MonitorContactResponse](src/AmazonConnect/Models/MonitorContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[MonitorContactError](src/AmazonConnect/Errors/MonitorContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MonitorContactResponse, MonitorContactError&gt;&gt; MonitorContactAsResult(MonitorContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7204,6 +10205,30 @@ catch (ApiException<PauseContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.PauseContactAsResult(new PauseContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7222,6 +10247,8 @@ catch (ApiException<PauseContactError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PauseContactError](src/AmazonConnect/Errors/PauseContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, PauseContactError&gt;&gt; PauseContactAsResult(PauseContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7270,6 +10297,30 @@ catch (ApiException<ResumeContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.ResumeContactAsResult(new ResumeContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7288,6 +10339,8 @@ catch (ApiException<ResumeContactError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ResumeContactError](src/AmazonConnect/Errors/ResumeContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, ResumeContactError&gt;&gt; ResumeContactAsResult(ResumeContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7336,6 +10389,30 @@ catch (ApiException<ResumeContactRecordingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.ResumeContactRecordingAsResult(new ResumeContactRecordingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7354,6 +10431,8 @@ catch (ApiException<ResumeContactRecordingError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ResumeContactRecordingError](src/AmazonConnect/Errors/ResumeContactRecordingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, ResumeContactRecordingError&gt;&gt; ResumeContactRecordingAsResult(ResumeContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7402,6 +10481,30 @@ catch (ApiException<SearchContactsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.SearchContactsAsResult(new SearchContactsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchContactsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7420,6 +10523,8 @@ catch (ApiException<SearchContactsError> ex)
 **OnSuccess**: <code>[SearchContactsResponse](src/AmazonConnect/Models/SearchContactsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchContactsError](src/AmazonConnect/Errors/SearchContactsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchContactsResponse, SearchContactsError&gt;&gt; SearchContactsAsResult(SearchContactsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7468,6 +10573,30 @@ catch (ApiException<StartAssistantContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartAssistantContactAsResult(new StartAssistantContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartAssistantContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7486,6 +10615,8 @@ catch (ApiException<StartAssistantContactError> ex)
 **OnSuccess**: <code>[StartAssistantContactResponse](src/AmazonConnect/Models/StartAssistantContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartAssistantContactError](src/AmazonConnect/Errors/StartAssistantContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartAssistantContactResponse, StartAssistantContactError&gt;&gt; StartAssistantContactAsResult(StartAssistantContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7534,6 +10665,30 @@ catch (ApiException<StartChatContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartChatContactAsResult(new StartChatContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartChatContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7552,6 +10707,8 @@ catch (ApiException<StartChatContactError> ex)
 **OnSuccess**: <code>[StartChatContactResponse](src/AmazonConnect/Models/StartChatContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartChatContactError](src/AmazonConnect/Errors/StartChatContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartChatContactResponse, StartChatContactError&gt;&gt; StartChatContactAsResult(StartChatContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7605,6 +10762,35 @@ catch (ApiException<StartContactConversationalAnalyticsJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartContactConversationalAnalyticsJobAsResult(
+    new StartContactConversationalAnalyticsJobRequest
+    {
+        InstanceId = "some example string",
+        ContactId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartContactConversationalAnalyticsJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7623,6 +10809,8 @@ catch (ApiException<StartContactConversationalAnalyticsJobError> ex)
 **OnSuccess**: <code>[StartContactConversationalAnalyticsJobResponse](src/AmazonConnect/Models/StartContactConversationalAnalyticsJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartContactConversationalAnalyticsJobError](src/AmazonConnect/Errors/StartContactConversationalAnalyticsJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartContactConversationalAnalyticsJobResponse, StartContactConversationalAnalyticsJobError&gt;&gt; StartContactConversationalAnalyticsJobAsResult(StartContactConversationalAnalyticsJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7671,6 +10859,30 @@ catch (ApiException<StartContactMediaProcessingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartContactMediaProcessingAsResult(new StartContactMediaProcessingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7689,6 +10901,8 @@ catch (ApiException<StartContactMediaProcessingError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartContactMediaProcessingError](src/AmazonConnect/Errors/StartContactMediaProcessingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartContactMediaProcessingError&gt;&gt; StartContactMediaProcessingAsResult(StartContactMediaProcessingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7737,6 +10951,30 @@ catch (ApiException<StartContactRecordingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartContactRecordingAsResult(new StartContactRecordingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7755,6 +10993,8 @@ catch (ApiException<StartContactRecordingError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartContactRecordingError](src/AmazonConnect/Errors/StartContactRecordingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartContactRecordingError&gt;&gt; StartContactRecordingAsResult(StartContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7803,6 +11043,30 @@ catch (ApiException<StartContactStreamingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartContactStreamingAsResult(new StartContactStreamingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartContactStreamingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7821,6 +11085,8 @@ catch (ApiException<StartContactStreamingError> ex)
 **OnSuccess**: <code>[StartContactStreamingResponse](src/AmazonConnect/Models/StartContactStreamingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartContactStreamingError](src/AmazonConnect/Errors/StartContactStreamingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartContactStreamingResponse, StartContactStreamingError&gt;&gt; StartContactStreamingAsResult(StartContactStreamingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7869,6 +11135,30 @@ catch (ApiException<StartEmailContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartEmailContactAsResult(new StartEmailContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartEmailContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7887,6 +11177,8 @@ catch (ApiException<StartEmailContactError> ex)
 **OnSuccess**: <code>[StartEmailContactResponse](src/AmazonConnect/Models/StartEmailContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartEmailContactError](src/AmazonConnect/Errors/StartEmailContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartEmailContactResponse, StartEmailContactError&gt;&gt; StartEmailContactAsResult(StartEmailContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7935,6 +11227,30 @@ catch (ApiException<StartOutboundChatContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartOutboundChatContactAsResult(new StartOutboundChatContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartOutboundChatContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7953,6 +11269,8 @@ catch (ApiException<StartOutboundChatContactError> ex)
 **OnSuccess**: <code>[StartOutboundChatContactResponse](src/AmazonConnect/Models/StartOutboundChatContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartOutboundChatContactError](src/AmazonConnect/Errors/StartOutboundChatContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartOutboundChatContactResponse, StartOutboundChatContactError&gt;&gt; StartOutboundChatContactAsResult(StartOutboundChatContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8001,6 +11319,30 @@ catch (ApiException<StartOutboundEmailContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartOutboundEmailContactAsResult(new StartOutboundEmailContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartOutboundEmailContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8019,6 +11361,8 @@ catch (ApiException<StartOutboundEmailContactError> ex)
 **OnSuccess**: <code>[StartOutboundEmailContactResponse](src/AmazonConnect/Models/StartOutboundEmailContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartOutboundEmailContactError](src/AmazonConnect/Errors/StartOutboundEmailContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartOutboundEmailContactResponse, StartOutboundEmailContactError&gt;&gt; StartOutboundEmailContactAsResult(StartOutboundEmailContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8067,6 +11411,30 @@ catch (ApiException<StartOutboundVoiceContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartOutboundVoiceContactAsResult(new StartOutboundVoiceContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartOutboundVoiceContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8085,6 +11453,8 @@ catch (ApiException<StartOutboundVoiceContactError> ex)
 **OnSuccess**: <code>[StartOutboundVoiceContactResponse](src/AmazonConnect/Models/StartOutboundVoiceContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartOutboundVoiceContactError](src/AmazonConnect/Errors/StartOutboundVoiceContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartOutboundVoiceContactResponse, StartOutboundVoiceContactError&gt;&gt; StartOutboundVoiceContactAsResult(StartOutboundVoiceContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8133,6 +11503,30 @@ catch (ApiException<StartScreenSharingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartScreenSharingAsResult(new StartScreenSharingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8151,6 +11545,8 @@ catch (ApiException<StartScreenSharingError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartScreenSharingError](src/AmazonConnect/Errors/StartScreenSharingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartScreenSharingError&gt;&gt; StartScreenSharingAsResult(StartScreenSharingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8199,6 +11595,30 @@ catch (ApiException<StartTaskContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartTaskContactAsResult(new StartTaskContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartTaskContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8217,6 +11637,8 @@ catch (ApiException<StartTaskContactError> ex)
 **OnSuccess**: <code>[StartTaskContactResponse](src/AmazonConnect/Models/StartTaskContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartTaskContactError](src/AmazonConnect/Errors/StartTaskContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartTaskContactResponse, StartTaskContactError&gt;&gt; StartTaskContactAsResult(StartTaskContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8265,6 +11687,30 @@ catch (ApiException<StartWebRtcContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StartWebRtcContactAsResult(new StartWebRtcContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartWebRtcContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8283,6 +11729,8 @@ catch (ApiException<StartWebRtcContactError> ex)
 **OnSuccess**: <code>[StartWebRtcContactResponse](src/AmazonConnect/Models/StartWebRtcContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartWebRtcContactError](src/AmazonConnect/Errors/StartWebRtcContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartWebRtcContactResponse, StartWebRtcContactError&gt;&gt; StartWebRtcContactAsResult(StartWebRtcContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8331,6 +11779,30 @@ catch (ApiException<StopContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StopContactAsResult(new StopContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8349,6 +11821,8 @@ catch (ApiException<StopContactError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StopContactError](src/AmazonConnect/Errors/StopContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopContactError&gt;&gt; StopContactAsResult(StopContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8397,6 +11871,30 @@ catch (ApiException<StopContactMediaProcessingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StopContactMediaProcessingAsResult(new StopContactMediaProcessingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8415,6 +11913,8 @@ catch (ApiException<StopContactMediaProcessingError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StopContactMediaProcessingError](src/AmazonConnect/Errors/StopContactMediaProcessingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopContactMediaProcessingError&gt;&gt; StopContactMediaProcessingAsResult(StopContactMediaProcessingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8463,6 +11963,30 @@ catch (ApiException<StopContactRecordingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StopContactRecordingAsResult(new StopContactRecordingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8481,6 +12005,8 @@ catch (ApiException<StopContactRecordingError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StopContactRecordingError](src/AmazonConnect/Errors/StopContactRecordingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopContactRecordingError&gt;&gt; StopContactRecordingAsResult(StopContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8529,6 +12055,30 @@ catch (ApiException<StopContactStreamingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.StopContactStreamingAsResult(new StopContactStreamingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8547,6 +12097,8 @@ catch (ApiException<StopContactStreamingError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StopContactStreamingError](src/AmazonConnect/Errors/StopContactStreamingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopContactStreamingError&gt;&gt; StopContactStreamingAsResult(StopContactStreamingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8595,6 +12147,30 @@ catch (ApiException<SuspendContactRecordingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.SuspendContactRecordingAsResult(new SuspendContactRecordingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8613,6 +12189,8 @@ catch (ApiException<SuspendContactRecordingError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SuspendContactRecordingError](src/AmazonConnect/Errors/SuspendContactRecordingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, SuspendContactRecordingError&gt;&gt; SuspendContactRecordingAsResult(SuspendContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8661,6 +12239,30 @@ catch (ApiException<TagContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.TagContactAsResult(new TagContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8679,6 +12281,8 @@ catch (ApiException<TagContactError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[TagContactError](src/AmazonConnect/Errors/TagContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagContactError&gt;&gt; TagContactAsResult(TagContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8727,6 +12331,30 @@ catch (ApiException<TransferContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.TransferContactAsResult(new TransferContactRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TransferContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8745,6 +12373,8 @@ catch (ApiException<TransferContactError> ex)
 **OnSuccess**: <code>[TransferContactResponse](src/AmazonConnect/Models/TransferContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[TransferContactError](src/AmazonConnect/Errors/TransferContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TransferContactResponse, TransferContactError&gt;&gt; TransferContactAsResult(TransferContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8798,6 +12428,35 @@ catch (ApiException<UntagContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.UntagContactAsResult(new UntagContactRequest
+{
+    ContactId = "some example string",
+    InstanceId = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8816,6 +12475,8 @@ catch (ApiException<UntagContactError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UntagContactError](src/AmazonConnect/Errors/UntagContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagContactError&gt;&gt; UntagContactAsResult(UntagContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8868,6 +12529,34 @@ catch (ApiException<UpdateContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.UpdateContactAsResult(new UpdateContactRequest
+{
+    InstanceId = "some example string",
+    ContactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8886,6 +12575,8 @@ catch (ApiException<UpdateContactError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactError](src/AmazonConnect/Errors/UpdateContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactError&gt;&gt; UpdateContactAsResult(UpdateContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8934,6 +12625,30 @@ catch (ApiException<UpdateContactAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.UpdateContactAttributesAsResult(new UpdateContactAttributesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8952,6 +12667,8 @@ catch (ApiException<UpdateContactAttributesError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactAttributesError](src/AmazonConnect/Errors/UpdateContactAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactAttributesError&gt;&gt; UpdateContactAttributesAsResult(UpdateContactAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9000,6 +12717,30 @@ catch (ApiException<UpdateContactScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.UpdateContactScheduleAsResult(new UpdateContactScheduleRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9018,6 +12759,8 @@ catch (ApiException<UpdateContactScheduleError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactScheduleError](src/AmazonConnect/Errors/UpdateContactScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactScheduleError&gt;&gt; UpdateContactScheduleAsResult(UpdateContactScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9066,6 +12809,30 @@ catch (ApiException<UpdateContactTaskTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.UpdateContactTaskTemplateAsResult(new UpdateContactTaskTemplateRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9084,6 +12851,8 @@ catch (ApiException<UpdateContactTaskTemplateError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactTaskTemplateError](src/AmazonConnect/Errors/UpdateContactTaskTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactTaskTemplateError&gt;&gt; UpdateContactTaskTemplateAsResult(UpdateContactTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9132,6 +12901,31 @@ catch (ApiException<UpdateParticipantAuthenticationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.UpdateParticipantAuthenticationAsResult(
+    new UpdateParticipantAuthenticationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9150,6 +12944,8 @@ catch (ApiException<UpdateParticipantAuthenticationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateParticipantAuthenticationError](src/AmazonConnect/Errors/UpdateParticipantAuthenticationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateParticipantAuthenticationError&gt;&gt; UpdateParticipantAuthenticationAsResult(UpdateParticipantAuthenticationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9202,6 +12998,34 @@ catch (ApiException<UpdateParticipantRoleConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.UpdateParticipantRoleConfigAsResult(new UpdateParticipantRoleConfigRequest
+{
+    InstanceId = "some example string",
+    ContactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9220,6 +13044,8 @@ catch (ApiException<UpdateParticipantRoleConfigError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateParticipantRoleConfigError](src/AmazonConnect/Errors/UpdateParticipantRoleConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateParticipantRoleConfigError&gt;&gt; UpdateParticipantRoleConfigAsResult(UpdateParticipantRoleConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9276,6 +13102,34 @@ catch (ApiException<UpdateContactFlowContentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Content.UpdateContactFlowContentAsResult(new UpdateContactFlowContentRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidContactFlowException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidContactFlowException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9294,6 +13148,8 @@ catch (ApiException<UpdateContactFlowContentError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactFlowContentError](src/AmazonConnect/Errors/UpdateContactFlowContentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactFlowContentError&gt;&gt; UpdateContactFlowContentAsResult(UpdateContactFlowContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9346,6 +13202,34 @@ catch (ApiException<UpdateContactFlowModuleContentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Content.UpdateContactFlowModuleContentAsResult(new UpdateContactFlowModuleContentRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidContactFlowModuleException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidContactFlowModuleException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9364,6 +13248,8 @@ catch (ApiException<UpdateContactFlowModuleContentError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactFlowModuleContentError](src/AmazonConnect/Errors/UpdateContactFlowModuleContentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactFlowModuleContentError&gt;&gt; UpdateContactFlowModuleContentAsResult(UpdateContactFlowModuleContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9416,6 +13302,34 @@ catch (ApiException<UpdateMetricContentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Content.UpdateMetricContentAsResult(new UpdateMetricContentRequest
+{
+    InstanceId = "some example string",
+    MetricId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9434,6 +13348,8 @@ catch (ApiException<UpdateMetricContentError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateMetricContentError](src/AmazonConnect/Errors/UpdateMetricContentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateMetricContentError&gt;&gt; UpdateMetricContentAsResult(UpdateMetricContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9489,6 +13405,33 @@ catch (ApiException<CreateDataTableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataTables.CreateDataTableAsResult(new CreateDataTableRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDataTableResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9507,6 +13450,8 @@ catch (ApiException<CreateDataTableError> ex)
 **OnSuccess**: <code>[CreateDataTableResponse](src/AmazonConnect/Models/CreateDataTableResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDataTableError](src/AmazonConnect/Errors/CreateDataTableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDataTableResponse, CreateDataTableError&gt;&gt; CreateDataTableAsResult(CreateDataTableRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9559,6 +13504,34 @@ catch (ApiException<DeleteDataTableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataTables.DeleteDataTableAsResult(new DeleteDataTableRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9577,6 +13550,8 @@ catch (ApiException<DeleteDataTableError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDataTableError](src/AmazonConnect/Errors/DeleteDataTableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteDataTableError&gt;&gt; DeleteDataTableAsResult(DeleteDataTableRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9629,6 +13604,34 @@ catch (ApiException<DescribeDataTableError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataTables.DescribeDataTableAsResult(new DescribeDataTableRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDataTableResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9647,6 +13650,8 @@ catch (ApiException<DescribeDataTableError> ex)
 **OnSuccess**: <code>[DescribeDataTableResponse](src/AmazonConnect/Models/DescribeDataTableResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeDataTableError](src/AmazonConnect/Errors/DescribeDataTableError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDataTableResponse, DescribeDataTableError&gt;&gt; DescribeDataTableAsResult(DescribeDataTableRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9698,6 +13703,33 @@ catch (ApiException<ListDataTablesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataTables.ListDataTablesAsResult(new ListDataTablesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataTablesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9716,6 +13748,8 @@ catch (ApiException<ListDataTablesError> ex)
 **OnSuccess**: <code>[ListDataTablesResponse](src/AmazonConnect/Models/ListDataTablesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDataTablesError](src/AmazonConnect/Errors/ListDataTablesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataTablesResponse, ListDataTablesError&gt;&gt; ListDataTablesAsResult(ListDataTablesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9768,6 +13802,34 @@ catch (ApiException<UpdateDataTableMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataTables.UpdateDataTableMetadataAsResult(new UpdateDataTableMetadataRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDataTableMetadataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9786,6 +13848,8 @@ catch (ApiException<UpdateDataTableMetadataError> ex)
 **OnSuccess**: <code>[UpdateDataTableMetadataResponse](src/AmazonConnect/Models/UpdateDataTableMetadataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDataTableMetadataError](src/AmazonConnect/Errors/UpdateDataTableMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDataTableMetadataResponse, UpdateDataTableMetadataError&gt;&gt; UpdateDataTableMetadataAsResult(UpdateDataTableMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9838,6 +13902,30 @@ catch (ApiException<CreateDataIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dataintegrations.CreateDataIntegrationAsResult(new CreateDataIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDataIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9856,6 +13944,8 @@ catch (ApiException<CreateDataIntegrationError> ex)
 **OnSuccess**: <code>[CreateDataIntegrationResponse](src/AmazonConnect/Models/CreateDataIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDataIntegrationError](src/AmazonConnect/Errors/CreateDataIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDataIntegrationResponse, CreateDataIntegrationError&gt;&gt; CreateDataIntegrationAsResult(CreateDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9907,6 +13997,33 @@ catch (ApiException<DeleteDataIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dataintegrations.DeleteDataIntegrationAsResult(new DeleteDataIntegrationRequest
+{
+    DataIntegrationIdentifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9925,6 +14042,8 @@ catch (ApiException<DeleteDataIntegrationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDataIntegrationError](src/AmazonConnect/Errors/DeleteDataIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteDataIntegrationError&gt;&gt; DeleteDataIntegrationAsResult(DeleteDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9976,6 +14095,33 @@ catch (ApiException<GetDataIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dataintegrations.GetDataIntegrationAsResult(new GetDataIntegrationRequest
+{
+    Identifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDataIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9994,6 +14140,8 @@ catch (ApiException<GetDataIntegrationError> ex)
 **OnSuccess**: <code>[GetDataIntegrationResponse](src/AmazonConnect/Models/GetDataIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetDataIntegrationError](src/AmazonConnect/Errors/GetDataIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDataIntegrationResponse, GetDataIntegrationError&gt;&gt; GetDataIntegrationAsResult(GetDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10042,6 +14190,30 @@ catch (ApiException<ListDataIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dataintegrations.ListDataIntegrationsAsResult(new ListDataIntegrationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10060,6 +14232,8 @@ catch (ApiException<ListDataIntegrationsError> ex)
 **OnSuccess**: <code>[ListDataIntegrationsResponse](src/AmazonConnect/Models/ListDataIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDataIntegrationsError](src/AmazonConnect/Errors/ListDataIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataIntegrationsResponse, ListDataIntegrationsError&gt;&gt; ListDataIntegrationsAsResult(ListDataIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10111,6 +14285,33 @@ catch (ApiException<UpdateDataIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dataintegrations.UpdateDataIntegrationAsResult(new UpdateDataIntegrationRequest
+{
+    Identifier = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10129,6 +14330,8 @@ catch (ApiException<UpdateDataIntegrationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDataIntegrationError](src/AmazonConnect/Errors/UpdateDataIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateDataIntegrationError&gt;&gt; UpdateDataIntegrationAsResult(UpdateDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10181,6 +14384,30 @@ catch (ApiException<CreateDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.CreateDomainAsResult(new CreateDomainOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10199,6 +14426,8 @@ catch (ApiException<CreateDomainError> ex)
 **OnSuccess**: <code>[CreateDomainResponse](src/AmazonConnect/Models/CreateDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDomainError](src/AmazonConnect/Errors/CreateDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDomainResponse, CreateDomainError&gt;&gt; CreateDomainAsResult(CreateDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10248,6 +14477,31 @@ catch (ApiException<CreateDomainAmazonConnectServiceDomainApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.CreateDomainAmazonConnectServiceDomainApiAsResult(
+    new CreateDomainAmazonConnectServiceDomainApiRequest { DomainName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileCreateDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10266,6 +14520,8 @@ catch (ApiException<CreateDomainAmazonConnectServiceDomainApiError> ex)
 **OnSuccess**: <code>[ProfileCreateDomainResponse](src/AmazonConnect/Models/ProfileCreateDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDomainAmazonConnectServiceDomainApiError](src/AmazonConnect/Errors/CreateDomainAmazonConnectServiceDomainApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileCreateDomainResponse, CreateDomainAmazonConnectServiceDomainApiError&gt;&gt; CreateDomainAmazonConnectServiceDomainApiAsResult(CreateDomainAmazonConnectServiceDomainApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10317,6 +14573,27 @@ catch (ApiException<CreateDomainAmazonConnectServiceDomainApiVariantAthcqdError>
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.CreateDomainAmazonConnectServiceDomainApiVariantAthcqdAsResult(
+    new CreateDomainAmazonConnectServiceDomainApiVariantAthcqdRequest { XAmzTarget = XAmzTarget.VoiceIdCreateDomain });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10335,6 +14612,8 @@ catch (ApiException<CreateDomainAmazonConnectServiceDomainApiVariantAthcqdError>
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDomainAmazonConnectServiceDomainApiVariantAthcqdError](src/AmazonConnect/Errors/CreateDomainAmazonConnectServiceDomainApiVariantAthcqdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDomainAmazonConnectServiceDomainApiVariantAthcqdError&gt;&gt; CreateDomainAmazonConnectServiceDomainApiVariantAthcqdAsResult(CreateDomainAmazonConnectServiceDomainApiVariantAthcqdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10386,6 +14665,33 @@ catch (ApiException<DeleteDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.DeleteDomainAsResult(new DeleteDomainOperationRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10404,6 +14710,8 @@ catch (ApiException<DeleteDomainError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDomainError](src/AmazonConnect/Errors/DeleteDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteDomainError&gt;&gt; DeleteDomainAsResult(DeleteDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10453,6 +14761,31 @@ catch (ApiException<DeleteDomainAmazonConnectServiceDomainApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.DeleteDomainAmazonConnectServiceDomainApiAsResult(
+    new DeleteDomainAmazonConnectServiceDomainApiRequest { DomainName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileDeleteDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10471,6 +14804,8 @@ catch (ApiException<DeleteDomainAmazonConnectServiceDomainApiError> ex)
 **OnSuccess**: <code>[ProfileDeleteDomainResponse](src/AmazonConnect/Models/ProfileDeleteDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDomainAmazonConnectServiceDomainApiError](src/AmazonConnect/Errors/DeleteDomainAmazonConnectServiceDomainApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileDeleteDomainResponse, DeleteDomainAmazonConnectServiceDomainApiError&gt;&gt; DeleteDomainAmazonConnectServiceDomainApiAsResult(DeleteDomainAmazonConnectServiceDomainApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10522,6 +14857,30 @@ catch (ApiException<DeleteDomainAmazonConnectServiceDomainApiPostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.DeleteDomainAmazonConnectServiceDomainApiPostAsResult(
+    new DeleteDomainAmazonConnectServiceDomainApiPostRequest
+    {
+        XAmzTarget = XAmzTargetDeleteDomain.VoiceIdDeleteDomain,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10540,6 +14899,8 @@ catch (ApiException<DeleteDomainAmazonConnectServiceDomainApiPostError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDomainAmazonConnectServiceDomainApiPostError](src/AmazonConnect/Errors/DeleteDomainAmazonConnectServiceDomainApiPostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDomainAmazonConnectServiceDomainApiPostError&gt;&gt; DeleteDomainAmazonConnectServiceDomainApiPostAsResult(DeleteDomainAmazonConnectServiceDomainApiPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10590,6 +14951,29 @@ catch (ApiException<DescribeDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.DescribeDomainAsResult(new DescribeDomainOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeDomain.VoiceIdDescribeDomain,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10608,6 +14992,8 @@ catch (ApiException<DescribeDomainError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainError](src/AmazonConnect/Errors/DescribeDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDomainError&gt;&gt; DescribeDomainAsResult(DescribeDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10656,6 +15042,30 @@ catch (ApiException<GetDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.GetDomainAsResult(new GetDomainRequest { DomainId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10674,6 +15084,8 @@ catch (ApiException<GetDomainError> ex)
 **OnSuccess**: <code>[GetDomainResponse](src/AmazonConnect/Models/GetDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetDomainError](src/AmazonConnect/Errors/GetDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDomainResponse, GetDomainError&gt;&gt; GetDomainAsResult(GetDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10723,6 +15135,31 @@ catch (ApiException<GetDomainAmazonConnectServiceDomainApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.GetDomainAmazonConnectServiceDomainApiAsResult(
+    new GetDomainAmazonConnectServiceDomainApiRequest { DomainName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileGetDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10741,6 +15178,8 @@ catch (ApiException<GetDomainAmazonConnectServiceDomainApiError> ex)
 **OnSuccess**: <code>[ProfileGetDomainResponse](src/AmazonConnect/Models/ProfileGetDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetDomainAmazonConnectServiceDomainApiError](src/AmazonConnect/Errors/GetDomainAmazonConnectServiceDomainApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileGetDomainResponse, GetDomainAmazonConnectServiceDomainApiError&gt;&gt; GetDomainAmazonConnectServiceDomainApiAsResult(GetDomainAmazonConnectServiceDomainApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10789,6 +15228,30 @@ catch (ApiException<ListDomainsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.ListDomainsAsResult(new ListDomainsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileListDomainsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10807,6 +15270,8 @@ catch (ApiException<ListDomainsError> ex)
 **OnSuccess**: <code>[ProfileListDomainsResponse](src/AmazonConnect/Models/ProfileListDomainsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDomainsError](src/AmazonConnect/Errors/ListDomainsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileListDomainsResponse, ListDomainsError&gt;&gt; ListDomainsAsResult(ListDomainsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10857,6 +15322,27 @@ catch (ApiException<ListDomainsAmazonConnectServiceDomainApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.ListDomainsAmazonConnectServiceDomainApiAsResult(
+    new ListDomainsAmazonConnectServiceDomainApiRequest { XAmzTarget = XAmzTargetListDomains.VoiceIdListDomains });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10875,6 +15361,8 @@ catch (ApiException<ListDomainsAmazonConnectServiceDomainApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDomainsAmazonConnectServiceDomainApiError](src/AmazonConnect/Errors/ListDomainsAmazonConnectServiceDomainApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDomainsAmazonConnectServiceDomainApiError&gt;&gt; ListDomainsAmazonConnectServiceDomainApiAsResult(ListDomainsAmazonConnectServiceDomainApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10926,6 +15414,33 @@ catch (ApiException<UpdateDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.UpdateDomainAsResult(new UpdateDomainOperationRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10944,6 +15459,8 @@ catch (ApiException<UpdateDomainError> ex)
 **OnSuccess**: <code>[UpdateDomainResponse](src/AmazonConnect/Models/UpdateDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDomainError](src/AmazonConnect/Errors/UpdateDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDomainResponse, UpdateDomainError&gt;&gt; UpdateDomainAsResult(UpdateDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10995,6 +15512,27 @@ catch (ApiException<UpdateDomainAmazonConnectServiceDomainApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainApi.UpdateDomainAmazonConnectServiceDomainApiAsResult(
+    new UpdateDomainAmazonConnectServiceDomainApiRequest { XAmzTarget = XAmzTargetUpdateDomain.VoiceIdUpdateDomain });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11013,6 +15551,8 @@ catch (ApiException<UpdateDomainAmazonConnectServiceDomainApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDomainAmazonConnectServiceDomainApiError](src/AmazonConnect/Errors/UpdateDomainAmazonConnectServiceDomainApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDomainAmazonConnectServiceDomainApiError&gt;&gt; UpdateDomainAmazonConnectServiceDomainApiAsResult(UpdateDomainAmazonConnectServiceDomainApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11069,6 +15609,34 @@ catch (ApiException<DeleteDomainObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainObjectTypes.DeleteDomainObjectTypeAsResult(new DeleteDomainObjectTypeRequest
+{
+    DomainName = "some example string",
+    ObjectTypeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11087,6 +15655,8 @@ catch (ApiException<DeleteDomainObjectTypeError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDomainObjectTypeError](src/AmazonConnect/Errors/DeleteDomainObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteDomainObjectTypeError&gt;&gt; DeleteDomainObjectTypeAsResult(DeleteDomainObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11139,6 +15709,34 @@ catch (ApiException<GetDomainObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainObjectTypes.GetDomainObjectTypeAsResult(new GetDomainObjectTypeRequest
+{
+    DomainName = "some example string",
+    ObjectTypeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDomainObjectTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11157,6 +15755,8 @@ catch (ApiException<GetDomainObjectTypeError> ex)
 **OnSuccess**: <code>[GetDomainObjectTypeResponse](src/AmazonConnect/Models/GetDomainObjectTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetDomainObjectTypeError](src/AmazonConnect/Errors/GetDomainObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDomainObjectTypeResponse, GetDomainObjectTypeError&gt;&gt; GetDomainObjectTypeAsResult(GetDomainObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11208,6 +15808,33 @@ catch (ApiException<ListDomainObjectTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainObjectTypes.ListDomainObjectTypesAsResult(new ListDomainObjectTypesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDomainObjectTypesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11226,6 +15853,8 @@ catch (ApiException<ListDomainObjectTypesError> ex)
 **OnSuccess**: <code>[ListDomainObjectTypesResponse](src/AmazonConnect/Models/ListDomainObjectTypesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDomainObjectTypesError](src/AmazonConnect/Errors/ListDomainObjectTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDomainObjectTypesResponse, ListDomainObjectTypesError&gt;&gt; ListDomainObjectTypesAsResult(ListDomainObjectTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11278,6 +15907,34 @@ catch (ApiException<PutDomainObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DomainObjectTypes.PutDomainObjectTypeAsResult(new PutDomainObjectTypeRequest
+{
+    DomainName = "some example string",
+    ObjectTypeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutDomainObjectTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11296,6 +15953,8 @@ catch (ApiException<PutDomainObjectTypeError> ex)
 **OnSuccess**: <code>[PutDomainObjectTypeResponse](src/AmazonConnect/Models/PutDomainObjectTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutDomainObjectTypeError](src/AmazonConnect/Errors/PutDomainObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutDomainObjectTypeResponse, PutDomainObjectTypeError&gt;&gt; PutDomainObjectTypeAsResult(PutDomainObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11348,6 +16007,30 @@ catch (ApiException<ListDomains2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.ListDomains2AsResult(new ListDomains2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileListDomainsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11366,6 +16049,8 @@ catch (ApiException<ListDomains2Error> ex)
 **OnSuccess**: <code>[ProfileListDomainsResponse](src/AmazonConnect/Models/ProfileListDomainsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDomains2Error](src/AmazonConnect/Errors/ListDomains2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileListDomainsResponse, ListDomains2Error&gt;&gt; ListDomains2AsResult(ListDomains2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11416,6 +16101,27 @@ catch (ApiException<ListDomainsAmazonConnectServiceDomainsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.ListDomainsAmazonConnectServiceDomainsApiAsResult(
+    new ListDomainsAmazonConnectServiceDomainsApiRequest { XAmzTarget = XAmzTargetListDomains.VoiceIdListDomains });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11434,6 +16140,8 @@ catch (ApiException<ListDomainsAmazonConnectServiceDomainsApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDomainsAmazonConnectServiceDomainsApiError](src/AmazonConnect/Errors/ListDomainsAmazonConnectServiceDomainsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDomainsAmazonConnectServiceDomainsApiError&gt;&gt; ListDomainsAmazonConnectServiceDomainsApiAsResult(ListDomainsAmazonConnectServiceDomainsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11489,6 +16197,33 @@ catch (ApiException<CreateEmailAddressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EmailAddresses.CreateEmailAddressAsResult(new CreateEmailAddressRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateEmailAddressResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11507,6 +16242,8 @@ catch (ApiException<CreateEmailAddressError> ex)
 **OnSuccess**: <code>[CreateEmailAddressResponse](src/AmazonConnect/Models/CreateEmailAddressResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateEmailAddressError](src/AmazonConnect/Errors/CreateEmailAddressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateEmailAddressResponse, CreateEmailAddressError&gt;&gt; CreateEmailAddressAsResult(CreateEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11559,6 +16296,34 @@ catch (ApiException<DeleteEmailAddressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EmailAddresses.DeleteEmailAddressAsResult(new DeleteEmailAddressRequest
+{
+    InstanceId = "some example string",
+    EmailAddressId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11577,6 +16342,8 @@ catch (ApiException<DeleteEmailAddressError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteEmailAddressError](src/AmazonConnect/Errors/DeleteEmailAddressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteEmailAddressError&gt;&gt; DeleteEmailAddressAsResult(DeleteEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11629,6 +16396,34 @@ catch (ApiException<DescribeEmailAddressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EmailAddresses.DescribeEmailAddressAsResult(new DescribeEmailAddressRequest
+{
+    InstanceId = "some example string",
+    EmailAddressId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeEmailAddressResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11647,6 +16442,8 @@ catch (ApiException<DescribeEmailAddressError> ex)
 **OnSuccess**: <code>[DescribeEmailAddressResponse](src/AmazonConnect/Models/DescribeEmailAddressResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeEmailAddressError](src/AmazonConnect/Errors/DescribeEmailAddressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeEmailAddressResponse, DescribeEmailAddressError&gt;&gt; DescribeEmailAddressAsResult(DescribeEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11699,6 +16496,34 @@ catch (ApiException<ListQueueEmailAddressesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EmailAddresses.ListQueueEmailAddressesAsResult(new ListQueueEmailAddressesRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListQueueEmailAddressesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11717,6 +16542,8 @@ catch (ApiException<ListQueueEmailAddressesError> ex)
 **OnSuccess**: <code>[ListQueueEmailAddressesResponse](src/AmazonConnect/Models/ListQueueEmailAddressesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListQueueEmailAddressesError](src/AmazonConnect/Errors/ListQueueEmailAddressesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListQueueEmailAddressesResponse, ListQueueEmailAddressesError&gt;&gt; ListQueueEmailAddressesAsResult(ListQueueEmailAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11769,6 +16596,34 @@ catch (ApiException<UpdateEmailAddressMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EmailAddresses.UpdateEmailAddressMetadataAsResult(new UpdateEmailAddressMetadataRequest
+{
+    InstanceId = "some example string",
+    EmailAddressId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateEmailAddressMetadataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11787,6 +16642,8 @@ catch (ApiException<UpdateEmailAddressMetadataError> ex)
 **OnSuccess**: <code>[UpdateEmailAddressMetadataResponse](src/AmazonConnect/Models/UpdateEmailAddressMetadataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateEmailAddressMetadataError](src/AmazonConnect/Errors/UpdateEmailAddressMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateEmailAddressMetadataResponse, UpdateEmailAddressMetadataError&gt;&gt; UpdateEmailAddressMetadataAsResult(UpdateEmailAddressMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11842,6 +16699,33 @@ catch (ApiException<CreateEvaluationFormError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EvaluationForms.CreateEvaluationFormAsResult(new CreateEvaluationFormRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateEvaluationFormResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11860,6 +16744,8 @@ catch (ApiException<CreateEvaluationFormError> ex)
 **OnSuccess**: <code>[CreateEvaluationFormResponse](src/AmazonConnect/Models/CreateEvaluationFormResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateEvaluationFormError](src/AmazonConnect/Errors/CreateEvaluationFormError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateEvaluationFormResponse, CreateEvaluationFormError&gt;&gt; CreateEvaluationFormAsResult(CreateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11912,6 +16798,34 @@ catch (ApiException<DeleteEvaluationFormError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EvaluationForms.DeleteEvaluationFormAsResult(new DeleteEvaluationFormRequest
+{
+    InstanceId = "some example string",
+    EvaluationFormId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11930,6 +16844,8 @@ catch (ApiException<DeleteEvaluationFormError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteEvaluationFormError](src/AmazonConnect/Errors/DeleteEvaluationFormError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteEvaluationFormError&gt;&gt; DeleteEvaluationFormAsResult(DeleteEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11982,6 +16898,34 @@ catch (ApiException<DescribeEvaluationFormError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EvaluationForms.DescribeEvaluationFormAsResult(new DescribeEvaluationFormRequest
+{
+    InstanceId = "some example string",
+    EvaluationFormId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeEvaluationFormResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12000,6 +16944,8 @@ catch (ApiException<DescribeEvaluationFormError> ex)
 **OnSuccess**: <code>[DescribeEvaluationFormResponse](src/AmazonConnect/Models/DescribeEvaluationFormResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeEvaluationFormError](src/AmazonConnect/Errors/DescribeEvaluationFormError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeEvaluationFormResponse, DescribeEvaluationFormError&gt;&gt; DescribeEvaluationFormAsResult(DescribeEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12051,6 +16997,33 @@ catch (ApiException<ListEvaluationFormsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EvaluationForms.ListEvaluationFormsAsResult(new ListEvaluationFormsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEvaluationFormsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12069,6 +17042,8 @@ catch (ApiException<ListEvaluationFormsError> ex)
 **OnSuccess**: <code>[ListEvaluationFormsResponse](src/AmazonConnect/Models/ListEvaluationFormsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListEvaluationFormsError](src/AmazonConnect/Errors/ListEvaluationFormsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEvaluationFormsResponse, ListEvaluationFormsError&gt;&gt; ListEvaluationFormsAsResult(ListEvaluationFormsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12121,6 +17096,34 @@ catch (ApiException<UpdateEvaluationFormError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EvaluationForms.UpdateEvaluationFormAsResult(new UpdateEvaluationFormRequest
+{
+    InstanceId = "some example string",
+    EvaluationFormId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateEvaluationFormResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12139,6 +17142,8 @@ catch (ApiException<UpdateEvaluationFormError> ex)
 **OnSuccess**: <code>[UpdateEvaluationFormResponse](src/AmazonConnect/Models/UpdateEvaluationFormResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateEvaluationFormError](src/AmazonConnect/Errors/UpdateEvaluationFormError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateEvaluationFormResponse, UpdateEvaluationFormError&gt;&gt; UpdateEvaluationFormAsResult(UpdateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12195,6 +17200,34 @@ catch (ApiException<CreateEventStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventStreams.CreateEventStreamAsResult(new CreateEventStreamRequest
+{
+    DomainName = "some example string",
+    EventStreamName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateEventStreamResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12213,6 +17246,8 @@ catch (ApiException<CreateEventStreamError> ex)
 **OnSuccess**: <code>[CreateEventStreamResponse](src/AmazonConnect/Models/CreateEventStreamResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateEventStreamError](src/AmazonConnect/Errors/CreateEventStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateEventStreamResponse, CreateEventStreamError&gt;&gt; CreateEventStreamAsResult(CreateEventStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12265,6 +17300,34 @@ catch (ApiException<DeleteEventStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventStreams.DeleteEventStreamAsResult(new DeleteEventStreamRequest
+{
+    DomainName = "some example string",
+    EventStreamName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12283,6 +17346,8 @@ catch (ApiException<DeleteEventStreamError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteEventStreamError](src/AmazonConnect/Errors/DeleteEventStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteEventStreamError&gt;&gt; DeleteEventStreamAsResult(DeleteEventStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12335,6 +17400,34 @@ catch (ApiException<GetEventStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventStreams.GetEventStreamAsResult(new GetEventStreamRequest
+{
+    DomainName = "some example string",
+    EventStreamName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEventStreamResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12353,6 +17446,8 @@ catch (ApiException<GetEventStreamError> ex)
 **OnSuccess**: <code>[GetEventStreamResponse](src/AmazonConnect/Models/GetEventStreamResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetEventStreamError](src/AmazonConnect/Errors/GetEventStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEventStreamResponse, GetEventStreamError&gt;&gt; GetEventStreamAsResult(GetEventStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12404,6 +17499,33 @@ catch (ApiException<ListEventStreamsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventStreams.ListEventStreamsAsResult(new ListEventStreamsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEventStreamsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12422,6 +17544,8 @@ catch (ApiException<ListEventStreamsError> ex)
 **OnSuccess**: <code>[ListEventStreamsResponse](src/AmazonConnect/Models/ListEventStreamsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListEventStreamsError](src/AmazonConnect/Errors/ListEventStreamsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEventStreamsResponse, ListEventStreamsError&gt;&gt; ListEventStreamsAsResult(ListEventStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12478,6 +17602,34 @@ catch (ApiException<CreateEventTriggerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventTriggers.CreateEventTriggerAsResult(new CreateEventTriggerRequest
+{
+    DomainName = "some example string",
+    EventTriggerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateEventTriggerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12496,6 +17648,8 @@ catch (ApiException<CreateEventTriggerError> ex)
 **OnSuccess**: <code>[CreateEventTriggerResponse](src/AmazonConnect/Models/CreateEventTriggerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateEventTriggerError](src/AmazonConnect/Errors/CreateEventTriggerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateEventTriggerResponse, CreateEventTriggerError&gt;&gt; CreateEventTriggerAsResult(CreateEventTriggerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12548,6 +17702,34 @@ catch (ApiException<DeleteEventTriggerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventTriggers.DeleteEventTriggerAsResult(new DeleteEventTriggerRequest
+{
+    DomainName = "some example string",
+    EventTriggerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteEventTriggerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12566,6 +17748,8 @@ catch (ApiException<DeleteEventTriggerError> ex)
 **OnSuccess**: <code>[DeleteEventTriggerResponse](src/AmazonConnect/Models/DeleteEventTriggerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteEventTriggerError](src/AmazonConnect/Errors/DeleteEventTriggerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteEventTriggerResponse, DeleteEventTriggerError&gt;&gt; DeleteEventTriggerAsResult(DeleteEventTriggerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12618,6 +17802,34 @@ catch (ApiException<GetEventTriggerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventTriggers.GetEventTriggerAsResult(new GetEventTriggerRequest
+{
+    DomainName = "some example string",
+    EventTriggerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEventTriggerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12636,6 +17848,8 @@ catch (ApiException<GetEventTriggerError> ex)
 **OnSuccess**: <code>[GetEventTriggerResponse](src/AmazonConnect/Models/GetEventTriggerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetEventTriggerError](src/AmazonConnect/Errors/GetEventTriggerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEventTriggerResponse, GetEventTriggerError&gt;&gt; GetEventTriggerAsResult(GetEventTriggerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12687,6 +17901,33 @@ catch (ApiException<ListEventTriggersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventTriggers.ListEventTriggersAsResult(new ListEventTriggersRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEventTriggersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12705,6 +17946,8 @@ catch (ApiException<ListEventTriggersError> ex)
 **OnSuccess**: <code>[ListEventTriggersResponse](src/AmazonConnect/Models/ListEventTriggersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListEventTriggersError](src/AmazonConnect/Errors/ListEventTriggersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEventTriggersResponse, ListEventTriggersError&gt;&gt; ListEventTriggersAsResult(ListEventTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12757,6 +18000,34 @@ catch (ApiException<UpdateEventTriggerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EventTriggers.UpdateEventTriggerAsResult(new UpdateEventTriggerRequest
+{
+    DomainName = "some example string",
+    EventTriggerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateEventTriggerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12775,6 +18046,8 @@ catch (ApiException<UpdateEventTriggerError> ex)
 **OnSuccess**: <code>[UpdateEventTriggerResponse](src/AmazonConnect/Models/UpdateEventTriggerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateEventTriggerError](src/AmazonConnect/Errors/UpdateEventTriggerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateEventTriggerResponse, UpdateEventTriggerError&gt;&gt; UpdateEventTriggerAsResult(UpdateEventTriggerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12827,6 +18100,30 @@ catch (ApiException<CreateEventIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Eventintegrations.CreateEventIntegrationAsResult(new CreateEventIntegrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateEventIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12845,6 +18142,8 @@ catch (ApiException<CreateEventIntegrationError> ex)
 **OnSuccess**: <code>[CreateEventIntegrationResponse](src/AmazonConnect/Models/CreateEventIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateEventIntegrationError](src/AmazonConnect/Errors/CreateEventIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateEventIntegrationResponse, CreateEventIntegrationError&gt;&gt; CreateEventIntegrationAsResult(CreateEventIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12896,6 +18195,33 @@ catch (ApiException<DeleteEventIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Eventintegrations.DeleteEventIntegrationAsResult(new DeleteEventIntegrationRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12914,6 +18240,8 @@ catch (ApiException<DeleteEventIntegrationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteEventIntegrationError](src/AmazonConnect/Errors/DeleteEventIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteEventIntegrationError&gt;&gt; DeleteEventIntegrationAsResult(DeleteEventIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12965,6 +18293,33 @@ catch (ApiException<GetEventIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Eventintegrations.GetEventIntegrationAsResult(new GetEventIntegrationRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEventIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12983,6 +18338,8 @@ catch (ApiException<GetEventIntegrationError> ex)
 **OnSuccess**: <code>[GetEventIntegrationResponse](src/AmazonConnect/Models/GetEventIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetEventIntegrationError](src/AmazonConnect/Errors/GetEventIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEventIntegrationResponse, GetEventIntegrationError&gt;&gt; GetEventIntegrationAsResult(GetEventIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13031,6 +18388,30 @@ catch (ApiException<ListEventIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Eventintegrations.ListEventIntegrationsAsResult(new ListEventIntegrationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEventIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13049,6 +18430,8 @@ catch (ApiException<ListEventIntegrationsError> ex)
 **OnSuccess**: <code>[ListEventIntegrationsResponse](src/AmazonConnect/Models/ListEventIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListEventIntegrationsError](src/AmazonConnect/Errors/ListEventIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEventIntegrationsResponse, ListEventIntegrationsError&gt;&gt; ListEventIntegrationsAsResult(ListEventIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13100,6 +18483,33 @@ catch (ApiException<UpdateEventIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Eventintegrations.UpdateEventIntegrationAsResult(new UpdateEventIntegrationRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAppIntegrationsInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AppIntegrationsInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13118,6 +18528,8 @@ catch (ApiException<UpdateEventIntegrationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateEventIntegrationError](src/AmazonConnect/Errors/UpdateEventIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateEventIntegrationError&gt;&gt; UpdateEventIntegrationAsResult(UpdateEventIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13173,6 +18585,33 @@ catch (ApiException<CreateExtractionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExtractionDefinitions.CreateExtractionDefinitionAsResult(new CreateExtractionDefinitionRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateExtractionDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13191,6 +18630,8 @@ catch (ApiException<CreateExtractionDefinitionError> ex)
 **OnSuccess**: <code>[CreateExtractionDefinitionResponse](src/AmazonConnect/Models/CreateExtractionDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateExtractionDefinitionError](src/AmazonConnect/Errors/CreateExtractionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateExtractionDefinitionResponse, CreateExtractionDefinitionError&gt;&gt; CreateExtractionDefinitionAsResult(CreateExtractionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13243,6 +18684,34 @@ catch (ApiException<DeleteExtractionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExtractionDefinitions.DeleteExtractionDefinitionAsResult(new DeleteExtractionDefinitionRequest
+{
+    InstanceId = "some example string",
+    ExtractionDefinitionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13261,6 +18730,8 @@ catch (ApiException<DeleteExtractionDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteExtractionDefinitionError](src/AmazonConnect/Errors/DeleteExtractionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteExtractionDefinitionError&gt;&gt; DeleteExtractionDefinitionAsResult(DeleteExtractionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13314,6 +18785,35 @@ catch (ApiException<DescribeExtractionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExtractionDefinitions.DescribeExtractionDefinitionAsResult(
+    new DescribeExtractionDefinitionRequest
+    {
+        InstanceId = "some example string",
+        ExtractionDefinitionId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeExtractionDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13332,6 +18832,8 @@ catch (ApiException<DescribeExtractionDefinitionError> ex)
 **OnSuccess**: <code>[DescribeExtractionDefinitionResponse](src/AmazonConnect/Models/DescribeExtractionDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeExtractionDefinitionError](src/AmazonConnect/Errors/DescribeExtractionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeExtractionDefinitionResponse, DescribeExtractionDefinitionError&gt;&gt; DescribeExtractionDefinitionAsResult(DescribeExtractionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13383,6 +18885,33 @@ catch (ApiException<ListExtractionDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExtractionDefinitions.ListExtractionDefinitionsAsResult(new ListExtractionDefinitionsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListExtractionDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13401,6 +18930,8 @@ catch (ApiException<ListExtractionDefinitionsError> ex)
 **OnSuccess**: <code>[ListExtractionDefinitionsResponse](src/AmazonConnect/Models/ListExtractionDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListExtractionDefinitionsError](src/AmazonConnect/Errors/ListExtractionDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListExtractionDefinitionsResponse, ListExtractionDefinitionsError&gt;&gt; ListExtractionDefinitionsAsResult(ListExtractionDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13453,6 +18984,34 @@ catch (ApiException<UpdateExtractionDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExtractionDefinitions.UpdateExtractionDefinitionAsResult(new UpdateExtractionDefinitionRequest
+{
+    ExtractionDefinitionId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13471,6 +19030,8 @@ catch (ApiException<UpdateExtractionDefinitionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateExtractionDefinitionError](src/AmazonConnect/Errors/UpdateExtractionDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateExtractionDefinitionError&gt;&gt; UpdateExtractionDefinitionAsResult(UpdateExtractionDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13523,6 +19084,30 @@ catch (ApiException<CreateFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.CreateFieldAsResult(new CreateFieldRequest { DomainId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFieldResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13541,6 +19126,8 @@ catch (ApiException<CreateFieldError> ex)
 **OnSuccess**: <code>[CreateFieldResponse](src/AmazonConnect/Models/CreateFieldResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateFieldError](src/AmazonConnect/Errors/CreateFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFieldResponse, CreateFieldError&gt;&gt; CreateFieldAsResult(CreateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13593,6 +19180,34 @@ catch (ApiException<DeleteFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.DeleteFieldAsResult(new DeleteFieldRequest
+{
+    DomainId = "some example string",
+    FieldId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13611,6 +19226,8 @@ catch (ApiException<DeleteFieldError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteFieldError](src/AmazonConnect/Errors/DeleteFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteFieldError&gt;&gt; DeleteFieldAsResult(DeleteFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13663,6 +19280,34 @@ catch (ApiException<UpdateFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Fields.UpdateFieldAsResult(new UpdateFieldRequest
+{
+    DomainId = "some example string",
+    FieldId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13681,6 +19326,8 @@ catch (ApiException<UpdateFieldError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFieldError](src/AmazonConnect/Errors/UpdateFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateFieldError&gt;&gt; UpdateFieldAsResult(UpdateFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13736,6 +19383,33 @@ catch (ApiException<AssociateFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FlowAssociations.AssociateFlowAsResult(new AssociateFlowRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13754,6 +19428,8 @@ catch (ApiException<AssociateFlowError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateFlowError](src/AmazonConnect/Errors/AssociateFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateFlowError&gt;&gt; AssociateFlowAsResult(AssociateFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13807,6 +19483,35 @@ catch (ApiException<DisassociateFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FlowAssociations.DisassociateFlowAsResult(new DisassociateFlowRequest
+{
+    InstanceId = "some example string",
+    ResourceId = "some example string",
+    ResourceType = ResourceTypeVariantJuscbe.SmsPhoneNumber,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13825,6 +19530,8 @@ catch (ApiException<DisassociateFlowError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateFlowError](src/AmazonConnect/Errors/DisassociateFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateFlowError&gt;&gt; DisassociateFlowAsResult(DisassociateFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13878,6 +19585,35 @@ catch (ApiException<GetFlowAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FlowAssociations.GetFlowAssociationAsResult(new GetFlowAssociationRequest
+{
+    InstanceId = "some example string",
+    ResourceId = "some example string",
+    ResourceType = ResourceTypeVariantJuscbe.SmsPhoneNumber,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFlowAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13896,6 +19632,8 @@ catch (ApiException<GetFlowAssociationError> ex)
 **OnSuccess**: <code>[GetFlowAssociationResponse](src/AmazonConnect/Models/GetFlowAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetFlowAssociationError](src/AmazonConnect/Errors/GetFlowAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFlowAssociationResponse, GetFlowAssociationError&gt;&gt; GetFlowAssociationAsResult(GetFlowAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13950,6 +19688,29 @@ catch (ApiException<AssociateFraudsterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FraudsterApi.AssociateFraudsterAsResult(new AssociateFraudsterOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonConnectServiceFraudsterApi.VoiceIdAssociateFraudster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13968,6 +19729,8 @@ catch (ApiException<AssociateFraudsterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateFraudsterError](src/AmazonConnect/Errors/AssociateFraudsterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateFraudsterError&gt;&gt; AssociateFraudsterAsResult(AssociateFraudsterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14018,6 +19781,29 @@ catch (ApiException<DeleteFraudsterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FraudsterApi.DeleteFraudsterAsResult(new DeleteFraudsterOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteFraudster.VoiceIdDeleteFraudster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14036,6 +19822,8 @@ catch (ApiException<DeleteFraudsterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteFraudsterError](src/AmazonConnect/Errors/DeleteFraudsterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteFraudsterError&gt;&gt; DeleteFraudsterAsResult(DeleteFraudsterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14086,6 +19874,29 @@ catch (ApiException<DescribeFraudsterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FraudsterApi.DescribeFraudsterAsResult(new DescribeFraudsterOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeFraudster.VoiceIdDescribeFraudster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14104,6 +19915,8 @@ catch (ApiException<DescribeFraudsterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeFraudsterError](src/AmazonConnect/Errors/DescribeFraudsterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeFraudsterError&gt;&gt; DescribeFraudsterAsResult(DescribeFraudsterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14154,6 +19967,29 @@ catch (ApiException<DisassociateFraudsterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FraudsterApi.DisassociateFraudsterAsResult(new DisassociateFraudsterOperationRequest
+{
+    XAmzTarget = XAmzTargetDisassociateFraudster.VoiceIdDisassociateFraudster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14172,6 +20008,8 @@ catch (ApiException<DisassociateFraudsterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateFraudsterError](src/AmazonConnect/Errors/DisassociateFraudsterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateFraudsterError&gt;&gt; DisassociateFraudsterAsResult(DisassociateFraudsterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14222,6 +20060,29 @@ catch (ApiException<ListFraudstersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FraudsterApi.ListFraudstersAsResult(new ListFraudstersOperationRequest
+{
+    XAmzTarget = XAmzTargetListFraudsters.VoiceIdListFraudsters,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14240,6 +20101,8 @@ catch (ApiException<ListFraudstersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListFraudstersError](src/AmazonConnect/Errors/ListFraudstersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListFraudstersError&gt;&gt; ListFraudstersAsResult(ListFraudstersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14295,6 +20158,30 @@ catch (ApiException<DescribeFraudsterRegistrationJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FraudsterRegistrationJobApi.DescribeFraudsterRegistrationJobAsResult(
+    new DescribeFraudsterRegistrationJobOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonConnectServiceFraudsterRegistrationJobApi.VoiceIdDescribeFraudsterRegistrationJob,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14313,6 +20200,8 @@ catch (ApiException<DescribeFraudsterRegistrationJobError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeFraudsterRegistrationJobError](src/AmazonConnect/Errors/DescribeFraudsterRegistrationJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeFraudsterRegistrationJobError&gt;&gt; DescribeFraudsterRegistrationJobAsResult(DescribeFraudsterRegistrationJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14364,6 +20253,30 @@ catch (ApiException<ListFraudsterRegistrationJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FraudsterRegistrationJobApi.ListFraudsterRegistrationJobsAsResult(
+    new ListFraudsterRegistrationJobsOperationRequest
+    {
+        XAmzTarget = XAmzTargetListFraudsterRegistrationJobs.VoiceIdListFraudsterRegistrationJobs,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14382,6 +20295,8 @@ catch (ApiException<ListFraudsterRegistrationJobsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListFraudsterRegistrationJobsError](src/AmazonConnect/Errors/ListFraudsterRegistrationJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListFraudsterRegistrationJobsError&gt;&gt; ListFraudsterRegistrationJobsAsResult(ListFraudsterRegistrationJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14433,6 +20348,30 @@ catch (ApiException<StartFraudsterRegistrationJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FraudsterRegistrationJobApi.StartFraudsterRegistrationJobAsResult(
+    new StartFraudsterRegistrationJobOperationRequest
+    {
+        XAmzTarget = XAmzTargetStartFraudsterRegistrationJob.VoiceIdStartFraudsterRegistrationJob,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14451,6 +20390,8 @@ catch (ApiException<StartFraudsterRegistrationJobError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartFraudsterRegistrationJobError](src/AmazonConnect/Errors/StartFraudsterRegistrationJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartFraudsterRegistrationJobError&gt;&gt; StartFraudsterRegistrationJobAsResult(StartFraudsterRegistrationJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14506,6 +20447,33 @@ catch (ApiException<CreateHoursOfOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HoursOfOperations.CreateHoursOfOperationAsResult(new CreateHoursOfOperationRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateHoursOfOperationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14524,6 +20492,8 @@ catch (ApiException<CreateHoursOfOperationError> ex)
 **OnSuccess**: <code>[CreateHoursOfOperationResponse](src/AmazonConnect/Models/CreateHoursOfOperationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateHoursOfOperationError](src/AmazonConnect/Errors/CreateHoursOfOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateHoursOfOperationResponse, CreateHoursOfOperationError&gt;&gt; CreateHoursOfOperationAsResult(CreateHoursOfOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14576,6 +20546,34 @@ catch (ApiException<DeleteHoursOfOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HoursOfOperations.DeleteHoursOfOperationAsResult(new DeleteHoursOfOperationRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14594,6 +20592,8 @@ catch (ApiException<DeleteHoursOfOperationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteHoursOfOperationError](src/AmazonConnect/Errors/DeleteHoursOfOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteHoursOfOperationError&gt;&gt; DeleteHoursOfOperationAsResult(DeleteHoursOfOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14646,6 +20646,34 @@ catch (ApiException<DescribeHoursOfOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HoursOfOperations.DescribeHoursOfOperationAsResult(new DescribeHoursOfOperationRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeHoursOfOperationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14664,6 +20692,8 @@ catch (ApiException<DescribeHoursOfOperationError> ex)
 **OnSuccess**: <code>[DescribeHoursOfOperationResponse](src/AmazonConnect/Models/DescribeHoursOfOperationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeHoursOfOperationError](src/AmazonConnect/Errors/DescribeHoursOfOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeHoursOfOperationResponse, DescribeHoursOfOperationError&gt;&gt; DescribeHoursOfOperationAsResult(DescribeHoursOfOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14715,6 +20745,33 @@ catch (ApiException<ListHoursOfOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HoursOfOperations.ListHoursOfOperationsAsResult(new ListHoursOfOperationsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListHoursOfOperationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14733,6 +20790,8 @@ catch (ApiException<ListHoursOfOperationsError> ex)
 **OnSuccess**: <code>[ListHoursOfOperationsResponse](src/AmazonConnect/Models/ListHoursOfOperationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListHoursOfOperationsError](src/AmazonConnect/Errors/ListHoursOfOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListHoursOfOperationsResponse, ListHoursOfOperationsError&gt;&gt; ListHoursOfOperationsAsResult(ListHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14785,6 +20844,34 @@ catch (ApiException<UpdateHoursOfOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HoursOfOperations.UpdateHoursOfOperationAsResult(new UpdateHoursOfOperationRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14803,6 +20890,8 @@ catch (ApiException<UpdateHoursOfOperationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateHoursOfOperationError](src/AmazonConnect/Errors/UpdateHoursOfOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateHoursOfOperationError&gt;&gt; UpdateHoursOfOperationAsResult(UpdateHoursOfOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14855,6 +20944,34 @@ catch (ApiException<UpdateQueueHoursOfOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HoursOfOperations.UpdateQueueHoursOfOperationAsResult(new UpdateQueueHoursOfOperationRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14873,6 +20990,8 @@ catch (ApiException<UpdateQueueHoursOfOperationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateQueueHoursOfOperationError](src/AmazonConnect/Errors/UpdateQueueHoursOfOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateQueueHoursOfOperationError&gt;&gt; UpdateQueueHoursOfOperationAsResult(UpdateQueueHoursOfOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14928,6 +21047,33 @@ catch (ApiException<GetAutoMergingPreviewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IdentityResolutionJobs.GetAutoMergingPreviewAsResult(new GetAutoMergingPreviewRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAutoMergingPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14946,6 +21092,8 @@ catch (ApiException<GetAutoMergingPreviewError> ex)
 **OnSuccess**: <code>[GetAutoMergingPreviewResponse](src/AmazonConnect/Models/GetAutoMergingPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetAutoMergingPreviewError](src/AmazonConnect/Errors/GetAutoMergingPreviewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAutoMergingPreviewResponse, GetAutoMergingPreviewError&gt;&gt; GetAutoMergingPreviewAsResult(GetAutoMergingPreviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14998,6 +21146,34 @@ catch (ApiException<GetIdentityResolutionJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IdentityResolutionJobs.GetIdentityResolutionJobAsResult(new GetIdentityResolutionJobRequest
+{
+    DomainName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIdentityResolutionJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15016,6 +21192,8 @@ catch (ApiException<GetIdentityResolutionJobError> ex)
 **OnSuccess**: <code>[GetIdentityResolutionJobResponse](src/AmazonConnect/Models/GetIdentityResolutionJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetIdentityResolutionJobError](src/AmazonConnect/Errors/GetIdentityResolutionJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIdentityResolutionJobResponse, GetIdentityResolutionJobError&gt;&gt; GetIdentityResolutionJobAsResult(GetIdentityResolutionJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15067,6 +21245,31 @@ catch (ApiException<ListIdentityResolutionJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IdentityResolutionJobs.ListIdentityResolutionJobsAsResult(
+    new ListIdentityResolutionJobsRequest { DomainName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIdentityResolutionJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15085,6 +21288,8 @@ catch (ApiException<ListIdentityResolutionJobsError> ex)
 **OnSuccess**: <code>[ListIdentityResolutionJobsResponse](src/AmazonConnect/Models/ListIdentityResolutionJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListIdentityResolutionJobsError](src/AmazonConnect/Errors/ListIdentityResolutionJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIdentityResolutionJobsResponse, ListIdentityResolutionJobsError&gt;&gt; ListIdentityResolutionJobsAsResult(ListIdentityResolutionJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15137,6 +21342,30 @@ catch (ApiException<CreateInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Instances.CreateInstanceAsResult(new CreateInstanceRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateInstanceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15155,6 +21384,8 @@ catch (ApiException<CreateInstanceError> ex)
 **OnSuccess**: <code>[CreateInstanceResponse](src/AmazonConnect/Models/CreateInstanceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateInstanceError](src/AmazonConnect/Errors/CreateInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateInstanceResponse, CreateInstanceError&gt;&gt; CreateInstanceAsResult(CreateInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15206,6 +21437,33 @@ catch (ApiException<DeleteInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Instances.DeleteInstanceAsResult(new DeleteInstanceRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15224,6 +21482,8 @@ catch (ApiException<DeleteInstanceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteInstanceError](src/AmazonConnect/Errors/DeleteInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteInstanceError&gt;&gt; DeleteInstanceAsResult(DeleteInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15275,6 +21535,33 @@ catch (ApiException<DescribeInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Instances.DescribeInstanceAsResult(new DescribeInstanceRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeInstanceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15293,6 +21580,8 @@ catch (ApiException<DescribeInstanceError> ex)
 **OnSuccess**: <code>[DescribeInstanceResponse](src/AmazonConnect/Models/DescribeInstanceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeInstanceError](src/AmazonConnect/Errors/DescribeInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeInstanceResponse, DescribeInstanceError&gt;&gt; DescribeInstanceAsResult(DescribeInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15341,6 +21630,30 @@ catch (ApiException<ListInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Instances.ListInstancesAsResult(new ListInstancesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInstancesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15359,6 +21672,8 @@ catch (ApiException<ListInstancesError> ex)
 **OnSuccess**: <code>[ListInstancesResponse](src/AmazonConnect/Models/ListInstancesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListInstancesError](src/AmazonConnect/Errors/ListInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInstancesResponse, ListInstancesError&gt;&gt; ListInstancesAsResult(ListInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15412,6 +21727,31 @@ catch (ApiException<CreateIntegrationAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationAssociations.CreateIntegrationAssociationAsResult(
+    new CreateIntegrationAssociationRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateIntegrationAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15430,6 +21770,8 @@ catch (ApiException<CreateIntegrationAssociationError> ex)
 **OnSuccess**: <code>[CreateIntegrationAssociationResponse](src/AmazonConnect/Models/CreateIntegrationAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateIntegrationAssociationError](src/AmazonConnect/Errors/CreateIntegrationAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateIntegrationAssociationResponse, CreateIntegrationAssociationError&gt;&gt; CreateIntegrationAssociationAsResult(CreateIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15483,6 +21825,35 @@ catch (ApiException<DeleteIntegrationAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationAssociations.DeleteIntegrationAssociationAsResult(
+    new DeleteIntegrationAssociationRequest
+    {
+        InstanceId = "some example string",
+        IntegrationAssociationId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15501,6 +21872,8 @@ catch (ApiException<DeleteIntegrationAssociationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteIntegrationAssociationError](src/AmazonConnect/Errors/DeleteIntegrationAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteIntegrationAssociationError&gt;&gt; DeleteIntegrationAssociationAsResult(DeleteIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15550,6 +21923,31 @@ catch (ApiException<ListIntegrationAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IntegrationAssociations.ListIntegrationAssociationsAsResult(
+    new ListIntegrationAssociationsRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIntegrationAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15568,6 +21966,8 @@ catch (ApiException<ListIntegrationAssociationsError> ex)
 **OnSuccess**: <code>[ListIntegrationAssociationsResponse](src/AmazonConnect/Models/ListIntegrationAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListIntegrationAssociationsError](src/AmazonConnect/Errors/ListIntegrationAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIntegrationAssociationsResponse, ListIntegrationAssociationsError&gt;&gt; ListIntegrationAssociationsAsResult(ListIntegrationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15621,6 +22021,31 @@ catch (ApiException<DeleteConnectInstanceIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integrations.DeleteConnectInstanceIntegrationAsResult(
+    new DeleteConnectInstanceIntegrationRequest { ConnectInstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15639,6 +22064,8 @@ catch (ApiException<DeleteConnectInstanceIntegrationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectInstanceIntegrationError](src/AmazonConnect/Errors/DeleteConnectInstanceIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteConnectInstanceIntegrationError&gt;&gt; DeleteConnectInstanceIntegrationAsResult(DeleteConnectInstanceIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15690,6 +22117,33 @@ catch (ApiException<DeleteIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integrations.DeleteIntegrationAsResult(new DeleteIntegrationRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15708,6 +22162,8 @@ catch (ApiException<DeleteIntegrationError> ex)
 **OnSuccess**: <code>[DeleteIntegrationResponse](src/AmazonConnect/Models/DeleteIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteIntegrationError](src/AmazonConnect/Errors/DeleteIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteIntegrationResponse, DeleteIntegrationError&gt;&gt; DeleteIntegrationAsResult(DeleteIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15759,6 +22215,33 @@ catch (ApiException<GetIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integrations.GetIntegrationAsResult(new GetIntegrationRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15777,6 +22260,8 @@ catch (ApiException<GetIntegrationError> ex)
 **OnSuccess**: <code>[GetIntegrationResponse](src/AmazonConnect/Models/GetIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetIntegrationError](src/AmazonConnect/Errors/GetIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIntegrationResponse, GetIntegrationError&gt;&gt; GetIntegrationAsResult(GetIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15825,6 +22310,30 @@ catch (ApiException<ListAccountIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integrations.ListAccountIntegrationsAsResult(new ListAccountIntegrationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAccountIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15843,6 +22352,8 @@ catch (ApiException<ListAccountIntegrationsError> ex)
 **OnSuccess**: <code>[ListAccountIntegrationsResponse](src/AmazonConnect/Models/ListAccountIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListAccountIntegrationsError](src/AmazonConnect/Errors/ListAccountIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAccountIntegrationsResponse, ListAccountIntegrationsError&gt;&gt; ListAccountIntegrationsAsResult(ListAccountIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15894,6 +22405,31 @@ catch (ApiException<ListConnectInstanceIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integrations.ListConnectInstanceIntegrationsAsResult(
+    new ListConnectInstanceIntegrationsRequest { ConnectInstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListConnectInstanceIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15912,6 +22448,8 @@ catch (ApiException<ListConnectInstanceIntegrationsError> ex)
 **OnSuccess**: <code>[ListConnectInstanceIntegrationsResponse](src/AmazonConnect/Models/ListConnectInstanceIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListConnectInstanceIntegrationsError](src/AmazonConnect/Errors/ListConnectInstanceIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListConnectInstanceIntegrationsResponse, ListConnectInstanceIntegrationsError&gt;&gt; ListConnectInstanceIntegrationsAsResult(ListConnectInstanceIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15963,6 +22501,33 @@ catch (ApiException<ListIntegrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integrations.ListIntegrationsAsResult(new ListIntegrationsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIntegrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15981,6 +22546,8 @@ catch (ApiException<ListIntegrationsError> ex)
 **OnSuccess**: <code>[ListIntegrationsResponse](src/AmazonConnect/Models/ListIntegrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListIntegrationsError](src/AmazonConnect/Errors/ListIntegrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIntegrationsResponse, ListIntegrationsError&gt;&gt; ListIntegrationsAsResult(ListIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16032,6 +22599,33 @@ catch (ApiException<PutConnectInstanceIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integrations.PutConnectInstanceIntegrationAsResult(new PutConnectInstanceIntegrationRequest
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16050,6 +22644,8 @@ catch (ApiException<PutConnectInstanceIntegrationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutConnectInstanceIntegrationError](src/AmazonConnect/Errors/PutConnectInstanceIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, PutConnectInstanceIntegrationError&gt;&gt; PutConnectInstanceIntegrationAsResult(PutConnectInstanceIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16101,6 +22697,33 @@ catch (ApiException<PutIntegrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Integrations.PutIntegrationAsResult(new PutIntegrationRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutIntegrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16119,6 +22742,8 @@ catch (ApiException<PutIntegrationError> ex)
 **OnSuccess**: <code>[PutIntegrationResponse](src/AmazonConnect/Models/PutIntegrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutIntegrationError](src/AmazonConnect/Errors/PutIntegrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutIntegrationResponse, PutIntegrationError&gt;&gt; PutIntegrationAsResult(PutIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16175,6 +22800,34 @@ catch (ApiException<CreateDomainLayoutError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Layouts.CreateDomainLayoutAsResult(new CreateDomainLayoutRequest
+{
+    DomainName = "some example string",
+    LayoutDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDomainLayoutResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16193,6 +22846,8 @@ catch (ApiException<CreateDomainLayoutError> ex)
 **OnSuccess**: <code>[CreateDomainLayoutResponse](src/AmazonConnect/Models/CreateDomainLayoutResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDomainLayoutError](src/AmazonConnect/Errors/CreateDomainLayoutError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDomainLayoutResponse, CreateDomainLayoutError&gt;&gt; CreateDomainLayoutAsResult(CreateDomainLayoutRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16241,6 +22896,30 @@ catch (ApiException<CreateLayoutError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Layouts.CreateLayoutAsResult(new CreateLayoutRequest { DomainId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateLayoutResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16259,6 +22938,8 @@ catch (ApiException<CreateLayoutError> ex)
 **OnSuccess**: <code>[CreateLayoutResponse](src/AmazonConnect/Models/CreateLayoutResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateLayoutError](src/AmazonConnect/Errors/CreateLayoutError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateLayoutResponse, CreateLayoutError&gt;&gt; CreateLayoutAsResult(CreateLayoutRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16311,6 +22992,34 @@ catch (ApiException<DeleteDomainLayoutError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Layouts.DeleteDomainLayoutAsResult(new DeleteDomainLayoutRequest
+{
+    DomainName = "some example string",
+    LayoutDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDomainLayoutResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16329,6 +23038,8 @@ catch (ApiException<DeleteDomainLayoutError> ex)
 **OnSuccess**: <code>[DeleteDomainLayoutResponse](src/AmazonConnect/Models/DeleteDomainLayoutResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDomainLayoutError](src/AmazonConnect/Errors/DeleteDomainLayoutError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDomainLayoutResponse, DeleteDomainLayoutError&gt;&gt; DeleteDomainLayoutAsResult(DeleteDomainLayoutRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16381,6 +23092,34 @@ catch (ApiException<DeleteLayoutError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Layouts.DeleteLayoutAsResult(new DeleteLayoutRequest
+{
+    DomainId = "some example string",
+    LayoutId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16399,6 +23138,8 @@ catch (ApiException<DeleteLayoutError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteLayoutError](src/AmazonConnect/Errors/DeleteLayoutError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteLayoutError&gt;&gt; DeleteLayoutAsResult(DeleteLayoutRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16451,6 +23192,34 @@ catch (ApiException<GetDomainLayoutError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Layouts.GetDomainLayoutAsResult(new GetDomainLayoutRequest
+{
+    DomainName = "some example string",
+    LayoutDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDomainLayoutResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16469,6 +23238,8 @@ catch (ApiException<GetDomainLayoutError> ex)
 **OnSuccess**: <code>[GetDomainLayoutResponse](src/AmazonConnect/Models/GetDomainLayoutResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetDomainLayoutError](src/AmazonConnect/Errors/GetDomainLayoutError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDomainLayoutResponse, GetDomainLayoutError&gt;&gt; GetDomainLayoutAsResult(GetDomainLayoutRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16521,6 +23292,34 @@ catch (ApiException<GetLayoutError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Layouts.GetLayoutAsResult(new GetLayoutRequest
+{
+    DomainId = "some example string",
+    LayoutId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLayoutResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16539,6 +23338,8 @@ catch (ApiException<GetLayoutError> ex)
 **OnSuccess**: <code>[GetLayoutResponse](src/AmazonConnect/Models/GetLayoutResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetLayoutError](src/AmazonConnect/Errors/GetLayoutError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLayoutResponse, GetLayoutError&gt;&gt; GetLayoutAsResult(GetLayoutRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16590,6 +23391,33 @@ catch (ApiException<ListDomainLayoutsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Layouts.ListDomainLayoutsAsResult(new ListDomainLayoutsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDomainLayoutsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16608,6 +23436,8 @@ catch (ApiException<ListDomainLayoutsError> ex)
 **OnSuccess**: <code>[ListDomainLayoutsResponse](src/AmazonConnect/Models/ListDomainLayoutsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDomainLayoutsError](src/AmazonConnect/Errors/ListDomainLayoutsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDomainLayoutsResponse, ListDomainLayoutsError&gt;&gt; ListDomainLayoutsAsResult(ListDomainLayoutsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16660,6 +23490,34 @@ catch (ApiException<UpdateDomainLayoutError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Layouts.UpdateDomainLayoutAsResult(new UpdateDomainLayoutRequest
+{
+    DomainName = "some example string",
+    LayoutDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDomainLayoutResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16678,6 +23536,8 @@ catch (ApiException<UpdateDomainLayoutError> ex)
 **OnSuccess**: <code>[UpdateDomainLayoutResponse](src/AmazonConnect/Models/UpdateDomainLayoutResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDomainLayoutError](src/AmazonConnect/Errors/UpdateDomainLayoutError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDomainLayoutResponse, UpdateDomainLayoutError&gt;&gt; UpdateDomainLayoutAsResult(UpdateDomainLayoutRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16730,6 +23590,34 @@ catch (ApiException<UpdateLayoutError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Layouts.UpdateLayoutAsResult(new UpdateLayoutRequest
+{
+    DomainId = "some example string",
+    LayoutId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16748,6 +23636,8 @@ catch (ApiException<UpdateLayoutError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateLayoutError](src/AmazonConnect/Errors/UpdateLayoutError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateLayoutError&gt;&gt; UpdateLayoutAsResult(UpdateLayoutRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16805,6 +23695,35 @@ catch (ApiException<DeleteWorkspaceMediaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Media.DeleteWorkspaceMediaAsResult(new DeleteWorkspaceMediaRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+    MediaType = MediaType.ImageLogoLightFavicon,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16823,6 +23742,8 @@ catch (ApiException<DeleteWorkspaceMediaError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkspaceMediaError](src/AmazonConnect/Errors/DeleteWorkspaceMediaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteWorkspaceMediaError&gt;&gt; DeleteWorkspaceMediaAsResult(DeleteWorkspaceMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16875,6 +23796,34 @@ catch (ApiException<ImportWorkspaceMediaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Media.ImportWorkspaceMediaAsResult(new ImportWorkspaceMediaRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16893,6 +23842,8 @@ catch (ApiException<ImportWorkspaceMediaError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ImportWorkspaceMediaError](src/AmazonConnect/Errors/ImportWorkspaceMediaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, ImportWorkspaceMediaError&gt;&gt; ImportWorkspaceMediaAsResult(ImportWorkspaceMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16945,6 +23896,34 @@ catch (ApiException<ListWorkspaceMediaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Media.ListWorkspaceMediaAsResult(new ListWorkspaceMediaRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWorkspaceMediaResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16963,6 +23942,8 @@ catch (ApiException<ListWorkspaceMediaError> ex)
 **OnSuccess**: <code>[ListWorkspaceMediaResponse](src/AmazonConnect/Models/ListWorkspaceMediaResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListWorkspaceMediaError](src/AmazonConnect/Errors/ListWorkspaceMediaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWorkspaceMediaResponse, ListWorkspaceMediaError&gt;&gt; ListWorkspaceMediaAsResult(ListWorkspaceMediaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17019,6 +24000,34 @@ catch (ApiException<UpdateContactFlowMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metadata.UpdateContactFlowMetadataAsResult(new UpdateContactFlowMetadataRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17037,6 +24046,8 @@ catch (ApiException<UpdateContactFlowMetadataError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactFlowMetadataError](src/AmazonConnect/Errors/UpdateContactFlowMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactFlowMetadataError&gt;&gt; UpdateContactFlowMetadataAsResult(UpdateContactFlowMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17089,6 +24100,34 @@ catch (ApiException<UpdateContactFlowModuleMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metadata.UpdateContactFlowModuleMetadataAsResult(new UpdateContactFlowModuleMetadataRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17107,6 +24146,8 @@ catch (ApiException<UpdateContactFlowModuleMetadataError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactFlowModuleMetadataError](src/AmazonConnect/Errors/UpdateContactFlowModuleMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactFlowModuleMetadataError&gt;&gt; UpdateContactFlowModuleMetadataAsResult(UpdateContactFlowModuleMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17159,6 +24200,34 @@ catch (ApiException<UpdateMetricMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metadata.UpdateMetricMetadataAsResult(new UpdateMetricMetadataRequest
+{
+    InstanceId = "some example string",
+    MetricId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17177,6 +24246,8 @@ catch (ApiException<UpdateMetricMetadataError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateMetricMetadataError](src/AmazonConnect/Errors/UpdateMetricMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateMetricMetadataError&gt;&gt; UpdateMetricMetadataAsResult(UpdateMetricMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17228,6 +24299,33 @@ catch (ApiException<UpdatePhoneNumberMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metadata.UpdatePhoneNumberMetadataAsResult(new UpdatePhoneNumberMetadataRequest
+{
+    PhoneNumberId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17246,6 +24344,8 @@ catch (ApiException<UpdatePhoneNumberMetadataError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdatePhoneNumberMetadataError](src/AmazonConnect/Errors/UpdatePhoneNumberMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdatePhoneNumberMetadataError&gt;&gt; UpdatePhoneNumberMetadataAsResult(UpdatePhoneNumberMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17298,6 +24398,34 @@ catch (ApiException<UpdateViewMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metadata.UpdateViewMetadataAsResult(new UpdateViewMetadataRequest
+{
+    InstanceId = "some example string",
+    ViewId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17316,6 +24444,8 @@ catch (ApiException<UpdateViewMetadataError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateViewMetadataError](src/AmazonConnect/Errors/UpdateViewMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateViewMetadataError&gt;&gt; UpdateViewMetadataAsResult(UpdateViewMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17368,6 +24498,34 @@ catch (ApiException<UpdateWorkspaceMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metadata.UpdateWorkspaceMetadataAsResult(new UpdateWorkspaceMetadataRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17386,6 +24544,8 @@ catch (ApiException<UpdateWorkspaceMetadataError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkspaceMetadataError](src/AmazonConnect/Errors/UpdateWorkspaceMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateWorkspaceMetadataError&gt;&gt; UpdateWorkspaceMetadataAsResult(UpdateWorkspaceMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17438,6 +24598,30 @@ catch (ApiException<CreateMetricError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.CreateMetricAsResult(new CreateMetricRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMetricResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17456,6 +24640,8 @@ catch (ApiException<CreateMetricError> ex)
 **OnSuccess**: <code>[CreateMetricResponse](src/AmazonConnect/Models/CreateMetricResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateMetricError](src/AmazonConnect/Errors/CreateMetricError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMetricResponse, CreateMetricError&gt;&gt; CreateMetricAsResult(CreateMetricRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17508,6 +24694,34 @@ catch (ApiException<DeleteMetricError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.DeleteMetricAsResult(new DeleteMetricRequest
+{
+    InstanceId = "some example string",
+    MetricId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17526,6 +24740,8 @@ catch (ApiException<DeleteMetricError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteMetricError](src/AmazonConnect/Errors/DeleteMetricError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteMetricError&gt;&gt; DeleteMetricAsResult(DeleteMetricRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17578,6 +24794,34 @@ catch (ApiException<DescribeMetricError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.DescribeMetricAsResult(new DescribeMetricRequest
+{
+    InstanceId = "some example string",
+    MetricId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeMetricResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17596,6 +24840,8 @@ catch (ApiException<DescribeMetricError> ex)
 **OnSuccess**: <code>[DescribeMetricResponse](src/AmazonConnect/Models/DescribeMetricResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeMetricError](src/AmazonConnect/Errors/DescribeMetricError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeMetricResponse, DescribeMetricError&gt;&gt; DescribeMetricAsResult(DescribeMetricRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17644,6 +24890,30 @@ catch (ApiException<GetContactMetricsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.GetContactMetricsAsResult(new GetContactMetricsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetContactMetricsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17662,6 +24932,8 @@ catch (ApiException<GetContactMetricsError> ex)
 **OnSuccess**: <code>[GetContactMetricsResponse](src/AmazonConnect/Models/GetContactMetricsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetContactMetricsError](src/AmazonConnect/Errors/GetContactMetricsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetContactMetricsResponse, GetContactMetricsError&gt;&gt; GetContactMetricsAsResult(GetContactMetricsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17713,6 +24985,33 @@ catch (ApiException<GetCurrentMetricDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.GetCurrentMetricDataAsResult(new GetCurrentMetricDataRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCurrentMetricDataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17731,6 +25030,8 @@ catch (ApiException<GetCurrentMetricDataError> ex)
 **OnSuccess**: <code>[GetCurrentMetricDataResponse](src/AmazonConnect/Models/GetCurrentMetricDataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCurrentMetricDataError](src/AmazonConnect/Errors/GetCurrentMetricDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCurrentMetricDataResponse, GetCurrentMetricDataError&gt;&gt; GetCurrentMetricDataAsResult(GetCurrentMetricDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17782,6 +25083,33 @@ catch (ApiException<GetCurrentUserDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.GetCurrentUserDataAsResult(new GetCurrentUserDataRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCurrentUserDataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17800,6 +25128,8 @@ catch (ApiException<GetCurrentUserDataError> ex)
 **OnSuccess**: <code>[GetCurrentUserDataResponse](src/AmazonConnect/Models/GetCurrentUserDataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCurrentUserDataError](src/AmazonConnect/Errors/GetCurrentUserDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCurrentUserDataResponse, GetCurrentUserDataError&gt;&gt; GetCurrentUserDataAsResult(GetCurrentUserDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17848,6 +25178,33 @@ catch (ApiException<GetMetricDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.GetMetricDataAsResult(new GetMetricDataRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMetricDataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17866,6 +25223,8 @@ catch (ApiException<GetMetricDataError> ex)
 **OnSuccess**: <code>[GetMetricDataResponse](src/AmazonConnect/Models/GetMetricDataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetMetricDataError](src/AmazonConnect/Errors/GetMetricDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMetricDataResponse, GetMetricDataError&gt;&gt; GetMetricDataAsResult(GetMetricDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17914,6 +25273,30 @@ catch (ApiException<GetMetricDataV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.GetMetricDataV2AsResult(new GetMetricDataV2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMetricDataV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17932,6 +25315,8 @@ catch (ApiException<GetMetricDataV2Error> ex)
 **OnSuccess**: <code>[GetMetricDataV2Response](src/AmazonConnect/Models/GetMetricDataV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetMetricDataV2Error](src/AmazonConnect/Errors/GetMetricDataV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMetricDataV2Response, GetMetricDataV2Error&gt;&gt; GetMetricDataV2AsResult(GetMetricDataV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -17980,6 +25365,30 @@ catch (ApiException<ListMetricsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Metrics.ListMetricsAsResult(new ListMetricsRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMetricsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -17998,6 +25407,8 @@ catch (ApiException<ListMetricsError> ex)
 **OnSuccess**: <code>[ListMetricsResponse](src/AmazonConnect/Models/ListMetricsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListMetricsError](src/AmazonConnect/Errors/ListMetricsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMetricsResponse, ListMetricsError&gt;&gt; ListMetricsAsResult(ListMetricsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18053,6 +25464,33 @@ catch (ApiException<UpdateCampaignNameError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NameApi.UpdateCampaignNameAsResult(new UpdateCampaignNameRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18071,6 +25509,8 @@ catch (ApiException<UpdateCampaignNameError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignNameError](src/AmazonConnect/Errors/UpdateCampaignNameError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignNameError&gt;&gt; UpdateCampaignNameAsResult(UpdateCampaignNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18122,6 +25562,33 @@ catch (ApiException<UpdateCampaignName1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NameApi.UpdateCampaignName1AsResult(new UpdateCampaignName1Request
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18140,6 +25607,8 @@ catch (ApiException<UpdateCampaignName1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignName1Error](src/AmazonConnect/Errors/UpdateCampaignName1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignName1Error&gt;&gt; UpdateCampaignName1AsResult(UpdateCampaignName1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18192,6 +25661,34 @@ catch (ApiException<UpdateContactFlowNameError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NameApi.UpdateContactFlowNameAsResult(new UpdateContactFlowNameRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18210,6 +25707,8 @@ catch (ApiException<UpdateContactFlowNameError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactFlowNameError](src/AmazonConnect/Errors/UpdateContactFlowNameError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactFlowNameError&gt;&gt; UpdateContactFlowNameAsResult(UpdateContactFlowNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18262,6 +25761,34 @@ catch (ApiException<UpdateQueueNameError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NameApi.UpdateQueueNameAsResult(new UpdateQueueNameRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18280,6 +25807,8 @@ catch (ApiException<UpdateQueueNameError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateQueueNameError](src/AmazonConnect/Errors/UpdateQueueNameError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateQueueNameError&gt;&gt; UpdateQueueNameAsResult(UpdateQueueNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18332,6 +25861,34 @@ catch (ApiException<UpdateQuickConnectNameError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NameApi.UpdateQuickConnectNameAsResult(new UpdateQuickConnectNameRequest
+{
+    InstanceId = "some example string",
+    QuickConnectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18350,6 +25907,8 @@ catch (ApiException<UpdateQuickConnectNameError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateQuickConnectNameError](src/AmazonConnect/Errors/UpdateQuickConnectNameError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateQuickConnectNameError&gt;&gt; UpdateQuickConnectNameAsResult(UpdateQuickConnectNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18402,6 +25961,34 @@ catch (ApiException<UpdateRoutingProfileNameError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NameApi.UpdateRoutingProfileNameAsResult(new UpdateRoutingProfileNameRequest
+{
+    InstanceId = "some example string",
+    RoutingProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18420,6 +26007,8 @@ catch (ApiException<UpdateRoutingProfileNameError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRoutingProfileNameError](src/AmazonConnect/Errors/UpdateRoutingProfileNameError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateRoutingProfileNameError&gt;&gt; UpdateRoutingProfileNameAsResult(UpdateRoutingProfileNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18472,6 +26061,34 @@ catch (ApiException<UpdateUserHierarchyGroupNameError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NameApi.UpdateUserHierarchyGroupNameAsResult(new UpdateUserHierarchyGroupNameRequest
+{
+    HierarchyGroupId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18490,6 +26107,8 @@ catch (ApiException<UpdateUserHierarchyGroupNameError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserHierarchyGroupNameError](src/AmazonConnect/Errors/UpdateUserHierarchyGroupNameError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserHierarchyGroupNameError&gt;&gt; UpdateUserHierarchyGroupNameAsResult(UpdateUserHierarchyGroupNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18545,6 +26164,33 @@ catch (ApiException<CreateNotificationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notifications.CreateNotificationAsResult(new CreateNotificationRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateNotificationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18563,6 +26209,8 @@ catch (ApiException<CreateNotificationError> ex)
 **OnSuccess**: <code>[CreateNotificationResponse](src/AmazonConnect/Models/CreateNotificationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateNotificationError](src/AmazonConnect/Errors/CreateNotificationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateNotificationResponse, CreateNotificationError&gt;&gt; CreateNotificationAsResult(CreateNotificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18615,6 +26263,34 @@ catch (ApiException<DeleteNotificationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notifications.DeleteNotificationAsResult(new DeleteNotificationRequest
+{
+    InstanceId = "some example string",
+    NotificationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18633,6 +26309,8 @@ catch (ApiException<DeleteNotificationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteNotificationError](src/AmazonConnect/Errors/DeleteNotificationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteNotificationError&gt;&gt; DeleteNotificationAsResult(DeleteNotificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18685,6 +26363,34 @@ catch (ApiException<DescribeNotificationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notifications.DescribeNotificationAsResult(new DescribeNotificationRequest
+{
+    InstanceId = "some example string",
+    NotificationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeNotificationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18703,6 +26409,8 @@ catch (ApiException<DescribeNotificationError> ex)
 **OnSuccess**: <code>[DescribeNotificationResponse](src/AmazonConnect/Models/DescribeNotificationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeNotificationError](src/AmazonConnect/Errors/DescribeNotificationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeNotificationResponse, DescribeNotificationError&gt;&gt; DescribeNotificationAsResult(DescribeNotificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18754,6 +26462,33 @@ catch (ApiException<ListNotificationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notifications.ListNotificationsAsResult(new ListNotificationsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNotificationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18772,6 +26507,8 @@ catch (ApiException<ListNotificationsError> ex)
 **OnSuccess**: <code>[ListNotificationsResponse](src/AmazonConnect/Models/ListNotificationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListNotificationsError](src/AmazonConnect/Errors/ListNotificationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNotificationsResponse, ListNotificationsError&gt;&gt; ListNotificationsAsResult(ListNotificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18824,6 +26561,34 @@ catch (ApiException<ListUserNotificationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notifications.ListUserNotificationsAsResult(new ListUserNotificationsRequest
+{
+    InstanceId = "some example string",
+    UserId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListUserNotificationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18842,6 +26607,8 @@ catch (ApiException<ListUserNotificationsError> ex)
 **OnSuccess**: <code>[ListUserNotificationsResponse](src/AmazonConnect/Models/ListUserNotificationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListUserNotificationsError](src/AmazonConnect/Errors/ListUserNotificationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListUserNotificationsResponse, ListUserNotificationsError&gt;&gt; ListUserNotificationsAsResult(ListUserNotificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18894,6 +26661,34 @@ catch (ApiException<UpdateNotificationContentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notifications.UpdateNotificationContentAsResult(new UpdateNotificationContentRequest
+{
+    InstanceId = "some example string",
+    NotificationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18912,6 +26707,8 @@ catch (ApiException<UpdateNotificationContentError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateNotificationContentError](src/AmazonConnect/Errors/UpdateNotificationContentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateNotificationContentError&gt;&gt; UpdateNotificationContentAsResult(UpdateNotificationContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -18965,6 +26762,35 @@ catch (ApiException<UpdateUserNotificationStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notifications.UpdateUserNotificationStatusAsResult(new UpdateUserNotificationStatusRequest
+{
+    InstanceId = "some example string",
+    NotificationId = "some example string",
+    UserId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -18983,6 +26809,8 @@ catch (ApiException<UpdateUserNotificationStatusError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserNotificationStatusError](src/AmazonConnect/Errors/UpdateUserNotificationStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateUserNotificationStatusError&gt;&gt; UpdateUserNotificationStatusAsResult(UpdateUserNotificationStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19039,6 +26867,34 @@ catch (ApiException<DeleteProfileObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectTypes.DeleteProfileObjectTypeAsResult(new DeleteProfileObjectTypeRequest
+{
+    DomainName = "some example string",
+    ObjectTypeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteProfileObjectTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19057,6 +26913,8 @@ catch (ApiException<DeleteProfileObjectTypeError> ex)
 **OnSuccess**: <code>[DeleteProfileObjectTypeResponse](src/AmazonConnect/Models/DeleteProfileObjectTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteProfileObjectTypeError](src/AmazonConnect/Errors/DeleteProfileObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteProfileObjectTypeResponse, DeleteProfileObjectTypeError&gt;&gt; DeleteProfileObjectTypeAsResult(DeleteProfileObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19109,6 +26967,34 @@ catch (ApiException<GetProfileObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectTypes.GetProfileObjectTypeAsResult(new GetProfileObjectTypeRequest
+{
+    DomainName = "some example string",
+    ObjectTypeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetProfileObjectTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19127,6 +27013,8 @@ catch (ApiException<GetProfileObjectTypeError> ex)
 **OnSuccess**: <code>[GetProfileObjectTypeResponse](src/AmazonConnect/Models/GetProfileObjectTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetProfileObjectTypeError](src/AmazonConnect/Errors/GetProfileObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetProfileObjectTypeResponse, GetProfileObjectTypeError&gt;&gt; GetProfileObjectTypeAsResult(GetProfileObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19178,6 +27066,33 @@ catch (ApiException<ListProfileObjectTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectTypes.ListProfileObjectTypesAsResult(new ListProfileObjectTypesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProfileObjectTypesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19196,6 +27111,8 @@ catch (ApiException<ListProfileObjectTypesError> ex)
 **OnSuccess**: <code>[ListProfileObjectTypesResponse](src/AmazonConnect/Models/ListProfileObjectTypesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListProfileObjectTypesError](src/AmazonConnect/Errors/ListProfileObjectTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProfileObjectTypesResponse, ListProfileObjectTypesError&gt;&gt; ListProfileObjectTypesAsResult(ListProfileObjectTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19248,6 +27165,34 @@ catch (ApiException<PutProfileObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ObjectTypes.PutProfileObjectTypeAsResult(new PutProfileObjectTypeRequest
+{
+    DomainName = "some example string",
+    ObjectTypeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutProfileObjectTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19266,6 +27211,8 @@ catch (ApiException<PutProfileObjectTypeError> ex)
 **OnSuccess**: <code>[PutProfileObjectTypeResponse](src/AmazonConnect/Models/PutProfileObjectTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutProfileObjectTypeError](src/AmazonConnect/Errors/PutProfileObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutProfileObjectTypeResponse, PutProfileObjectTypeError&gt;&gt; PutProfileObjectTypeAsResult(PutProfileObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19321,6 +27268,33 @@ catch (ApiException<DeleteInstanceOnboardingJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onboarding.DeleteInstanceOnboardingJobAsResult(new DeleteInstanceOnboardingJobRequest
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19339,6 +27313,8 @@ catch (ApiException<DeleteInstanceOnboardingJobError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteInstanceOnboardingJobError](src/AmazonConnect/Errors/DeleteInstanceOnboardingJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteInstanceOnboardingJobError&gt;&gt; DeleteInstanceOnboardingJobAsResult(DeleteInstanceOnboardingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19390,6 +27366,33 @@ catch (ApiException<DeleteInstanceOnboardingJob1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onboarding.DeleteInstanceOnboardingJob1AsResult(new DeleteInstanceOnboardingJob1Request
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19408,6 +27411,8 @@ catch (ApiException<DeleteInstanceOnboardingJob1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteInstanceOnboardingJob1Error](src/AmazonConnect/Errors/DeleteInstanceOnboardingJob1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteInstanceOnboardingJob1Error&gt;&gt; DeleteInstanceOnboardingJob1AsResult(DeleteInstanceOnboardingJob1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19459,6 +27464,33 @@ catch (ApiException<GetInstanceOnboardingJobStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onboarding.GetInstanceOnboardingJobStatusAsResult(new GetInstanceOnboardingJobStatusRequest
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInstanceOnboardingJobStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19477,6 +27509,8 @@ catch (ApiException<GetInstanceOnboardingJobStatusError> ex)
 **OnSuccess**: <code>[GetInstanceOnboardingJobStatusResponse](src/AmazonConnect/Models/GetInstanceOnboardingJobStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetInstanceOnboardingJobStatusError](src/AmazonConnect/Errors/GetInstanceOnboardingJobStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInstanceOnboardingJobStatusResponse, GetInstanceOnboardingJobStatusError&gt;&gt; GetInstanceOnboardingJobStatusAsResult(GetInstanceOnboardingJobStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19528,6 +27562,33 @@ catch (ApiException<GetInstanceOnboardingJobStatus1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onboarding.GetInstanceOnboardingJobStatus1AsResult(new GetInstanceOnboardingJobStatus1Request
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInstanceOnboardingJobStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19546,6 +27607,8 @@ catch (ApiException<GetInstanceOnboardingJobStatus1Error> ex)
 **OnSuccess**: <code>[GetInstanceOnboardingJobStatusResponse](src/AmazonConnect/Models/GetInstanceOnboardingJobStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetInstanceOnboardingJobStatus1Error](src/AmazonConnect/Errors/GetInstanceOnboardingJobStatus1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInstanceOnboardingJobStatusResponse, GetInstanceOnboardingJobStatus1Error&gt;&gt; GetInstanceOnboardingJobStatus1AsResult(GetInstanceOnboardingJobStatus1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19597,6 +27660,33 @@ catch (ApiException<StartInstanceOnboardingJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onboarding.StartInstanceOnboardingJobAsResult(new StartInstanceOnboardingJobRequest
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartInstanceOnboardingJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19615,6 +27705,8 @@ catch (ApiException<StartInstanceOnboardingJobError> ex)
 **OnSuccess**: <code>[StartInstanceOnboardingJobResponse](src/AmazonConnect/Models/StartInstanceOnboardingJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartInstanceOnboardingJobError](src/AmazonConnect/Errors/StartInstanceOnboardingJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartInstanceOnboardingJobResponse, StartInstanceOnboardingJobError&gt;&gt; StartInstanceOnboardingJobAsResult(StartInstanceOnboardingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19666,6 +27758,33 @@ catch (ApiException<StartInstanceOnboardingJob1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Onboarding.StartInstanceOnboardingJob1AsResult(new StartInstanceOnboardingJob1Request
+{
+    ConnectInstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartInstanceOnboardingJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19684,6 +27803,8 @@ catch (ApiException<StartInstanceOnboardingJob1Error> ex)
 **OnSuccess**: <code>[StartInstanceOnboardingJobResponse](src/AmazonConnect/Models/StartInstanceOnboardingJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartInstanceOnboardingJob1Error](src/AmazonConnect/Errors/StartInstanceOnboardingJob1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartInstanceOnboardingJobResponse, StartInstanceOnboardingJob1Error&gt;&gt; StartInstanceOnboardingJob1AsResult(StartInstanceOnboardingJob1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19740,6 +27861,34 @@ catch (ApiException<ActivateEvaluationFormError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ActivateEvaluationFormAsResult(new ActivateEvaluationFormRequest
+{
+    InstanceId = "some example string",
+    EvaluationFormId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ActivateEvaluationFormResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19758,6 +27907,8 @@ catch (ApiException<ActivateEvaluationFormError> ex)
 **OnSuccess**: <code>[ActivateEvaluationFormResponse](src/AmazonConnect/Models/ActivateEvaluationFormResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ActivateEvaluationFormError](src/AmazonConnect/Errors/ActivateEvaluationFormError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ActivateEvaluationFormResponse, ActivateEvaluationFormError&gt;&gt; ActivateEvaluationFormAsResult(ActivateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19809,6 +27960,33 @@ catch (ApiException<AssociateApprovedOriginError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateApprovedOriginAsResult(new AssociateApprovedOriginRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19827,6 +28005,8 @@ catch (ApiException<AssociateApprovedOriginError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateApprovedOriginError](src/AmazonConnect/Errors/AssociateApprovedOriginError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateApprovedOriginError&gt;&gt; AssociateApprovedOriginAsResult(AssociateApprovedOriginRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19875,6 +28055,33 @@ catch (ApiException<AssociateBotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateBotAsResult(new AssociateBotRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19893,6 +28100,8 @@ catch (ApiException<AssociateBotError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateBotError](src/AmazonConnect/Errors/AssociateBotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateBotError&gt;&gt; AssociateBotAsResult(AssociateBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -19945,6 +28154,34 @@ catch (ApiException<AssociateContactWithUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateContactWithUserAsResult(new AssociateContactWithUserRequest
+{
+    InstanceId = "some example string",
+    ContactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -19963,6 +28200,8 @@ catch (ApiException<AssociateContactWithUserError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateContactWithUserError](src/AmazonConnect/Errors/AssociateContactWithUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateContactWithUserError&gt;&gt; AssociateContactWithUserAsResult(AssociateContactWithUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20015,6 +28254,34 @@ catch (ApiException<AssociateDefaultVocabularyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateDefaultVocabularyAsResult(new AssociateDefaultVocabularyRequest
+{
+    InstanceId = "some example string",
+    LanguageCode = LanguageCodeAssociateDefaultVocabulary.ArAe,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20033,6 +28300,8 @@ catch (ApiException<AssociateDefaultVocabularyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateDefaultVocabularyError](src/AmazonConnect/Errors/AssociateDefaultVocabularyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateDefaultVocabularyError&gt;&gt; AssociateDefaultVocabularyAsResult(AssociateDefaultVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20085,6 +28354,34 @@ catch (ApiException<AssociateEmailAddressAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateEmailAddressAliasAsResult(new AssociateEmailAddressAliasRequest
+{
+    EmailAddressId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20103,6 +28400,8 @@ catch (ApiException<AssociateEmailAddressAliasError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateEmailAddressAliasError](src/AmazonConnect/Errors/AssociateEmailAddressAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateEmailAddressAliasError&gt;&gt; AssociateEmailAddressAliasAsResult(AssociateEmailAddressAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20155,6 +28454,34 @@ catch (ApiException<AssociateHoursOfOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateHoursOfOperationsAsResult(new AssociateHoursOfOperationsRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20173,6 +28500,8 @@ catch (ApiException<AssociateHoursOfOperationsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateHoursOfOperationsError](src/AmazonConnect/Errors/AssociateHoursOfOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateHoursOfOperationsError&gt;&gt; AssociateHoursOfOperationsAsResult(AssociateHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20224,6 +28553,33 @@ catch (ApiException<AssociateLambdaFunctionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateLambdaFunctionAsResult(new AssociateLambdaFunctionRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20242,6 +28598,8 @@ catch (ApiException<AssociateLambdaFunctionError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateLambdaFunctionError](src/AmazonConnect/Errors/AssociateLambdaFunctionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateLambdaFunctionError&gt;&gt; AssociateLambdaFunctionAsResult(AssociateLambdaFunctionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20293,6 +28651,33 @@ catch (ApiException<AssociateLexBotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateLexBotAsResult(new AssociateLexBotRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20311,6 +28696,8 @@ catch (ApiException<AssociateLexBotError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateLexBotError](src/AmazonConnect/Errors/AssociateLexBotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateLexBotError&gt;&gt; AssociateLexBotAsResult(AssociateLexBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20363,6 +28750,34 @@ catch (ApiException<AssociateQueueEmailAddressesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateQueueEmailAddressesAsResult(new AssociateQueueEmailAddressesRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20381,6 +28796,8 @@ catch (ApiException<AssociateQueueEmailAddressesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateQueueEmailAddressesError](src/AmazonConnect/Errors/AssociateQueueEmailAddressesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateQueueEmailAddressesError&gt;&gt; AssociateQueueEmailAddressesAsResult(AssociateQueueEmailAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20433,6 +28850,34 @@ catch (ApiException<AssociateQueueQuickConnectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateQueueQuickConnectsAsResult(new AssociateQueueQuickConnectsRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20451,6 +28896,8 @@ catch (ApiException<AssociateQueueQuickConnectsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateQueueQuickConnectsError](src/AmazonConnect/Errors/AssociateQueueQuickConnectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateQueueQuickConnectsError&gt;&gt; AssociateQueueQuickConnectsAsResult(AssociateQueueQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20503,6 +28950,34 @@ catch (ApiException<AssociateRoutingProfileQueuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateRoutingProfileQueuesAsResult(new AssociateRoutingProfileQueuesRequest
+{
+    InstanceId = "some example string",
+    RoutingProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20521,6 +28996,8 @@ catch (ApiException<AssociateRoutingProfileQueuesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateRoutingProfileQueuesError](src/AmazonConnect/Errors/AssociateRoutingProfileQueuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateRoutingProfileQueuesError&gt;&gt; AssociateRoutingProfileQueuesAsResult(AssociateRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20572,6 +29049,33 @@ catch (ApiException<AssociateSecurityKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateSecurityKeyAsResult(new AssociateSecurityKeyRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateSecurityKeyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20590,6 +29094,8 @@ catch (ApiException<AssociateSecurityKeyError> ex)
 **OnSuccess**: <code>[AssociateSecurityKeyResponse](src/AmazonConnect/Models/AssociateSecurityKeyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateSecurityKeyError](src/AmazonConnect/Errors/AssociateSecurityKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateSecurityKeyResponse, AssociateSecurityKeyError&gt;&gt; AssociateSecurityKeyAsResult(AssociateSecurityKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20641,6 +29147,33 @@ catch (ApiException<AssociateSecurityProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateSecurityProfilesAsResult(new AssociateSecurityProfilesOperationRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20659,6 +29192,8 @@ catch (ApiException<AssociateSecurityProfilesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateSecurityProfilesError](src/AmazonConnect/Errors/AssociateSecurityProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateSecurityProfilesError&gt;&gt; AssociateSecurityProfilesAsResult(AssociateSecurityProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20711,6 +29246,34 @@ catch (ApiException<AssociateUserProficienciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateUserProficienciesAsResult(new AssociateUserProficienciesRequest
+{
+    InstanceId = "some example string",
+    UserId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20729,6 +29292,8 @@ catch (ApiException<AssociateUserProficienciesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateUserProficienciesError](src/AmazonConnect/Errors/AssociateUserProficienciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateUserProficienciesError&gt;&gt; AssociateUserProficienciesAsResult(AssociateUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20781,6 +29346,34 @@ catch (ApiException<AssociateWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateWorkspaceAsResult(new AssociateWorkspaceRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateWorkspaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20799,6 +29392,8 @@ catch (ApiException<AssociateWorkspaceError> ex)
 **OnSuccess**: <code>[AssociateWorkspaceResponse](src/AmazonConnect/Models/AssociateWorkspaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateWorkspaceError](src/AmazonConnect/Errors/AssociateWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateWorkspaceResponse, AssociateWorkspaceError&gt;&gt; AssociateWorkspaceAsResult(AssociateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20847,6 +29442,30 @@ catch (ApiException<BatchCreateRelatedItemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchCreateRelatedItemAsResult(new BatchCreateRelatedItemRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchCreateRelatedItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20865,6 +29484,8 @@ catch (ApiException<BatchCreateRelatedItemError> ex)
 **OnSuccess**: <code>[BatchCreateRelatedItemResponse](src/AmazonConnect/Models/BatchCreateRelatedItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchCreateRelatedItemError](src/AmazonConnect/Errors/BatchCreateRelatedItemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchCreateRelatedItemResponse, BatchCreateRelatedItemError&gt;&gt; BatchCreateRelatedItemAsResult(BatchCreateRelatedItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20918,6 +29539,35 @@ catch (ApiException<BatchGetCalculatedAttributeForProfileApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetCalculatedAttributeForProfileAsResult(
+    new BatchGetCalculatedAttributeForProfileRequest
+    {
+        CalculatedAttributeName = "some example string",
+        DomainName = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetCalculatedAttributeForProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -20936,6 +29586,8 @@ catch (ApiException<BatchGetCalculatedAttributeForProfileApiError> ex)
 **OnSuccess**: <code>[BatchGetCalculatedAttributeForProfileResponse](src/AmazonConnect/Models/BatchGetCalculatedAttributeForProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetCalculatedAttributeForProfileApiError](src/AmazonConnect/Errors/BatchGetCalculatedAttributeForProfileApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetCalculatedAttributeForProfileResponse, BatchGetCalculatedAttributeForProfileApiError&gt;&gt; BatchGetCalculatedAttributeForProfileAsResult(BatchGetCalculatedAttributeForProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -20987,6 +29639,33 @@ catch (ApiException<BatchGetCaseRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetCaseRuleAsResult(new BatchGetCaseRuleRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetCaseRuleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21005,6 +29684,8 @@ catch (ApiException<BatchGetCaseRuleError> ex)
 **OnSuccess**: <code>[BatchGetCaseRuleResponse](src/AmazonConnect/Models/BatchGetCaseRuleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetCaseRuleError](src/AmazonConnect/Errors/BatchGetCaseRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetCaseRuleResponse, BatchGetCaseRuleError&gt;&gt; BatchGetCaseRuleAsResult(BatchGetCaseRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21053,6 +29734,33 @@ catch (ApiException<BatchGetFieldError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetFieldAsResult(new BatchGetFieldRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetFieldResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21071,6 +29779,8 @@ catch (ApiException<BatchGetFieldError> ex)
 **OnSuccess**: <code>[BatchGetFieldResponse](src/AmazonConnect/Models/BatchGetFieldResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetFieldError](src/AmazonConnect/Errors/BatchGetFieldError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetFieldResponse, BatchGetFieldError&gt;&gt; BatchGetFieldAsResult(BatchGetFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21122,6 +29832,33 @@ catch (ApiException<BatchGetFlowAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetFlowAssociationAsResult(new BatchGetFlowAssociationRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetFlowAssociationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21140,6 +29877,8 @@ catch (ApiException<BatchGetFlowAssociationError> ex)
 **OnSuccess**: <code>[BatchGetFlowAssociationResponse](src/AmazonConnect/Models/BatchGetFlowAssociationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetFlowAssociationError](src/AmazonConnect/Errors/BatchGetFlowAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetFlowAssociationResponse, BatchGetFlowAssociationError&gt;&gt; BatchGetFlowAssociationAsResult(BatchGetFlowAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21191,6 +29930,33 @@ catch (ApiException<BatchGetProfileApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetProfileAsResult(new BatchGetProfileRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21209,6 +29975,8 @@ catch (ApiException<BatchGetProfileApiError> ex)
 **OnSuccess**: <code>[BatchGetProfileResponse](src/AmazonConnect/Models/BatchGetProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetProfileApiError](src/AmazonConnect/Errors/BatchGetProfileApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetProfileResponse, BatchGetProfileApiError&gt;&gt; BatchGetProfileAsResult(BatchGetProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21261,6 +30029,34 @@ catch (ApiException<BatchPutFieldOptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchPutFieldOptionsAsResult(new BatchPutFieldOptionsRequest
+{
+    DomainId = "some example string",
+    FieldId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchPutFieldOptionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21279,6 +30075,8 @@ catch (ApiException<BatchPutFieldOptionsError> ex)
 **OnSuccess**: <code>[BatchPutFieldOptionsResponse](src/AmazonConnect/Models/BatchPutFieldOptionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchPutFieldOptionsError](src/AmazonConnect/Errors/BatchPutFieldOptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchPutFieldOptionsResponse, BatchPutFieldOptionsError&gt;&gt; BatchPutFieldOptionsAsResult(BatchPutFieldOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21327,6 +30125,30 @@ catch (ApiException<BatchUpdateCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchUpdateCaseAsResult(new BatchUpdateCaseRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchUpdateCaseResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21345,6 +30167,8 @@ catch (ApiException<BatchUpdateCaseError> ex)
 **OnSuccess**: <code>[BatchUpdateCaseResponse](src/AmazonConnect/Models/BatchUpdateCaseResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchUpdateCaseError](src/AmazonConnect/Errors/BatchUpdateCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchUpdateCaseResponse, BatchUpdateCaseError&gt;&gt; BatchUpdateCaseAsResult(BatchUpdateCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21397,6 +30221,34 @@ catch (ApiException<CreateAttachedFileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateAttachedFileAsResult(new CreateAttachedFileRequest
+{
+    InstanceId = "some example string",
+    AssociatedResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAttachedFileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21415,6 +30267,8 @@ catch (ApiException<CreateAttachedFileError> ex)
 **OnSuccess**: <code>[CreateAttachedFileResponse](src/AmazonConnect/Models/CreateAttachedFileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateAttachedFileError](src/AmazonConnect/Errors/CreateAttachedFileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAttachedFileResponse, CreateAttachedFileError&gt;&gt; CreateAttachedFileAsResult(CreateAttachedFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21466,6 +30320,33 @@ catch (ApiException<CreateAuthCodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateAuthCodeAsResult(new CreateAuthCodeRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAuthCodeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21484,6 +30365,8 @@ catch (ApiException<CreateAuthCodeError> ex)
 **OnSuccess**: <code>[CreateAuthCodeResponse](src/AmazonConnect/Models/CreateAuthCodeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateAuthCodeError](src/AmazonConnect/Errors/CreateAuthCodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAuthCodeResponse, CreateAuthCodeError&gt;&gt; CreateAuthCodeAsResult(CreateAuthCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21533,6 +30416,31 @@ catch (ApiException<CreatePushNotificationRegistrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreatePushNotificationRegistrationAsResult(
+    new CreatePushNotificationRegistrationRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePushNotificationRegistrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21551,6 +30459,8 @@ catch (ApiException<CreatePushNotificationRegistrationError> ex)
 **OnSuccess**: <code>[CreatePushNotificationRegistrationResponse](src/AmazonConnect/Models/CreatePushNotificationRegistrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreatePushNotificationRegistrationError](src/AmazonConnect/Errors/CreatePushNotificationRegistrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePushNotificationRegistrationResponse, CreatePushNotificationRegistrationError&gt;&gt; CreatePushNotificationRegistrationAsResult(CreatePushNotificationRegistrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21602,6 +30512,33 @@ catch (ApiException<CreateSegmentEstimateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateSegmentEstimateAsResult(new CreateSegmentEstimateRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSegmentEstimateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21620,6 +30557,8 @@ catch (ApiException<CreateSegmentEstimateError> ex)
 **OnSuccess**: <code>[CreateSegmentEstimateResponse](src/AmazonConnect/Models/CreateSegmentEstimateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateSegmentEstimateError](src/AmazonConnect/Errors/CreateSegmentEstimateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSegmentEstimateResponse, CreateSegmentEstimateError&gt;&gt; CreateSegmentEstimateAsResult(CreateSegmentEstimateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21672,6 +30611,34 @@ catch (ApiException<CreateSegmentSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateSegmentSnapshotAsResult(new CreateSegmentSnapshotRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSegmentSnapshotResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21690,6 +30657,8 @@ catch (ApiException<CreateSegmentSnapshotError> ex)
 **OnSuccess**: <code>[CreateSegmentSnapshotResponse](src/AmazonConnect/Models/CreateSegmentSnapshotResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateSegmentSnapshotError](src/AmazonConnect/Errors/CreateSegmentSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSegmentSnapshotResponse, CreateSegmentSnapshotError&gt;&gt; CreateSegmentSnapshotAsResult(CreateSegmentSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21741,6 +30710,33 @@ catch (ApiException<CreateVocabularyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateVocabularyAsResult(new CreateVocabularyRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateVocabularyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21759,6 +30755,8 @@ catch (ApiException<CreateVocabularyError> ex)
 **OnSuccess**: <code>[CreateVocabularyResponse](src/AmazonConnect/Models/CreateVocabularyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateVocabularyError](src/AmazonConnect/Errors/CreateVocabularyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateVocabularyResponse, CreateVocabularyError&gt;&gt; CreateVocabularyAsResult(CreateVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21811,6 +30809,34 @@ catch (ApiException<DeactivateEvaluationFormError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeactivateEvaluationFormAsResult(new DeactivateEvaluationFormRequest
+{
+    InstanceId = "some example string",
+    EvaluationFormId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeactivateEvaluationFormResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21829,6 +30855,8 @@ catch (ApiException<DeactivateEvaluationFormError> ex)
 **OnSuccess**: <code>[DeactivateEvaluationFormResponse](src/AmazonConnect/Models/DeactivateEvaluationFormResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeactivateEvaluationFormError](src/AmazonConnect/Errors/DeactivateEvaluationFormError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeactivateEvaluationFormResponse, DeactivateEvaluationFormError&gt;&gt; DeactivateEvaluationFormAsResult(DeactivateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21882,6 +30910,35 @@ catch (ApiException<DeleteCampaignChannelSubtypeConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteCampaignChannelSubtypeConfigAsResult(
+    new DeleteCampaignChannelSubtypeConfigRequest
+    {
+        Id = "some example string",
+        ChannelSubtype = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21900,6 +30957,8 @@ catch (ApiException<DeleteCampaignChannelSubtypeConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteCampaignChannelSubtypeConfigError](src/AmazonConnect/Errors/DeleteCampaignChannelSubtypeConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteCampaignChannelSubtypeConfigError&gt;&gt; DeleteCampaignChannelSubtypeConfigAsResult(DeleteCampaignChannelSubtypeConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -21952,6 +31011,34 @@ catch (ApiException<DeleteCampaignCommunicationTimeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteCampaignCommunicationTimeAsResult(new DeleteCampaignCommunicationTimeRequest
+{
+    Id = "some example string",
+    Config = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -21970,6 +31057,8 @@ catch (ApiException<DeleteCampaignCommunicationTimeError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteCampaignCommunicationTimeError](src/AmazonConnect/Errors/DeleteCampaignCommunicationTimeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteCampaignCommunicationTimeError&gt;&gt; DeleteCampaignCommunicationTimeAsResult(DeleteCampaignCommunicationTimeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22021,6 +31110,33 @@ catch (ApiException<DeleteCampaignEntryLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteCampaignEntryLimitsAsResult(new DeleteCampaignEntryLimitsRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22039,6 +31155,8 @@ catch (ApiException<DeleteCampaignEntryLimitsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteCampaignEntryLimitsError](src/AmazonConnect/Errors/DeleteCampaignEntryLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteCampaignEntryLimitsError&gt;&gt; DeleteCampaignEntryLimitsAsResult(DeleteCampaignEntryLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22093,6 +31211,36 @@ catch (ApiException<DeletePushNotificationRegistrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeletePushNotificationRegistrationAsResult(
+    new DeletePushNotificationRegistrationRequest
+    {
+        InstanceId = "some example string",
+        RegistrationId = "some example string",
+        ContactId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22111,6 +31259,8 @@ catch (ApiException<DeletePushNotificationRegistrationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeletePushNotificationRegistrationError](src/AmazonConnect/Errors/DeletePushNotificationRegistrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeletePushNotificationRegistrationError&gt;&gt; DeletePushNotificationRegistrationAsResult(DeletePushNotificationRegistrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22163,6 +31313,34 @@ catch (ApiException<DeleteSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteSessionAsResult(new DeleteSessionRequest
+{
+    InstanceId = "some example string",
+    SessionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22181,6 +31359,8 @@ catch (ApiException<DeleteSessionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteSessionError](src/AmazonConnect/Errors/DeleteSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteSessionError&gt;&gt; DeleteSessionAsResult(DeleteSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22233,6 +31413,34 @@ catch (ApiException<DeleteVocabularyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteVocabularyAsResult(new DeleteVocabularyRequest
+{
+    InstanceId = "some example string",
+    VocabularyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteVocabularyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22251,6 +31459,8 @@ catch (ApiException<DeleteVocabularyError> ex)
 **OnSuccess**: <code>[DeleteVocabularyResponse](src/AmazonConnect/Models/DeleteVocabularyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteVocabularyError](src/AmazonConnect/Errors/DeleteVocabularyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteVocabularyResponse, DeleteVocabularyError&gt;&gt; DeleteVocabularyAsResult(DeleteVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22303,6 +31513,34 @@ catch (ApiException<DescribeAuthenticationProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeAuthenticationProfileAsResult(new DescribeAuthenticationProfileRequest
+{
+    AuthenticationProfileId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAuthenticationProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22321,6 +31559,8 @@ catch (ApiException<DescribeAuthenticationProfileError> ex)
 **OnSuccess**: <code>[DescribeAuthenticationProfileResponse](src/AmazonConnect/Models/DescribeAuthenticationProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeAuthenticationProfileError](src/AmazonConnect/Errors/DescribeAuthenticationProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAuthenticationProfileResponse, DescribeAuthenticationProfileError&gt;&gt; DescribeAuthenticationProfileAsResult(DescribeAuthenticationProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22372,6 +31612,33 @@ catch (ApiException<DescribeUserHierarchyStructureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeUserHierarchyStructureAsResult(new DescribeUserHierarchyStructureRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeUserHierarchyStructureResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22390,6 +31657,8 @@ catch (ApiException<DescribeUserHierarchyStructureError> ex)
 **OnSuccess**: <code>[DescribeUserHierarchyStructureResponse](src/AmazonConnect/Models/DescribeUserHierarchyStructureResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeUserHierarchyStructureError](src/AmazonConnect/Errors/DescribeUserHierarchyStructureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeUserHierarchyStructureResponse, DescribeUserHierarchyStructureError&gt;&gt; DescribeUserHierarchyStructureAsResult(DescribeUserHierarchyStructureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22442,6 +31711,34 @@ catch (ApiException<DescribeVocabularyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeVocabularyAsResult(new DescribeVocabularyRequest
+{
+    InstanceId = "some example string",
+    VocabularyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeVocabularyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22460,6 +31757,8 @@ catch (ApiException<DescribeVocabularyError> ex)
 **OnSuccess**: <code>[DescribeVocabularyResponse](src/AmazonConnect/Models/DescribeVocabularyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeVocabularyError](src/AmazonConnect/Errors/DescribeVocabularyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeVocabularyResponse, DescribeVocabularyError&gt;&gt; DescribeVocabularyAsResult(DescribeVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22511,6 +31810,33 @@ catch (ApiException<DetectProfileObjectTypeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DetectProfileObjectTypeAsResult(new DetectProfileObjectTypeRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DetectProfileObjectTypeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22529,6 +31855,8 @@ catch (ApiException<DetectProfileObjectTypeError> ex)
 **OnSuccess**: <code>[DetectProfileObjectTypeResponse](src/AmazonConnect/Models/DetectProfileObjectTypeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DetectProfileObjectTypeError](src/AmazonConnect/Errors/DetectProfileObjectTypeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DetectProfileObjectTypeResponse, DetectProfileObjectTypeError&gt;&gt; DetectProfileObjectTypeAsResult(DetectProfileObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22581,6 +31909,34 @@ catch (ApiException<DisassociateApprovedOriginError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateApprovedOriginAsResult(new DisassociateApprovedOriginRequest
+{
+    InstanceId = "some example string",
+    Origin = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22599,6 +31955,8 @@ catch (ApiException<DisassociateApprovedOriginError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateApprovedOriginError](src/AmazonConnect/Errors/DisassociateApprovedOriginError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateApprovedOriginError&gt;&gt; DisassociateApprovedOriginAsResult(DisassociateApprovedOriginRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22650,6 +32008,33 @@ catch (ApiException<DisassociateBotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateBotAsResult(new DisassociateBotRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22668,6 +32053,8 @@ catch (ApiException<DisassociateBotError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateBotError](src/AmazonConnect/Errors/DisassociateBotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateBotError&gt;&gt; DisassociateBotAsResult(DisassociateBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22720,6 +32107,34 @@ catch (ApiException<DisassociateEmailAddressAliasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateEmailAddressAliasAsResult(new DisassociateEmailAddressAliasRequest
+{
+    EmailAddressId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22738,6 +32153,8 @@ catch (ApiException<DisassociateEmailAddressAliasError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateEmailAddressAliasError](src/AmazonConnect/Errors/DisassociateEmailAddressAliasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateEmailAddressAliasError&gt;&gt; DisassociateEmailAddressAliasAsResult(DisassociateEmailAddressAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22790,6 +32207,34 @@ catch (ApiException<DisassociateHoursOfOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateHoursOfOperationsAsResult(new DisassociateHoursOfOperationsRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22808,6 +32253,8 @@ catch (ApiException<DisassociateHoursOfOperationsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateHoursOfOperationsError](src/AmazonConnect/Errors/DisassociateHoursOfOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateHoursOfOperationsError&gt;&gt; DisassociateHoursOfOperationsAsResult(DisassociateHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22860,6 +32307,34 @@ catch (ApiException<DisassociateLambdaFunctionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateLambdaFunctionAsResult(new DisassociateLambdaFunctionRequest
+{
+    InstanceId = "some example string",
+    FunctionArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22878,6 +32353,8 @@ catch (ApiException<DisassociateLambdaFunctionError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateLambdaFunctionError](src/AmazonConnect/Errors/DisassociateLambdaFunctionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateLambdaFunctionError&gt;&gt; DisassociateLambdaFunctionAsResult(DisassociateLambdaFunctionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -22931,6 +32408,35 @@ catch (ApiException<DisassociateLexBotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateLexBotAsResult(new DisassociateLexBotRequest
+{
+    InstanceId = "some example string",
+    BotName = "some example string",
+    LexRegion = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -22949,6 +32455,8 @@ catch (ApiException<DisassociateLexBotError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateLexBotError](src/AmazonConnect/Errors/DisassociateLexBotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateLexBotError&gt;&gt; DisassociateLexBotAsResult(DisassociateLexBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23001,6 +32509,34 @@ catch (ApiException<DisassociateQueueEmailAddressesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateQueueEmailAddressesAsResult(new DisassociateQueueEmailAddressesRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23019,6 +32555,8 @@ catch (ApiException<DisassociateQueueEmailAddressesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateQueueEmailAddressesError](src/AmazonConnect/Errors/DisassociateQueueEmailAddressesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateQueueEmailAddressesError&gt;&gt; DisassociateQueueEmailAddressesAsResult(DisassociateQueueEmailAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23071,6 +32609,34 @@ catch (ApiException<DisassociateQueueQuickConnectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateQueueQuickConnectsAsResult(new DisassociateQueueQuickConnectsRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23089,6 +32655,8 @@ catch (ApiException<DisassociateQueueQuickConnectsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateQueueQuickConnectsError](src/AmazonConnect/Errors/DisassociateQueueQuickConnectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateQueueQuickConnectsError&gt;&gt; DisassociateQueueQuickConnectsAsResult(DisassociateQueueQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23141,6 +32709,35 @@ catch (ApiException<DisassociateRoutingProfileQueuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateRoutingProfileQueuesAsResult(
+    new DisassociateRoutingProfileQueuesRequest
+    {
+        InstanceId = "some example string",
+        RoutingProfileId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23159,6 +32756,8 @@ catch (ApiException<DisassociateRoutingProfileQueuesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateRoutingProfileQueuesError](src/AmazonConnect/Errors/DisassociateRoutingProfileQueuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateRoutingProfileQueuesError&gt;&gt; DisassociateRoutingProfileQueuesAsResult(DisassociateRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23211,6 +32810,34 @@ catch (ApiException<DisassociateSecurityKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateSecurityKeyAsResult(new DisassociateSecurityKeyRequest
+{
+    InstanceId = "some example string",
+    AssociationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23229,6 +32856,8 @@ catch (ApiException<DisassociateSecurityKeyError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateSecurityKeyError](src/AmazonConnect/Errors/DisassociateSecurityKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateSecurityKeyError&gt;&gt; DisassociateSecurityKeyAsResult(DisassociateSecurityKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23280,6 +32909,31 @@ catch (ApiException<DisassociateSecurityProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateSecurityProfilesAsResult(
+    new DisassociateSecurityProfilesOperationRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23298,6 +32952,8 @@ catch (ApiException<DisassociateSecurityProfilesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateSecurityProfilesError](src/AmazonConnect/Errors/DisassociateSecurityProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateSecurityProfilesError&gt;&gt; DisassociateSecurityProfilesAsResult(DisassociateSecurityProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23350,6 +33006,34 @@ catch (ApiException<DisassociateUserProficienciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateUserProficienciesAsResult(new DisassociateUserProficienciesRequest
+{
+    InstanceId = "some example string",
+    UserId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23368,6 +33052,8 @@ catch (ApiException<DisassociateUserProficienciesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateUserProficienciesError](src/AmazonConnect/Errors/DisassociateUserProficienciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateUserProficienciesError&gt;&gt; DisassociateUserProficienciesAsResult(DisassociateUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23420,6 +33106,34 @@ catch (ApiException<DisassociateWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateWorkspaceAsResult(new DisassociateWorkspaceRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisassociateWorkspaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23438,6 +33152,8 @@ catch (ApiException<DisassociateWorkspaceError> ex)
 **OnSuccess**: <code>[DisassociateWorkspaceResponse](src/AmazonConnect/Models/DisassociateWorkspaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateWorkspaceError](src/AmazonConnect/Errors/DisassociateWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisassociateWorkspaceResponse, DisassociateWorkspaceError&gt;&gt; DisassociateWorkspaceAsResult(DisassociateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23488,6 +33204,29 @@ catch (ApiException<EvaluateSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.EvaluateSessionAsResult(new EvaluateSessionOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonConnectServiceOperationsApi.VoiceIdEvaluateSession,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23506,6 +33245,8 @@ catch (ApiException<EvaluateSessionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[EvaluateSessionError](src/AmazonConnect/Errors/EvaluateSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EvaluateSessionError&gt;&gt; EvaluateSessionAsResult(EvaluateSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23554,6 +33295,33 @@ catch (ApiException<GetCampaignStateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCampaignStateAsResult(new GetCampaignStateRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCampaignStateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23572,6 +33340,8 @@ catch (ApiException<GetCampaignStateError> ex)
 **OnSuccess**: <code>[GetCampaignStateResponse](src/AmazonConnect/Models/GetCampaignStateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCampaignStateError](src/AmazonConnect/Errors/GetCampaignStateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCampaignStateResponse, GetCampaignStateError&gt;&gt; GetCampaignStateAsResult(GetCampaignStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23623,6 +33393,33 @@ catch (ApiException<GetCampaignState1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCampaignState1AsResult(new GetCampaignState1Request
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCampaignStateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23641,6 +33438,8 @@ catch (ApiException<GetCampaignState1Error> ex)
 **OnSuccess**: <code>[GetCampaignStateResponse](src/AmazonConnect/Models/GetCampaignStateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCampaignState1Error](src/AmazonConnect/Errors/GetCampaignState1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCampaignStateResponse, GetCampaignState1Error&gt;&gt; GetCampaignState1AsResult(GetCampaignState1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23689,6 +33488,30 @@ catch (ApiException<GetCampaignStateBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCampaignStateBatchAsResult(new GetCampaignStateBatchRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCampaignStateBatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23707,6 +33530,8 @@ catch (ApiException<GetCampaignStateBatchError> ex)
 **OnSuccess**: <code>[GetCampaignStateBatchResponse](src/AmazonConnect/Models/GetCampaignStateBatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCampaignStateBatchError](src/AmazonConnect/Errors/GetCampaignStateBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCampaignStateBatchResponse, GetCampaignStateBatchError&gt;&gt; GetCampaignStateBatchAsResult(GetCampaignStateBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23755,6 +33580,30 @@ catch (ApiException<GetCampaignStateBatch1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCampaignStateBatch1AsResult(new GetCampaignStateBatch1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCampaignStateBatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23773,6 +33622,8 @@ catch (ApiException<GetCampaignStateBatch1Error> ex)
 **OnSuccess**: <code>[GetCampaignStateBatchResponse](src/AmazonConnect/Models/GetCampaignStateBatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCampaignStateBatch1Error](src/AmazonConnect/Errors/GetCampaignStateBatch1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCampaignStateBatchResponse, GetCampaignStateBatch1Error&gt;&gt; GetCampaignStateBatch1AsResult(GetCampaignStateBatch1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23825,6 +33676,34 @@ catch (ApiException<GetCaseAuditEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCaseAuditEventsAsResult(new GetCaseAuditEventsRequest
+{
+    CaseId = "some example string",
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCaseAuditEventsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23843,6 +33722,8 @@ catch (ApiException<GetCaseAuditEventsError> ex)
 **OnSuccess**: <code>[GetCaseAuditEventsResponse](src/AmazonConnect/Models/GetCaseAuditEventsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCaseAuditEventsError](src/AmazonConnect/Errors/GetCaseAuditEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCaseAuditEventsResponse, GetCaseAuditEventsError&gt;&gt; GetCaseAuditEventsAsResult(GetCaseAuditEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23894,6 +33775,33 @@ catch (ApiException<GetCaseEventConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCaseEventConfigurationAsResult(new GetCaseEventConfigurationRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCaseEventConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23912,6 +33820,8 @@ catch (ApiException<GetCaseEventConfigurationError> ex)
 **OnSuccess**: <code>[GetCaseEventConfigurationResponse](src/AmazonConnect/Models/GetCaseEventConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCaseEventConfigurationError](src/AmazonConnect/Errors/GetCaseEventConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCaseEventConfigurationResponse, GetCaseEventConfigurationError&gt;&gt; GetCaseEventConfigurationAsResult(GetCaseEventConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -23963,6 +33873,33 @@ catch (ApiException<GetCrossRegionRoutingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCrossRegionRoutingAsResult(new GetCrossRegionRoutingRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCrossRegionRoutingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -23981,6 +33918,8 @@ catch (ApiException<GetCrossRegionRoutingError> ex)
 **OnSuccess**: <code>[GetCrossRegionRoutingResponse](src/AmazonConnect/Models/GetCrossRegionRoutingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetCrossRegionRoutingError](src/AmazonConnect/Errors/GetCrossRegionRoutingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCrossRegionRoutingResponse, GetCrossRegionRoutingError&gt;&gt; GetCrossRegionRoutingAsResult(GetCrossRegionRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24035,6 +33974,36 @@ catch (ApiException<GetEffectiveHoursOfOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetEffectiveHoursOfOperationsAsResult(new GetEffectiveHoursOfOperationsRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+    FromDate = "some example string",
+    ToDate = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEffectiveHoursOfOperationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24053,6 +34022,8 @@ catch (ApiException<GetEffectiveHoursOfOperationsError> ex)
 **OnSuccess**: <code>[GetEffectiveHoursOfOperationsResponse](src/AmazonConnect/Models/GetEffectiveHoursOfOperationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetEffectiveHoursOfOperationsError](src/AmazonConnect/Errors/GetEffectiveHoursOfOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEffectiveHoursOfOperationsResponse, GetEffectiveHoursOfOperationsError&gt;&gt; GetEffectiveHoursOfOperationsAsResult(GetEffectiveHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24105,6 +34076,34 @@ catch (ApiException<GetEvaluationFormValidationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetEvaluationFormValidationAsResult(new GetEvaluationFormValidationRequest
+{
+    InstanceId = "some example string",
+    EvaluationFormId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEvaluationFormValidationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24123,6 +34122,8 @@ catch (ApiException<GetEvaluationFormValidationError> ex)
 **OnSuccess**: <code>[GetEvaluationFormValidationResponse](src/AmazonConnect/Models/GetEvaluationFormValidationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetEvaluationFormValidationError](src/AmazonConnect/Errors/GetEvaluationFormValidationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEvaluationFormValidationResponse, GetEvaluationFormValidationError&gt;&gt; GetEvaluationFormValidationAsResult(GetEvaluationFormValidationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24171,6 +34172,30 @@ catch (ApiException<GetMatchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetMatchesAsResult(new GetMatchesRequest { DomainName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMatchesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24189,6 +34214,8 @@ catch (ApiException<GetMatchesError> ex)
 **OnSuccess**: <code>[GetMatchesResponse](src/AmazonConnect/Models/GetMatchesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetMatchesError](src/AmazonConnect/Errors/GetMatchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMatchesResponse, GetMatchesError&gt;&gt; GetMatchesAsResult(GetMatchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24241,6 +34268,34 @@ catch (ApiException<GetMergeCasesStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetMergeCasesStatusAsResult(new GetMergeCasesStatusRequest
+{
+    DomainId = "some example string",
+    CaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMergeCasesStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24259,6 +34314,8 @@ catch (ApiException<GetMergeCasesStatusError> ex)
 **OnSuccess**: <code>[GetMergeCasesStatusResponse](src/AmazonConnect/Models/GetMergeCasesStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetMergeCasesStatusError](src/AmazonConnect/Errors/GetMergeCasesStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMergeCasesStatusResponse, GetMergeCasesStatusError&gt;&gt; GetMergeCasesStatusAsResult(GetMergeCasesStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24312,6 +34369,36 @@ catch (ApiException<GetObjectTypeAttributeStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetObjectTypeAttributeStatisticsAsResult(
+    new GetObjectTypeAttributeStatisticsRequest
+    {
+        DomainName = "some example string",
+        ObjectTypeName = "some example string",
+        AttributeName = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetObjectTypeAttributeStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24330,6 +34417,8 @@ catch (ApiException<GetObjectTypeAttributeStatisticsError> ex)
 **OnSuccess**: <code>[GetObjectTypeAttributeStatisticsResponse](src/AmazonConnect/Models/GetObjectTypeAttributeStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetObjectTypeAttributeStatisticsError](src/AmazonConnect/Errors/GetObjectTypeAttributeStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetObjectTypeAttributeStatisticsResponse, GetObjectTypeAttributeStatisticsError&gt;&gt; GetObjectTypeAttributeStatisticsAsResult(GetObjectTypeAttributeStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24383,6 +34472,35 @@ catch (ApiException<GetProfileHistoryRecordError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetProfileHistoryRecordAsResult(new GetProfileHistoryRecordRequest
+{
+    DomainName = "some example string",
+    ProfileId = "some example string",
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetProfileHistoryRecordResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24401,6 +34519,8 @@ catch (ApiException<GetProfileHistoryRecordError> ex)
 **OnSuccess**: <code>[GetProfileHistoryRecordResponse](src/AmazonConnect/Models/GetProfileHistoryRecordResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetProfileHistoryRecordError](src/AmazonConnect/Errors/GetProfileHistoryRecordError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetProfileHistoryRecordResponse, GetProfileHistoryRecordError&gt;&gt; GetProfileHistoryRecordAsResult(GetProfileHistoryRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24453,6 +34573,34 @@ catch (ApiException<GetProfileRecommendationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetProfileRecommendationsAsResult(new GetProfileRecommendationsRequest
+{
+    DomainName = "some example string",
+    ProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetProfileRecommendationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24471,6 +34619,8 @@ catch (ApiException<GetProfileRecommendationsError> ex)
 **OnSuccess**: <code>[GetProfileRecommendationsResponse](src/AmazonConnect/Models/GetProfileRecommendationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetProfileRecommendationsError](src/AmazonConnect/Errors/GetProfileRecommendationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetProfileRecommendationsResponse, GetProfileRecommendationsError&gt;&gt; GetProfileRecommendationsAsResult(GetProfileRecommendationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24523,6 +34673,34 @@ catch (ApiException<GetPromptFileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPromptFileAsResult(new GetPromptFileRequest
+{
+    InstanceId = "some example string",
+    PromptId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPromptFileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24541,6 +34719,8 @@ catch (ApiException<GetPromptFileError> ex)
 **OnSuccess**: <code>[GetPromptFileResponse](src/AmazonConnect/Models/GetPromptFileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetPromptFileError](src/AmazonConnect/Errors/GetPromptFileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPromptFileResponse, GetPromptFileError&gt;&gt; GetPromptFileAsResult(GetPromptFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24593,6 +34773,34 @@ catch (ApiException<GetSegmentEstimateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSegmentEstimateAsResult(new GetSegmentEstimateRequest
+{
+    DomainName = "some example string",
+    EstimateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSegmentEstimateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24611,6 +34819,8 @@ catch (ApiException<GetSegmentEstimateError> ex)
 **OnSuccess**: <code>[GetSegmentEstimateResponse](src/AmazonConnect/Models/GetSegmentEstimateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetSegmentEstimateError](src/AmazonConnect/Errors/GetSegmentEstimateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSegmentEstimateResponse, GetSegmentEstimateError&gt;&gt; GetSegmentEstimateAsResult(GetSegmentEstimateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24663,6 +34873,34 @@ catch (ApiException<GetSegmentMembershipError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSegmentMembershipAsResult(new GetSegmentMembershipRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSegmentMembershipResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24681,6 +34919,8 @@ catch (ApiException<GetSegmentMembershipError> ex)
 **OnSuccess**: <code>[GetSegmentMembershipResponse](src/AmazonConnect/Models/GetSegmentMembershipResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetSegmentMembershipError](src/AmazonConnect/Errors/GetSegmentMembershipError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSegmentMembershipResponse, GetSegmentMembershipError&gt;&gt; GetSegmentMembershipAsResult(GetSegmentMembershipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24734,6 +34974,35 @@ catch (ApiException<GetSegmentSnapshotError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSegmentSnapshotAsResult(new GetSegmentSnapshotRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+    SnapshotId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSegmentSnapshotResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24752,6 +35021,8 @@ catch (ApiException<GetSegmentSnapshotError> ex)
 **OnSuccess**: <code>[GetSegmentSnapshotResponse](src/AmazonConnect/Models/GetSegmentSnapshotResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetSegmentSnapshotError](src/AmazonConnect/Errors/GetSegmentSnapshotError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSegmentSnapshotResponse, GetSegmentSnapshotError&gt;&gt; GetSegmentSnapshotAsResult(GetSegmentSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24803,6 +35074,33 @@ catch (ApiException<GetSimilarProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSimilarProfilesAsResult(new GetSimilarProfilesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSimilarProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24821,6 +35119,8 @@ catch (ApiException<GetSimilarProfilesError> ex)
 **OnSuccess**: <code>[GetSimilarProfilesResponse](src/AmazonConnect/Models/GetSimilarProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetSimilarProfilesError](src/AmazonConnect/Errors/GetSimilarProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSimilarProfilesResponse, GetSimilarProfilesError&gt;&gt; GetSimilarProfilesAsResult(GetSimilarProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24874,6 +35174,35 @@ catch (ApiException<GetTestCaseExecutionSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTestCaseExecutionSummaryAsResult(new GetTestCaseExecutionSummaryRequest
+{
+    InstanceId = "some example string",
+    TestCaseId = "some example string",
+    TestCaseExecutionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTestCaseExecutionSummaryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24892,6 +35221,8 @@ catch (ApiException<GetTestCaseExecutionSummaryError> ex)
 **OnSuccess**: <code>[GetTestCaseExecutionSummaryResponse](src/AmazonConnect/Models/GetTestCaseExecutionSummaryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetTestCaseExecutionSummaryError](src/AmazonConnect/Errors/GetTestCaseExecutionSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTestCaseExecutionSummaryResponse, GetTestCaseExecutionSummaryError&gt;&gt; GetTestCaseExecutionSummaryAsResult(GetTestCaseExecutionSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -24943,6 +35274,33 @@ catch (ApiException<GetTrafficDistributionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTrafficDistributionAsResult(new GetTrafficDistributionRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTrafficDistributionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -24961,6 +35319,8 @@ catch (ApiException<GetTrafficDistributionError> ex)
 **OnSuccess**: <code>[GetTrafficDistributionResponse](src/AmazonConnect/Models/GetTrafficDistributionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetTrafficDistributionError](src/AmazonConnect/Errors/GetTrafficDistributionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTrafficDistributionResponse, GetTrafficDistributionError&gt;&gt; GetTrafficDistributionAsResult(GetTrafficDistributionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25013,6 +35373,34 @@ catch (ApiException<GetUploadJobPathError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetUploadJobPathAsResult(new GetUploadJobPathRequest
+{
+    DomainName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetUploadJobPathResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25031,6 +35419,8 @@ catch (ApiException<GetUploadJobPathError> ex)
 **OnSuccess**: <code>[GetUploadJobPathResponse](src/AmazonConnect/Models/GetUploadJobPathResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetUploadJobPathError](src/AmazonConnect/Errors/GetUploadJobPathError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetUploadJobPathResponse, GetUploadJobPathError&gt;&gt; GetUploadJobPathAsResult(GetUploadJobPathRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25083,6 +35473,34 @@ catch (ApiException<GetWorkflowStepsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetWorkflowStepsAsResult(new GetWorkflowStepsRequest
+{
+    DomainName = "some example string",
+    WorkflowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetWorkflowStepsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25101,6 +35519,8 @@ catch (ApiException<GetWorkflowStepsError> ex)
 **OnSuccess**: <code>[GetWorkflowStepsResponse](src/AmazonConnect/Models/GetWorkflowStepsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetWorkflowStepsError](src/AmazonConnect/Errors/GetWorkflowStepsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetWorkflowStepsResponse, GetWorkflowStepsError&gt;&gt; GetWorkflowStepsAsResult(GetWorkflowStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25152,6 +35572,33 @@ catch (ApiException<ListAnalyticsDataLakeDataSetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAnalyticsDataLakeDataSetsAsResult(new ListAnalyticsDataLakeDataSetsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAnalyticsDataLakeDataSetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25170,6 +35617,8 @@ catch (ApiException<ListAnalyticsDataLakeDataSetsError> ex)
 **OnSuccess**: <code>[ListAnalyticsDataLakeDataSetsResponse](src/AmazonConnect/Models/ListAnalyticsDataLakeDataSetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListAnalyticsDataLakeDataSetsError](src/AmazonConnect/Errors/ListAnalyticsDataLakeDataSetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAnalyticsDataLakeDataSetsResponse, ListAnalyticsDataLakeDataSetsError&gt;&gt; ListAnalyticsDataLakeDataSetsAsResult(ListAnalyticsDataLakeDataSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25221,6 +35670,33 @@ catch (ApiException<ListApprovedOriginsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListApprovedOriginsAsResult(new ListApprovedOriginsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListApprovedOriginsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25239,6 +35715,8 @@ catch (ApiException<ListApprovedOriginsError> ex)
 **OnSuccess**: <code>[ListApprovedOriginsResponse](src/AmazonConnect/Models/ListApprovedOriginsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListApprovedOriginsError](src/AmazonConnect/Errors/ListApprovedOriginsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListApprovedOriginsResponse, ListApprovedOriginsError&gt;&gt; ListApprovedOriginsAsResult(ListApprovedOriginsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25290,6 +35768,33 @@ catch (ApiException<ListAuthenticationProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAuthenticationProfilesAsResult(new ListAuthenticationProfilesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAuthenticationProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25308,6 +35813,8 @@ catch (ApiException<ListAuthenticationProfilesError> ex)
 **OnSuccess**: <code>[ListAuthenticationProfilesResponse](src/AmazonConnect/Models/ListAuthenticationProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListAuthenticationProfilesError](src/AmazonConnect/Errors/ListAuthenticationProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAuthenticationProfilesResponse, ListAuthenticationProfilesError&gt;&gt; ListAuthenticationProfilesAsResult(ListAuthenticationProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25360,6 +35867,34 @@ catch (ApiException<ListBotsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListBotsAsResult(new ListBotsRequest
+{
+    InstanceId = "some example string",
+    LexVersion = LexVersion.V1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBotsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25378,6 +35913,8 @@ catch (ApiException<ListBotsError> ex)
 **OnSuccess**: <code>[ListBotsResponse](src/AmazonConnect/Models/ListBotsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListBotsError](src/AmazonConnect/Errors/ListBotsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBotsResponse, ListBotsError&gt;&gt; ListBotsAsResult(ListBotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25426,6 +35963,30 @@ catch (ApiException<ListCampaignsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListCampaignsAsResult(new ListCampaignsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCampaignsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25444,6 +36005,8 @@ catch (ApiException<ListCampaignsError> ex)
 **OnSuccess**: <code>[ListCampaignsResponse](src/AmazonConnect/Models/ListCampaignsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListCampaignsError](src/AmazonConnect/Errors/ListCampaignsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCampaignsResponse, ListCampaignsError&gt;&gt; ListCampaignsAsResult(ListCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25492,6 +36055,30 @@ catch (ApiException<ListCampaigns1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListCampaigns1AsResult(new ListCampaigns1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCampaignsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25510,6 +36097,8 @@ catch (ApiException<ListCampaigns1Error> ex)
 **OnSuccess**: <code>[ListCampaignsResponse](src/AmazonConnect/Models/ListCampaignsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListCampaigns1Error](src/AmazonConnect/Errors/ListCampaigns1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCampaignsResponse, ListCampaigns1Error&gt;&gt; ListCampaigns1AsResult(ListCampaigns1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25558,6 +36147,33 @@ catch (ApiException<ListCaseRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListCaseRulesAsResult(new ListCaseRulesRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCaseRulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25576,6 +36192,8 @@ catch (ApiException<ListCaseRulesError> ex)
 **OnSuccess**: <code>[ListCaseRulesResponse](src/AmazonConnect/Models/ListCaseRulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListCaseRulesError](src/AmazonConnect/Errors/ListCaseRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCaseRulesResponse, ListCaseRulesError&gt;&gt; ListCaseRulesAsResult(ListCaseRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25627,6 +36245,33 @@ catch (ApiException<ListCasesForContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListCasesForContactAsResult(new ListCasesForContactRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCasesForContactResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25645,6 +36290,8 @@ catch (ApiException<ListCasesForContactError> ex)
 **OnSuccess**: <code>[ListCasesForContactResponse](src/AmazonConnect/Models/ListCasesForContactResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListCasesForContactError](src/AmazonConnect/Errors/ListCasesForContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCasesForContactResponse, ListCasesForContactError&gt;&gt; ListCasesForContactAsResult(ListCasesForContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25697,6 +36344,34 @@ catch (ApiException<ListChildHoursOfOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListChildHoursOfOperationsAsResult(new ListChildHoursOfOperationsRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListChildHoursOfOperationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25715,6 +36390,8 @@ catch (ApiException<ListChildHoursOfOperationsError> ex)
 **OnSuccess**: <code>[ListChildHoursOfOperationsResponse](src/AmazonConnect/Models/ListChildHoursOfOperationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListChildHoursOfOperationsError](src/AmazonConnect/Errors/ListChildHoursOfOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListChildHoursOfOperationsResponse, ListChildHoursOfOperationsError&gt;&gt; ListChildHoursOfOperationsAsResult(ListChildHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25767,6 +36444,34 @@ catch (ApiException<ListContactFlowAliasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListContactFlowAliasesAsResult(new ListContactFlowAliasesRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListContactFlowAliasesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25785,6 +36490,8 @@ catch (ApiException<ListContactFlowAliasesError> ex)
 **OnSuccess**: <code>[ListContactFlowAliasesResponse](src/AmazonConnect/Models/ListContactFlowAliasesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListContactFlowAliasesError](src/AmazonConnect/Errors/ListContactFlowAliasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListContactFlowAliasesResponse, ListContactFlowAliasesError&gt;&gt; ListContactFlowAliasesAsResult(ListContactFlowAliasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25837,6 +36544,34 @@ catch (ApiException<ListContactFlowModuleAliasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListContactFlowModuleAliasesAsResult(new ListContactFlowModuleAliasesRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListContactFlowModuleAliasesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25855,6 +36590,8 @@ catch (ApiException<ListContactFlowModuleAliasesError> ex)
 **OnSuccess**: <code>[ListContactFlowModuleAliasesResponse](src/AmazonConnect/Models/ListContactFlowModuleAliasesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListContactFlowModuleAliasesError](src/AmazonConnect/Errors/ListContactFlowModuleAliasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListContactFlowModuleAliasesResponse, ListContactFlowModuleAliasesError&gt;&gt; ListContactFlowModuleAliasesAsResult(ListContactFlowModuleAliasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25906,6 +36643,33 @@ catch (ApiException<ListContactFlowModulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListContactFlowModulesAsResult(new ListContactFlowModulesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListContactFlowModulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25924,6 +36688,8 @@ catch (ApiException<ListContactFlowModulesError> ex)
 **OnSuccess**: <code>[ListContactFlowModulesResponse](src/AmazonConnect/Models/ListContactFlowModulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListContactFlowModulesError](src/AmazonConnect/Errors/ListContactFlowModulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListContactFlowModulesResponse, ListContactFlowModulesError&gt;&gt; ListContactFlowModulesAsResult(ListContactFlowModulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -25975,6 +36741,33 @@ catch (ApiException<ListDefaultVocabulariesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListDefaultVocabulariesAsResult(new ListDefaultVocabulariesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDefaultVocabulariesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -25993,6 +36786,8 @@ catch (ApiException<ListDefaultVocabulariesError> ex)
 **OnSuccess**: <code>[ListDefaultVocabulariesResponse](src/AmazonConnect/Models/ListDefaultVocabulariesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDefaultVocabulariesError](src/AmazonConnect/Errors/ListDefaultVocabulariesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDefaultVocabulariesResponse, ListDefaultVocabulariesError&gt;&gt; ListDefaultVocabulariesAsResult(ListDefaultVocabulariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26044,6 +36839,33 @@ catch (ApiException<ListEntitySecurityProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListEntitySecurityProfilesAsResult(new ListEntitySecurityProfilesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEntitySecurityProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26062,6 +36884,8 @@ catch (ApiException<ListEntitySecurityProfilesError> ex)
 **OnSuccess**: <code>[ListEntitySecurityProfilesResponse](src/AmazonConnect/Models/ListEntitySecurityProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListEntitySecurityProfilesError](src/AmazonConnect/Errors/ListEntitySecurityProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEntitySecurityProfilesResponse, ListEntitySecurityProfilesError&gt;&gt; ListEntitySecurityProfilesAsResult(ListEntitySecurityProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26114,6 +36938,34 @@ catch (ApiException<ListEvaluationFormAiVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListEvaluationFormAiVersionsAsResult(new ListEvaluationFormAiVersionsRequest
+{
+    InstanceId = "some example string",
+    ContactInteractionType = ContactInteractionTypeListEvaluationFormAiVersions.Agent,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEvaluationFormAiVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26132,6 +36984,8 @@ catch (ApiException<ListEvaluationFormAiVersionsError> ex)
 **OnSuccess**: <code>[ListEvaluationFormAiVersionsResponse](src/AmazonConnect/Models/ListEvaluationFormAiVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListEvaluationFormAiVersionsError](src/AmazonConnect/Errors/ListEvaluationFormAiVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEvaluationFormAiVersionsResponse, ListEvaluationFormAiVersionsError&gt;&gt; ListEvaluationFormAiVersionsAsResult(ListEvaluationFormAiVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26184,6 +37038,34 @@ catch (ApiException<ListFieldOptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListFieldOptionsAsResult(new ListFieldOptionsRequest
+{
+    DomainId = "some example string",
+    FieldId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFieldOptionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26202,6 +37084,8 @@ catch (ApiException<ListFieldOptionsError> ex)
 **OnSuccess**: <code>[ListFieldOptionsResponse](src/AmazonConnect/Models/ListFieldOptionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListFieldOptionsError](src/AmazonConnect/Errors/ListFieldOptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFieldOptionsResponse, ListFieldOptionsError&gt;&gt; ListFieldOptionsAsResult(ListFieldOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26250,6 +37134,30 @@ catch (ApiException<ListFieldsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListFieldsAsResult(new ListFieldsRequest { DomainId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFieldsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26268,6 +37176,8 @@ catch (ApiException<ListFieldsError> ex)
 **OnSuccess**: <code>[ListFieldsResponse](src/AmazonConnect/Models/ListFieldsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListFieldsError](src/AmazonConnect/Errors/ListFieldsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFieldsResponse, ListFieldsError&gt;&gt; ListFieldsAsResult(ListFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26319,6 +37229,33 @@ catch (ApiException<ListFlowAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListFlowAssociationsAsResult(new ListFlowAssociationsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFlowAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26337,6 +37274,8 @@ catch (ApiException<ListFlowAssociationsError> ex)
 **OnSuccess**: <code>[ListFlowAssociationsResponse](src/AmazonConnect/Models/ListFlowAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListFlowAssociationsError](src/AmazonConnect/Errors/ListFlowAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFlowAssociationsResponse, ListFlowAssociationsError&gt;&gt; ListFlowAssociationsAsResult(ListFlowAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26389,6 +37328,34 @@ catch (ApiException<ListInstanceStorageConfigsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListInstanceStorageConfigsAsResult(new ListInstanceStorageConfigsRequest
+{
+    InstanceId = "some example string",
+    ResourceType = ResourceTypeListInstanceStorageConfigs.ChatTranscripts,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInstanceStorageConfigsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26407,6 +37374,8 @@ catch (ApiException<ListInstanceStorageConfigsError> ex)
 **OnSuccess**: <code>[ListInstanceStorageConfigsResponse](src/AmazonConnect/Models/ListInstanceStorageConfigsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListInstanceStorageConfigsError](src/AmazonConnect/Errors/ListInstanceStorageConfigsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInstanceStorageConfigsResponse, ListInstanceStorageConfigsError&gt;&gt; ListInstanceStorageConfigsAsResult(ListInstanceStorageConfigsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26458,6 +37427,33 @@ catch (ApiException<ListLambdaFunctionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListLambdaFunctionsAsResult(new ListLambdaFunctionsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLambdaFunctionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26476,6 +37472,8 @@ catch (ApiException<ListLambdaFunctionsError> ex)
 **OnSuccess**: <code>[ListLambdaFunctionsResponse](src/AmazonConnect/Models/ListLambdaFunctionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListLambdaFunctionsError](src/AmazonConnect/Errors/ListLambdaFunctionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLambdaFunctionsResponse, ListLambdaFunctionsError&gt;&gt; ListLambdaFunctionsAsResult(ListLambdaFunctionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26524,6 +37522,30 @@ catch (ApiException<ListLayoutsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListLayoutsAsResult(new ListLayoutsRequest { DomainId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLayoutsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26542,6 +37564,8 @@ catch (ApiException<ListLayoutsError> ex)
 **OnSuccess**: <code>[ListLayoutsResponse](src/AmazonConnect/Models/ListLayoutsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListLayoutsError](src/AmazonConnect/Errors/ListLayoutsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLayoutsResponse, ListLayoutsError&gt;&gt; ListLayoutsAsResult(ListLayoutsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26590,6 +37614,30 @@ catch (ApiException<ListLexBotsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListLexBotsAsResult(new ListLexBotsRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLexBotsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26608,6 +37656,8 @@ catch (ApiException<ListLexBotsError> ex)
 **OnSuccess**: <code>[ListLexBotsResponse](src/AmazonConnect/Models/ListLexBotsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListLexBotsError](src/AmazonConnect/Errors/ListLexBotsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLexBotsResponse, ListLexBotsError&gt;&gt; ListLexBotsAsResult(ListLexBotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26659,6 +37709,33 @@ catch (ApiException<ListPhoneNumbersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListPhoneNumbersAsResult(new ListPhoneNumbersRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPhoneNumbersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26677,6 +37754,8 @@ catch (ApiException<ListPhoneNumbersError> ex)
 **OnSuccess**: <code>[ListPhoneNumbersResponse](src/AmazonConnect/Models/ListPhoneNumbersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListPhoneNumbersError](src/AmazonConnect/Errors/ListPhoneNumbersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPhoneNumbersResponse, ListPhoneNumbersError&gt;&gt; ListPhoneNumbersAsResult(ListPhoneNumbersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26725,6 +37804,30 @@ catch (ApiException<ListPromptsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListPromptsAsResult(new ListPromptsRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPromptsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26743,6 +37846,8 @@ catch (ApiException<ListPromptsError> ex)
 **OnSuccess**: <code>[ListPromptsResponse](src/AmazonConnect/Models/ListPromptsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListPromptsError](src/AmazonConnect/Errors/ListPromptsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPromptsResponse, ListPromptsError&gt;&gt; ListPromptsAsResult(ListPromptsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26791,6 +37896,30 @@ catch (ApiException<ListQueuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListQueuesAsResult(new ListQueuesRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListQueuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26809,6 +37938,8 @@ catch (ApiException<ListQueuesError> ex)
 **OnSuccess**: <code>[ListQueuesResponse](src/AmazonConnect/Models/ListQueuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListQueuesError](src/AmazonConnect/Errors/ListQueuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListQueuesResponse, ListQueuesError&gt;&gt; ListQueuesAsResult(ListQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26858,6 +37989,31 @@ catch (ApiException<ListRealtimeContactAnalysisSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRealtimeContactAnalysisSegmentsAsResult(
+    new ListRealtimeContactAnalysisSegmentsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRealtimeContactAnalysisSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetContactLensInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ContactLensInvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26876,6 +38032,8 @@ catch (ApiException<ListRealtimeContactAnalysisSegmentsError> ex)
 **OnSuccess**: <code>[ListRealtimeContactAnalysisSegmentsResponse](src/AmazonConnect/Models/ListRealtimeContactAnalysisSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRealtimeContactAnalysisSegmentsError](src/AmazonConnect/Errors/ListRealtimeContactAnalysisSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRealtimeContactAnalysisSegmentsResponse, ListRealtimeContactAnalysisSegmentsError&gt;&gt; ListRealtimeContactAnalysisSegmentsAsResult(ListRealtimeContactAnalysisSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26924,6 +38082,30 @@ catch (ApiException<ListRecommenderRecipesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRecommenderRecipesAsResult(new ListRecommenderRecipesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRecommenderRecipesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -26942,6 +38124,8 @@ catch (ApiException<ListRecommenderRecipesError> ex)
 **OnSuccess**: <code>[ListRecommenderRecipesResponse](src/AmazonConnect/Models/ListRecommenderRecipesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRecommenderRecipesError](src/AmazonConnect/Errors/ListRecommenderRecipesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRecommenderRecipesResponse, ListRecommenderRecipesError&gt;&gt; ListRecommenderRecipesAsResult(ListRecommenderRecipesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -26994,6 +38178,34 @@ catch (ApiException<ListReplicationFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListReplicationFindingsAsResult(new ListReplicationFindingsRequest
+{
+    InstanceId = "some example string",
+    ResourceType = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReplicationFindingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27012,6 +38224,8 @@ catch (ApiException<ListReplicationFindingsError> ex)
 **OnSuccess**: <code>[ListReplicationFindingsResponse](src/AmazonConnect/Models/ListReplicationFindingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListReplicationFindingsError](src/AmazonConnect/Errors/ListReplicationFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReplicationFindingsResponse, ListReplicationFindingsError&gt;&gt; ListReplicationFindingsAsResult(ListReplicationFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27065,6 +38279,35 @@ catch (ApiException<ListRoutingProfileManualAssignmentQueuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRoutingProfileManualAssignmentQueuesAsResult(
+    new ListRoutingProfileManualAssignmentQueuesRequest
+    {
+        InstanceId = "some example string",
+        RoutingProfileId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRoutingProfileManualAssignmentQueuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27083,6 +38326,8 @@ catch (ApiException<ListRoutingProfileManualAssignmentQueuesError> ex)
 **OnSuccess**: <code>[ListRoutingProfileManualAssignmentQueuesResponse](src/AmazonConnect/Models/ListRoutingProfileManualAssignmentQueuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRoutingProfileManualAssignmentQueuesError](src/AmazonConnect/Errors/ListRoutingProfileManualAssignmentQueuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRoutingProfileManualAssignmentQueuesResponse, ListRoutingProfileManualAssignmentQueuesError&gt;&gt; ListRoutingProfileManualAssignmentQueuesAsResult(ListRoutingProfileManualAssignmentQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27134,6 +38379,33 @@ catch (ApiException<ListRoutingProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRoutingProfilesAsResult(new ListRoutingProfilesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRoutingProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27152,6 +38424,8 @@ catch (ApiException<ListRoutingProfilesError> ex)
 **OnSuccess**: <code>[ListRoutingProfilesResponse](src/AmazonConnect/Models/ListRoutingProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRoutingProfilesError](src/AmazonConnect/Errors/ListRoutingProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRoutingProfilesResponse, ListRoutingProfilesError&gt;&gt; ListRoutingProfilesAsResult(ListRoutingProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27203,6 +38477,33 @@ catch (ApiException<ListSecurityKeysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSecurityKeysAsResult(new ListSecurityKeysRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSecurityKeysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27221,6 +38522,8 @@ catch (ApiException<ListSecurityKeysError> ex)
 **OnSuccess**: <code>[ListSecurityKeysResponse](src/AmazonConnect/Models/ListSecurityKeysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSecurityKeysError](src/AmazonConnect/Errors/ListSecurityKeysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSecurityKeysResponse, ListSecurityKeysError&gt;&gt; ListSecurityKeysAsResult(ListSecurityKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27273,6 +38576,34 @@ catch (ApiException<ListSecurityProfileAiAgentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSecurityProfileAiAgentsAsResult(new ListSecurityProfileAiAgentsRequest
+{
+    SecurityProfileId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSecurityProfileAiAgentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27291,6 +38622,8 @@ catch (ApiException<ListSecurityProfileAiAgentsError> ex)
 **OnSuccess**: <code>[ListSecurityProfileAiAgentsResponse](src/AmazonConnect/Models/ListSecurityProfileAiAgentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSecurityProfileAiAgentsError](src/AmazonConnect/Errors/ListSecurityProfileAiAgentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSecurityProfileAiAgentsResponse, ListSecurityProfileAiAgentsError&gt;&gt; ListSecurityProfileAiAgentsAsResult(ListSecurityProfileAiAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27343,6 +38676,34 @@ catch (ApiException<ListSecurityProfileApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSecurityProfileApplicationsAsResult(new ListSecurityProfileApplicationsRequest
+{
+    SecurityProfileId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSecurityProfileApplicationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27361,6 +38722,8 @@ catch (ApiException<ListSecurityProfileApplicationsError> ex)
 **OnSuccess**: <code>[ListSecurityProfileApplicationsResponse](src/AmazonConnect/Models/ListSecurityProfileApplicationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSecurityProfileApplicationsError](src/AmazonConnect/Errors/ListSecurityProfileApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSecurityProfileApplicationsResponse, ListSecurityProfileApplicationsError&gt;&gt; ListSecurityProfileApplicationsAsResult(ListSecurityProfileApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27413,6 +38776,34 @@ catch (ApiException<ListSecurityProfileFlowModulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSecurityProfileFlowModulesAsResult(new ListSecurityProfileFlowModulesRequest
+{
+    SecurityProfileId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSecurityProfileFlowModulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27431,6 +38822,8 @@ catch (ApiException<ListSecurityProfileFlowModulesError> ex)
 **OnSuccess**: <code>[ListSecurityProfileFlowModulesResponse](src/AmazonConnect/Models/ListSecurityProfileFlowModulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSecurityProfileFlowModulesError](src/AmazonConnect/Errors/ListSecurityProfileFlowModulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSecurityProfileFlowModulesResponse, ListSecurityProfileFlowModulesError&gt;&gt; ListSecurityProfileFlowModulesAsResult(ListSecurityProfileFlowModulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27483,6 +38876,34 @@ catch (ApiException<ListSecurityProfilePermissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSecurityProfilePermissionsAsResult(new ListSecurityProfilePermissionsRequest
+{
+    SecurityProfileId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSecurityProfilePermissionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27501,6 +38922,8 @@ catch (ApiException<ListSecurityProfilePermissionsError> ex)
 **OnSuccess**: <code>[ListSecurityProfilePermissionsResponse](src/AmazonConnect/Models/ListSecurityProfilePermissionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSecurityProfilePermissionsError](src/AmazonConnect/Errors/ListSecurityProfilePermissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSecurityProfilePermissionsResponse, ListSecurityProfilePermissionsError&gt;&gt; ListSecurityProfilePermissionsAsResult(ListSecurityProfilePermissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27552,6 +38975,33 @@ catch (ApiException<ListSecurityProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSecurityProfilesAsResult(new ListSecurityProfilesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSecurityProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27570,6 +39020,8 @@ catch (ApiException<ListSecurityProfilesError> ex)
 **OnSuccess**: <code>[ListSecurityProfilesResponse](src/AmazonConnect/Models/ListSecurityProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSecurityProfilesError](src/AmazonConnect/Errors/ListSecurityProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSecurityProfilesResponse, ListSecurityProfilesError&gt;&gt; ListSecurityProfilesAsResult(ListSecurityProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27622,6 +39074,34 @@ catch (ApiException<ListSegmentSubscriptionEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSegmentSubscriptionEventsAsResult(new ListSegmentSubscriptionEventsRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSegmentSubscriptionEventsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27640,6 +39120,8 @@ catch (ApiException<ListSegmentSubscriptionEventsError> ex)
 **OnSuccess**: <code>[ListSegmentSubscriptionEventsResponse](src/AmazonConnect/Models/ListSegmentSubscriptionEventsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSegmentSubscriptionEventsError](src/AmazonConnect/Errors/ListSegmentSubscriptionEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSegmentSubscriptionEventsResponse, ListSegmentSubscriptionEventsError&gt;&gt; ListSegmentSubscriptionEventsAsResult(ListSegmentSubscriptionEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27688,6 +39170,33 @@ catch (ApiException<ListTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTemplatesAsResult(new ListTemplatesRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTemplatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27706,6 +39215,8 @@ catch (ApiException<ListTemplatesError> ex)
 **OnSuccess**: <code>[ListTemplatesResponse](src/AmazonConnect/Models/ListTemplatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTemplatesError](src/AmazonConnect/Errors/ListTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTemplatesResponse, ListTemplatesError&gt;&gt; ListTemplatesAsResult(ListTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27759,6 +39270,35 @@ catch (ApiException<ListTestCaseExecutionRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTestCaseExecutionRecordsAsResult(new ListTestCaseExecutionRecordsRequest
+{
+    InstanceId = "some example string",
+    TestCaseId = "some example string",
+    TestCaseExecutionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTestCaseExecutionRecordsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27777,6 +39317,8 @@ catch (ApiException<ListTestCaseExecutionRecordsError> ex)
 **OnSuccess**: <code>[ListTestCaseExecutionRecordsResponse](src/AmazonConnect/Models/ListTestCaseExecutionRecordsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTestCaseExecutionRecordsError](src/AmazonConnect/Errors/ListTestCaseExecutionRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTestCaseExecutionRecordsResponse, ListTestCaseExecutionRecordsError&gt;&gt; ListTestCaseExecutionRecordsAsResult(ListTestCaseExecutionRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27828,6 +39370,33 @@ catch (ApiException<ListTestCaseExecutionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTestCaseExecutionsAsResult(new ListTestCaseExecutionsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTestCaseExecutionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27846,6 +39415,8 @@ catch (ApiException<ListTestCaseExecutionsError> ex)
 **OnSuccess**: <code>[ListTestCaseExecutionsResponse](src/AmazonConnect/Models/ListTestCaseExecutionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTestCaseExecutionsError](src/AmazonConnect/Errors/ListTestCaseExecutionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTestCaseExecutionsResponse, ListTestCaseExecutionsError&gt;&gt; ListTestCaseExecutionsAsResult(ListTestCaseExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27897,6 +39468,33 @@ catch (ApiException<ListTestCasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTestCasesAsResult(new ListTestCasesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTestCasesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27915,6 +39513,8 @@ catch (ApiException<ListTestCasesError> ex)
 **OnSuccess**: <code>[ListTestCasesResponse](src/AmazonConnect/Models/ListTestCasesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTestCasesError](src/AmazonConnect/Errors/ListTestCasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTestCasesResponse, ListTestCasesError&gt;&gt; ListTestCasesAsResult(ListTestCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -27963,6 +39563,30 @@ catch (ApiException<ListTrafficDistributionGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTrafficDistributionGroupsAsResult(new ListTrafficDistributionGroupsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTrafficDistributionGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -27981,6 +39605,8 @@ catch (ApiException<ListTrafficDistributionGroupsError> ex)
 **OnSuccess**: <code>[ListTrafficDistributionGroupsResponse](src/AmazonConnect/Models/ListTrafficDistributionGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTrafficDistributionGroupsError](src/AmazonConnect/Errors/ListTrafficDistributionGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTrafficDistributionGroupsResponse, ListTrafficDistributionGroupsError&gt;&gt; ListTrafficDistributionGroupsAsResult(ListTrafficDistributionGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28032,6 +39658,33 @@ catch (ApiException<ListUserHierarchyGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListUserHierarchyGroupsAsResult(new ListUserHierarchyGroupsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListUserHierarchyGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28050,6 +39703,8 @@ catch (ApiException<ListUserHierarchyGroupsError> ex)
 **OnSuccess**: <code>[ListUserHierarchyGroupsResponse](src/AmazonConnect/Models/ListUserHierarchyGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListUserHierarchyGroupsError](src/AmazonConnect/Errors/ListUserHierarchyGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListUserHierarchyGroupsResponse, ListUserHierarchyGroupsError&gt;&gt; ListUserHierarchyGroupsAsResult(ListUserHierarchyGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28102,6 +39757,34 @@ catch (ApiException<ListUserProficienciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListUserProficienciesAsResult(new ListUserProficienciesRequest
+{
+    InstanceId = "some example string",
+    UserId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListUserProficienciesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28120,6 +39803,8 @@ catch (ApiException<ListUserProficienciesError> ex)
 **OnSuccess**: <code>[ListUserProficienciesResponse](src/AmazonConnect/Models/ListUserProficienciesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListUserProficienciesError](src/AmazonConnect/Errors/ListUserProficienciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListUserProficienciesResponse, ListUserProficienciesError&gt;&gt; ListUserProficienciesAsResult(ListUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28168,6 +39853,30 @@ catch (ApiException<ListUsersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListUsersAsResult(new ListUsersRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListUsersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28186,6 +39895,8 @@ catch (ApiException<ListUsersError> ex)
 **OnSuccess**: <code>[ListUsersResponse](src/AmazonConnect/Models/ListUsersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListUsersError](src/AmazonConnect/Errors/ListUsersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListUsersResponse, ListUsersError&gt;&gt; ListUsersAsResult(ListUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28236,6 +39947,29 @@ catch (ApiException<OptOutSpeakerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.OptOutSpeakerAsResult(new OptOutSpeakerOperationRequest
+{
+    XAmzTarget = XAmzTargetOptOutSpeaker.VoiceIdOptOutSpeaker,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28254,6 +39988,8 @@ catch (ApiException<OptOutSpeakerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[OptOutSpeakerError](src/AmazonConnect/Errors/OptOutSpeakerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, OptOutSpeakerError&gt;&gt; OptOutSpeakerAsResult(OptOutSpeakerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28302,6 +40038,30 @@ catch (ApiException<PauseCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PauseCampaignAsResult(new PauseCampaignRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28320,6 +40080,8 @@ catch (ApiException<PauseCampaignError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PauseCampaignError](src/AmazonConnect/Errors/PauseCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, PauseCampaignError&gt;&gt; PauseCampaignAsResult(PauseCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28368,6 +40130,30 @@ catch (ApiException<PauseCampaign1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PauseCampaign1AsResult(new PauseCampaign1Request { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28386,6 +40172,8 @@ catch (ApiException<PauseCampaign1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PauseCampaign1Error](src/AmazonConnect/Errors/PauseCampaign1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, PauseCampaign1Error&gt;&gt; PauseCampaign1AsResult(PauseCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28437,6 +40225,33 @@ catch (ApiException<PutCaseEventConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutCaseEventConfigurationAsResult(new PutCaseEventConfigurationRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28455,6 +40270,8 @@ catch (ApiException<PutCaseEventConfigurationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutCaseEventConfigurationError](src/AmazonConnect/Errors/PutCaseEventConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, PutCaseEventConfigurationError&gt;&gt; PutCaseEventConfigurationAsResult(PutCaseEventConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28506,6 +40323,33 @@ catch (ApiException<PutDialRequestBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutDialRequestBatchAsResult(new PutDialRequestBatchRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutDialRequestBatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28524,6 +40368,8 @@ catch (ApiException<PutDialRequestBatchError> ex)
 **OnSuccess**: <code>[PutDialRequestBatchResponse](src/AmazonConnect/Models/PutDialRequestBatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutDialRequestBatchError](src/AmazonConnect/Errors/PutDialRequestBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutDialRequestBatchResponse, PutDialRequestBatchError&gt;&gt; PutDialRequestBatchAsResult(PutDialRequestBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28575,6 +40421,33 @@ catch (ApiException<PutOutboundRequestBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutOutboundRequestBatchAsResult(new PutOutboundRequestBatchRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutOutboundRequestBatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28593,6 +40466,8 @@ catch (ApiException<PutOutboundRequestBatchError> ex)
 **OnSuccess**: <code>[PutOutboundRequestBatchResponse](src/AmazonConnect/Models/PutOutboundRequestBatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutOutboundRequestBatchError](src/AmazonConnect/Errors/PutOutboundRequestBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutOutboundRequestBatchResponse, PutOutboundRequestBatchError&gt;&gt; PutOutboundRequestBatchAsResult(PutOutboundRequestBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28644,6 +40519,33 @@ catch (ApiException<PutProfileOutboundRequestBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutProfileOutboundRequestBatchAsResult(new PutProfileOutboundRequestBatchRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutProfileOutboundRequestBatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28662,6 +40564,8 @@ catch (ApiException<PutProfileOutboundRequestBatchError> ex)
 **OnSuccess**: <code>[PutProfileOutboundRequestBatchResponse](src/AmazonConnect/Models/PutProfileOutboundRequestBatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutProfileOutboundRequestBatchError](src/AmazonConnect/Errors/PutProfileOutboundRequestBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutProfileOutboundRequestBatchResponse, PutProfileOutboundRequestBatchError&gt;&gt; PutProfileOutboundRequestBatchAsResult(PutProfileOutboundRequestBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28713,6 +40617,33 @@ catch (ApiException<ReplicateInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ReplicateInstanceAsResult(new ReplicateInstanceRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReplicateInstanceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28731,6 +40662,8 @@ catch (ApiException<ReplicateInstanceError> ex)
 **OnSuccess**: <code>[ReplicateInstanceResponse](src/AmazonConnect/Models/ReplicateInstanceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ReplicateInstanceError](src/AmazonConnect/Errors/ReplicateInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReplicateInstanceResponse, ReplicateInstanceError&gt;&gt; ReplicateInstanceAsResult(ReplicateInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28779,6 +40712,30 @@ catch (ApiException<ResumeCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ResumeCampaignAsResult(new ResumeCampaignRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28797,6 +40754,8 @@ catch (ApiException<ResumeCampaignError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ResumeCampaignError](src/AmazonConnect/Errors/ResumeCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, ResumeCampaignError&gt;&gt; ResumeCampaignAsResult(ResumeCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28845,6 +40804,30 @@ catch (ApiException<ResumeCampaign1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ResumeCampaign1AsResult(new ResumeCampaign1Request { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28863,6 +40846,8 @@ catch (ApiException<ResumeCampaign1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ResumeCampaign1Error](src/AmazonConnect/Errors/ResumeCampaign1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, ResumeCampaign1Error&gt;&gt; ResumeCampaign1AsResult(ResumeCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28911,6 +40896,30 @@ catch (ApiException<SearchAgentStatusesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchAgentStatusesAsResult(new SearchAgentStatusesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchAgentStatusesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28929,6 +40938,8 @@ catch (ApiException<SearchAgentStatusesError> ex)
 **OnSuccess**: <code>[SearchAgentStatusesResponse](src/AmazonConnect/Models/SearchAgentStatusesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchAgentStatusesError](src/AmazonConnect/Errors/SearchAgentStatusesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchAgentStatusesResponse, SearchAgentStatusesError&gt;&gt; SearchAgentStatusesAsResult(SearchAgentStatusesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -28980,6 +40991,33 @@ catch (ApiException<SearchAllRelatedItemsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchAllRelatedItemsAsResult(new SearchAllRelatedItemsRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchAllRelatedItemsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -28998,6 +41036,8 @@ catch (ApiException<SearchAllRelatedItemsError> ex)
 **OnSuccess**: <code>[SearchAllRelatedItemsResponse](src/AmazonConnect/Models/SearchAllRelatedItemsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchAllRelatedItemsError](src/AmazonConnect/Errors/SearchAllRelatedItemsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchAllRelatedItemsResponse, SearchAllRelatedItemsError&gt;&gt; SearchAllRelatedItemsAsResult(SearchAllRelatedItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29046,6 +41086,30 @@ catch (ApiException<SearchCasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchCasesAsResult(new SearchCasesRequest { DomainId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchCasesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29064,6 +41128,8 @@ catch (ApiException<SearchCasesError> ex)
 **OnSuccess**: <code>[SearchCasesResponse](src/AmazonConnect/Models/SearchCasesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchCasesError](src/AmazonConnect/Errors/SearchCasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchCasesResponse, SearchCasesError&gt;&gt; SearchCasesAsResult(SearchCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29112,6 +41178,30 @@ catch (ApiException<SearchContactEvaluationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchContactEvaluationsAsResult(new SearchContactEvaluationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchContactEvaluationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29130,6 +41220,8 @@ catch (ApiException<SearchContactEvaluationsError> ex)
 **OnSuccess**: <code>[SearchContactEvaluationsResponse](src/AmazonConnect/Models/SearchContactEvaluationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchContactEvaluationsError](src/AmazonConnect/Errors/SearchContactEvaluationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchContactEvaluationsResponse, SearchContactEvaluationsError&gt;&gt; SearchContactEvaluationsAsResult(SearchContactEvaluationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29178,6 +41270,30 @@ catch (ApiException<SearchContactFlowModulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchContactFlowModulesAsResult(new SearchContactFlowModulesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchContactFlowModulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29196,6 +41312,8 @@ catch (ApiException<SearchContactFlowModulesError> ex)
 **OnSuccess**: <code>[SearchContactFlowModulesResponse](src/AmazonConnect/Models/SearchContactFlowModulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchContactFlowModulesError](src/AmazonConnect/Errors/SearchContactFlowModulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchContactFlowModulesResponse, SearchContactFlowModulesError&gt;&gt; SearchContactFlowModulesAsResult(SearchContactFlowModulesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29244,6 +41362,30 @@ catch (ApiException<SearchContactFlowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchContactFlowsAsResult(new SearchContactFlowsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchContactFlowsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29262,6 +41404,8 @@ catch (ApiException<SearchContactFlowsError> ex)
 **OnSuccess**: <code>[SearchContactFlowsResponse](src/AmazonConnect/Models/SearchContactFlowsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchContactFlowsError](src/AmazonConnect/Errors/SearchContactFlowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchContactFlowsResponse, SearchContactFlowsError&gt;&gt; SearchContactFlowsAsResult(SearchContactFlowsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29310,6 +41454,30 @@ catch (ApiException<SearchDataTablesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchDataTablesAsResult(new SearchDataTablesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchDataTablesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29328,6 +41496,8 @@ catch (ApiException<SearchDataTablesError> ex)
 **OnSuccess**: <code>[SearchDataTablesResponse](src/AmazonConnect/Models/SearchDataTablesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchDataTablesError](src/AmazonConnect/Errors/SearchDataTablesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchDataTablesResponse, SearchDataTablesError&gt;&gt; SearchDataTablesAsResult(SearchDataTablesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29376,6 +41546,30 @@ catch (ApiException<SearchEmailAddressesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchEmailAddressesAsResult(new SearchEmailAddressesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchEmailAddressesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29394,6 +41588,8 @@ catch (ApiException<SearchEmailAddressesError> ex)
 **OnSuccess**: <code>[SearchEmailAddressesResponse](src/AmazonConnect/Models/SearchEmailAddressesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchEmailAddressesError](src/AmazonConnect/Errors/SearchEmailAddressesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchEmailAddressesResponse, SearchEmailAddressesError&gt;&gt; SearchEmailAddressesAsResult(SearchEmailAddressesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29442,6 +41638,30 @@ catch (ApiException<SearchEvaluationFormsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchEvaluationFormsAsResult(new SearchEvaluationFormsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchEvaluationFormsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29460,6 +41680,8 @@ catch (ApiException<SearchEvaluationFormsError> ex)
 **OnSuccess**: <code>[SearchEvaluationFormsResponse](src/AmazonConnect/Models/SearchEvaluationFormsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchEvaluationFormsError](src/AmazonConnect/Errors/SearchEvaluationFormsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchEvaluationFormsResponse, SearchEvaluationFormsError&gt;&gt; SearchEvaluationFormsAsResult(SearchEvaluationFormsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29509,6 +41731,31 @@ catch (ApiException<SearchHoursOfOperationOverridesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchHoursOfOperationOverridesAsResult(
+    new SearchHoursOfOperationOverridesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchHoursOfOperationOverridesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29527,6 +41774,8 @@ catch (ApiException<SearchHoursOfOperationOverridesError> ex)
 **OnSuccess**: <code>[SearchHoursOfOperationOverridesResponse](src/AmazonConnect/Models/SearchHoursOfOperationOverridesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchHoursOfOperationOverridesError](src/AmazonConnect/Errors/SearchHoursOfOperationOverridesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchHoursOfOperationOverridesResponse, SearchHoursOfOperationOverridesError&gt;&gt; SearchHoursOfOperationOverridesAsResult(SearchHoursOfOperationOverridesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29575,6 +41824,30 @@ catch (ApiException<SearchHoursOfOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchHoursOfOperationsAsResult(new SearchHoursOfOperationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchHoursOfOperationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29593,6 +41866,8 @@ catch (ApiException<SearchHoursOfOperationsError> ex)
 **OnSuccess**: <code>[SearchHoursOfOperationsResponse](src/AmazonConnect/Models/SearchHoursOfOperationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchHoursOfOperationsError](src/AmazonConnect/Errors/SearchHoursOfOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchHoursOfOperationsResponse, SearchHoursOfOperationsError&gt;&gt; SearchHoursOfOperationsAsResult(SearchHoursOfOperationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29641,6 +41916,30 @@ catch (ApiException<SearchMetricsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchMetricsAsResult(new SearchMetricsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchMetricsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29659,6 +41958,8 @@ catch (ApiException<SearchMetricsError> ex)
 **OnSuccess**: <code>[SearchMetricsResponse](src/AmazonConnect/Models/SearchMetricsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchMetricsError](src/AmazonConnect/Errors/SearchMetricsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchMetricsResponse, SearchMetricsError&gt;&gt; SearchMetricsAsResult(SearchMetricsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29707,6 +42008,30 @@ catch (ApiException<SearchNotificationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchNotificationsAsResult(new SearchNotificationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchNotificationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29725,6 +42050,8 @@ catch (ApiException<SearchNotificationsError> ex)
 **OnSuccess**: <code>[SearchNotificationsResponse](src/AmazonConnect/Models/SearchNotificationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchNotificationsError](src/AmazonConnect/Errors/SearchNotificationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchNotificationsResponse, SearchNotificationsError&gt;&gt; SearchNotificationsAsResult(SearchNotificationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29773,6 +42100,31 @@ catch (ApiException<SearchPredefinedAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchPredefinedAttributesAsResult(
+    new SearchPredefinedAttributesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchPredefinedAttributesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29791,6 +42143,8 @@ catch (ApiException<SearchPredefinedAttributesError> ex)
 **OnSuccess**: <code>[SearchPredefinedAttributesResponse](src/AmazonConnect/Models/SearchPredefinedAttributesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchPredefinedAttributesError](src/AmazonConnect/Errors/SearchPredefinedAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchPredefinedAttributesResponse, SearchPredefinedAttributesError&gt;&gt; SearchPredefinedAttributesAsResult(SearchPredefinedAttributesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29839,6 +42193,30 @@ catch (ApiException<SearchPromptsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchPromptsAsResult(new SearchPromptsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchPromptsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29857,6 +42235,8 @@ catch (ApiException<SearchPromptsError> ex)
 **OnSuccess**: <code>[SearchPromptsResponse](src/AmazonConnect/Models/SearchPromptsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchPromptsError](src/AmazonConnect/Errors/SearchPromptsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchPromptsResponse, SearchPromptsError&gt;&gt; SearchPromptsAsResult(SearchPromptsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29905,6 +42285,30 @@ catch (ApiException<SearchQueuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchQueuesAsResult(new SearchQueuesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchQueuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29923,6 +42327,8 @@ catch (ApiException<SearchQueuesError> ex)
 **OnSuccess**: <code>[SearchQueuesResponse](src/AmazonConnect/Models/SearchQueuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchQueuesError](src/AmazonConnect/Errors/SearchQueuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchQueuesResponse, SearchQueuesError&gt;&gt; SearchQueuesAsResult(SearchQueuesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -29971,6 +42377,30 @@ catch (ApiException<SearchQuickConnectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchQuickConnectsAsResult(new SearchQuickConnectsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchQuickConnectsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -29989,6 +42419,8 @@ catch (ApiException<SearchQuickConnectsError> ex)
 **OnSuccess**: <code>[SearchQuickConnectsResponse](src/AmazonConnect/Models/SearchQuickConnectsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchQuickConnectsError](src/AmazonConnect/Errors/SearchQuickConnectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchQuickConnectsResponse, SearchQuickConnectsError&gt;&gt; SearchQuickConnectsAsResult(SearchQuickConnectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30040,6 +42472,33 @@ catch (ApiException<SearchRecommendationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchRecommendationsAsResult(new SearchRecommendationsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchRecommendationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30058,6 +42517,8 @@ catch (ApiException<SearchRecommendationsError> ex)
 **OnSuccess**: <code>[SearchRecommendationsResponse](src/AmazonConnect/Models/SearchRecommendationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchRecommendationsError](src/AmazonConnect/Errors/SearchRecommendationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchRecommendationsResponse, SearchRecommendationsError&gt;&gt; SearchRecommendationsAsResult(SearchRecommendationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30110,6 +42571,34 @@ catch (ApiException<SearchRelatedItemsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchRelatedItemsAsResult(new SearchRelatedItemsRequest
+{
+    DomainId = "some example string",
+    CaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchRelatedItemsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30128,6 +42617,8 @@ catch (ApiException<SearchRelatedItemsError> ex)
 **OnSuccess**: <code>[SearchRelatedItemsResponse](src/AmazonConnect/Models/SearchRelatedItemsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchRelatedItemsError](src/AmazonConnect/Errors/SearchRelatedItemsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchRelatedItemsResponse, SearchRelatedItemsError&gt;&gt; SearchRelatedItemsAsResult(SearchRelatedItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30176,6 +42667,30 @@ catch (ApiException<SearchResourceTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchResourceTagsAsResult(new SearchResourceTagsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchResourceTagsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30194,6 +42709,8 @@ catch (ApiException<SearchResourceTagsError> ex)
 **OnSuccess**: <code>[SearchResourceTagsResponse](src/AmazonConnect/Models/SearchResourceTagsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchResourceTagsError](src/AmazonConnect/Errors/SearchResourceTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchResourceTagsResponse, SearchResourceTagsError&gt;&gt; SearchResourceTagsAsResult(SearchResourceTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30242,6 +42759,30 @@ catch (ApiException<SearchRoutingProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchRoutingProfilesAsResult(new SearchRoutingProfilesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchRoutingProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30260,6 +42801,8 @@ catch (ApiException<SearchRoutingProfilesError> ex)
 **OnSuccess**: <code>[SearchRoutingProfilesResponse](src/AmazonConnect/Models/SearchRoutingProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchRoutingProfilesError](src/AmazonConnect/Errors/SearchRoutingProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchRoutingProfilesResponse, SearchRoutingProfilesError&gt;&gt; SearchRoutingProfilesAsResult(SearchRoutingProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30324,6 +42867,46 @@ catch (ApiException<SearchRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchRulesAsResult(new SearchRulesOperationRequest
+{
+    Body = new SearchRulesRequest
+    {
+        InstanceId = "12345678-1234-1234-1234-123456789012",
+        MaxResults = 10,
+        SearchCriteria = new RulesSearchCriteria
+        {
+            StringCondition = new StringCondition
+            {
+                FieldName = "PublishStatus",
+                Value = "PUBLISHED",
+                ComparisonType = ComparisonType.Exact,
+            },
+        },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchRulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30342,6 +42925,8 @@ catch (ApiException<SearchRulesError> ex)
 **OnSuccess**: <code>[SearchRulesResponse](src/AmazonConnect/Models/SearchRulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchRulesError](src/AmazonConnect/Errors/SearchRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchRulesResponse, SearchRulesError&gt;&gt; SearchRulesAsResult(SearchRulesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30390,6 +42975,30 @@ catch (ApiException<SearchSecurityProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchSecurityProfilesAsResult(new SearchSecurityProfilesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchSecurityProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30408,6 +43017,8 @@ catch (ApiException<SearchSecurityProfilesError> ex)
 **OnSuccess**: <code>[SearchSecurityProfilesResponse](src/AmazonConnect/Models/SearchSecurityProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchSecurityProfilesError](src/AmazonConnect/Errors/SearchSecurityProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchSecurityProfilesResponse, SearchSecurityProfilesError&gt;&gt; SearchSecurityProfilesAsResult(SearchSecurityProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30456,6 +43067,30 @@ catch (ApiException<SearchTestCasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchTestCasesAsResult(new SearchTestCasesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchTestCasesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30474,6 +43109,8 @@ catch (ApiException<SearchTestCasesError> ex)
 **OnSuccess**: <code>[SearchTestCasesResponse](src/AmazonConnect/Models/SearchTestCasesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchTestCasesError](src/AmazonConnect/Errors/SearchTestCasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchTestCasesResponse, SearchTestCasesError&gt;&gt; SearchTestCasesAsResult(SearchTestCasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30522,6 +43159,30 @@ catch (ApiException<SearchUserHierarchyGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchUserHierarchyGroupsAsResult(new SearchUserHierarchyGroupsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchUserHierarchyGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30540,6 +43201,8 @@ catch (ApiException<SearchUserHierarchyGroupsError> ex)
 **OnSuccess**: <code>[SearchUserHierarchyGroupsResponse](src/AmazonConnect/Models/SearchUserHierarchyGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchUserHierarchyGroupsError](src/AmazonConnect/Errors/SearchUserHierarchyGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchUserHierarchyGroupsResponse, SearchUserHierarchyGroupsError&gt;&gt; SearchUserHierarchyGroupsAsResult(SearchUserHierarchyGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30588,6 +43251,30 @@ catch (ApiException<SearchUsersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchUsersAsResult(new SearchUsersOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchUsersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30606,6 +43293,8 @@ catch (ApiException<SearchUsersError> ex)
 **OnSuccess**: <code>[SearchUsersResponse](src/AmazonConnect/Models/SearchUsersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchUsersError](src/AmazonConnect/Errors/SearchUsersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchUsersResponse, SearchUsersError&gt;&gt; SearchUsersAsResult(SearchUsersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30654,6 +43343,30 @@ catch (ApiException<SearchViewsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchViewsAsResult(new SearchViewsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchViewsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30672,6 +43385,8 @@ catch (ApiException<SearchViewsError> ex)
 **OnSuccess**: <code>[SearchViewsResponse](src/AmazonConnect/Models/SearchViewsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchViewsError](src/AmazonConnect/Errors/SearchViewsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchViewsResponse, SearchViewsError&gt;&gt; SearchViewsAsResult(SearchViewsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30723,6 +43438,33 @@ catch (ApiException<SearchVocabulariesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchVocabulariesAsResult(new SearchVocabulariesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchVocabulariesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30741,6 +43483,8 @@ catch (ApiException<SearchVocabulariesError> ex)
 **OnSuccess**: <code>[SearchVocabulariesResponse](src/AmazonConnect/Models/SearchVocabulariesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchVocabulariesError](src/AmazonConnect/Errors/SearchVocabulariesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchVocabulariesResponse, SearchVocabulariesError&gt;&gt; SearchVocabulariesAsResult(SearchVocabulariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30790,6 +43534,31 @@ catch (ApiException<SearchWorkspaceAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchWorkspaceAssociationsAsResult(
+    new SearchWorkspaceAssociationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchWorkspaceAssociationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30808,6 +43577,8 @@ catch (ApiException<SearchWorkspaceAssociationsError> ex)
 **OnSuccess**: <code>[SearchWorkspaceAssociationsResponse](src/AmazonConnect/Models/SearchWorkspaceAssociationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchWorkspaceAssociationsError](src/AmazonConnect/Errors/SearchWorkspaceAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchWorkspaceAssociationsResponse, SearchWorkspaceAssociationsError&gt;&gt; SearchWorkspaceAssociationsAsResult(SearchWorkspaceAssociationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30856,6 +43627,30 @@ catch (ApiException<SearchWorkspacesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SearchWorkspacesAsResult(new SearchWorkspacesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchWorkspacesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30874,6 +43669,8 @@ catch (ApiException<SearchWorkspacesError> ex)
 **OnSuccess**: <code>[SearchWorkspacesResponse](src/AmazonConnect/Models/SearchWorkspacesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchWorkspacesError](src/AmazonConnect/Errors/SearchWorkspacesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchWorkspacesResponse, SearchWorkspacesError&gt;&gt; SearchWorkspacesAsResult(SearchWorkspacesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30922,6 +43719,30 @@ catch (ApiException<SendChatIntegrationEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SendChatIntegrationEventAsResult(new SendChatIntegrationEventRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SendChatIntegrationEventResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -30940,6 +43761,8 @@ catch (ApiException<SendChatIntegrationEventError> ex)
 **OnSuccess**: <code>[SendChatIntegrationEventResponse](src/AmazonConnect/Models/SendChatIntegrationEventResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SendChatIntegrationEventError](src/AmazonConnect/Errors/SendChatIntegrationEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SendChatIntegrationEventResponse, SendChatIntegrationEventError&gt;&gt; SendChatIntegrationEventAsResult(SendChatIntegrationEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -30991,6 +43814,33 @@ catch (ApiException<SendOutboundEmailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SendOutboundEmailAsResult(new SendOutboundEmailRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31009,6 +43859,8 @@ catch (ApiException<SendOutboundEmailError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SendOutboundEmailError](src/AmazonConnect/Errors/SendOutboundEmailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, SendOutboundEmailError&gt;&gt; SendOutboundEmailAsResult(SendOutboundEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31060,6 +43912,33 @@ catch (ApiException<SendOutboundWebNotificationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SendOutboundWebNotificationAsResult(new SendOutboundWebNotificationRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31078,6 +43957,8 @@ catch (ApiException<SendOutboundWebNotificationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SendOutboundWebNotificationError](src/AmazonConnect/Errors/SendOutboundWebNotificationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, SendOutboundWebNotificationError&gt;&gt; SendOutboundWebNotificationAsResult(SendOutboundWebNotificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31130,6 +44011,34 @@ catch (ApiException<StartEvaluationFormValidationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartEvaluationFormValidationAsResult(new StartEvaluationFormValidationRequest
+{
+    InstanceId = "some example string",
+    EvaluationFormId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartEvaluationFormValidationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31148,6 +44057,8 @@ catch (ApiException<StartEvaluationFormValidationError> ex)
 **OnSuccess**: <code>[StartEvaluationFormValidationResponse](src/AmazonConnect/Models/StartEvaluationFormValidationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartEvaluationFormValidationError](src/AmazonConnect/Errors/StartEvaluationFormValidationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartEvaluationFormValidationResponse, StartEvaluationFormValidationError&gt;&gt; StartEvaluationFormValidationAsResult(StartEvaluationFormValidationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31200,6 +44111,34 @@ catch (ApiException<StartMergeCasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartMergeCasesAsResult(new StartMergeCasesRequest
+{
+    DomainId = "some example string",
+    CaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31218,6 +44157,8 @@ catch (ApiException<StartMergeCasesError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartMergeCasesError](src/AmazonConnect/Errors/StartMergeCasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartMergeCasesError&gt;&gt; StartMergeCasesAsResult(StartMergeCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31270,6 +44211,34 @@ catch (ApiException<StartTestCaseExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartTestCaseExecutionAsResult(new StartTestCaseExecutionRequest
+{
+    InstanceId = "some example string",
+    TestCaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartTestCaseExecutionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31288,6 +44257,8 @@ catch (ApiException<StartTestCaseExecutionError> ex)
 **OnSuccess**: <code>[StartTestCaseExecutionResponse](src/AmazonConnect/Models/StartTestCaseExecutionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartTestCaseExecutionError](src/AmazonConnect/Errors/StartTestCaseExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartTestCaseExecutionResponse, StartTestCaseExecutionError&gt;&gt; StartTestCaseExecutionAsResult(StartTestCaseExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31341,6 +44312,35 @@ catch (ApiException<StopTestCaseExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopTestCaseExecutionAsResult(new StopTestCaseExecutionRequest
+{
+    InstanceId = "some example string",
+    TestCaseExecutionId = "some example string",
+    TestCaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31359,6 +44359,8 @@ catch (ApiException<StopTestCaseExecutionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StopTestCaseExecutionError](src/AmazonConnect/Errors/StopTestCaseExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopTestCaseExecutionError&gt;&gt; StopTestCaseExecutionAsResult(StopTestCaseExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31411,6 +44413,34 @@ catch (ApiException<SubmitContactEvaluationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SubmitContactEvaluationAsResult(new SubmitContactEvaluationRequest
+{
+    InstanceId = "some example string",
+    EvaluationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubmitContactEvaluationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31429,6 +44459,8 @@ catch (ApiException<SubmitContactEvaluationError> ex)
 **OnSuccess**: <code>[SubmitContactEvaluationResponse](src/AmazonConnect/Models/SubmitContactEvaluationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SubmitContactEvaluationError](src/AmazonConnect/Errors/SubmitContactEvaluationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubmitContactEvaluationResponse, SubmitContactEvaluationError&gt;&gt; SubmitContactEvaluationAsResult(SubmitContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31481,6 +44513,34 @@ catch (ApiException<UpdateAuthenticationProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateAuthenticationProfileAsResult(new UpdateAuthenticationProfileRequest
+{
+    AuthenticationProfileId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31499,6 +44559,8 @@ catch (ApiException<UpdateAuthenticationProfileError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateAuthenticationProfileError](src/AmazonConnect/Errors/UpdateAuthenticationProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateAuthenticationProfileError&gt;&gt; UpdateAuthenticationProfileAsResult(UpdateAuthenticationProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31548,6 +44610,31 @@ catch (ApiException<UpdateCampaignChannelSubtypeConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCampaignChannelSubtypeConfigAsResult(
+    new UpdateCampaignChannelSubtypeConfigRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31566,6 +44653,8 @@ catch (ApiException<UpdateCampaignChannelSubtypeConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignChannelSubtypeConfigError](src/AmazonConnect/Errors/UpdateCampaignChannelSubtypeConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignChannelSubtypeConfigError&gt;&gt; UpdateCampaignChannelSubtypeConfigAsResult(UpdateCampaignChannelSubtypeConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31617,6 +44706,33 @@ catch (ApiException<UpdateCampaignCommunicationTimeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCampaignCommunicationTimeAsResult(new UpdateCampaignCommunicationTimeRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31635,6 +44751,8 @@ catch (ApiException<UpdateCampaignCommunicationTimeError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignCommunicationTimeError](src/AmazonConnect/Errors/UpdateCampaignCommunicationTimeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignCommunicationTimeError&gt;&gt; UpdateCampaignCommunicationTimeAsResult(UpdateCampaignCommunicationTimeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31686,6 +44804,33 @@ catch (ApiException<UpdateCampaignDialerConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCampaignDialerConfigAsResult(new UpdateCampaignDialerConfigRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31704,6 +44849,8 @@ catch (ApiException<UpdateCampaignDialerConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignDialerConfigError](src/AmazonConnect/Errors/UpdateCampaignDialerConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignDialerConfigError&gt;&gt; UpdateCampaignDialerConfigAsResult(UpdateCampaignDialerConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31755,6 +44902,33 @@ catch (ApiException<UpdateCampaignEntryLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCampaignEntryLimitsAsResult(new UpdateCampaignEntryLimitsRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31773,6 +44947,8 @@ catch (ApiException<UpdateCampaignEntryLimitsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignEntryLimitsError](src/AmazonConnect/Errors/UpdateCampaignEntryLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignEntryLimitsError&gt;&gt; UpdateCampaignEntryLimitsAsResult(UpdateCampaignEntryLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31824,6 +45000,33 @@ catch (ApiException<UpdateCampaignFlowAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCampaignFlowAssociationAsResult(new UpdateCampaignFlowAssociationRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31842,6 +45045,8 @@ catch (ApiException<UpdateCampaignFlowAssociationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignFlowAssociationError](src/AmazonConnect/Errors/UpdateCampaignFlowAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignFlowAssociationError&gt;&gt; UpdateCampaignFlowAssociationAsResult(UpdateCampaignFlowAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31893,6 +45098,31 @@ catch (ApiException<UpdateCampaignOutboundCallConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCampaignOutboundCallConfigAsResult(
+    new UpdateCampaignOutboundCallConfigRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31911,6 +45141,8 @@ catch (ApiException<UpdateCampaignOutboundCallConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignOutboundCallConfigError](src/AmazonConnect/Errors/UpdateCampaignOutboundCallConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignOutboundCallConfigError&gt;&gt; UpdateCampaignOutboundCallConfigAsResult(UpdateCampaignOutboundCallConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -31962,6 +45194,33 @@ catch (ApiException<UpdateCampaignScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCampaignScheduleAsResult(new UpdateCampaignScheduleRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -31980,6 +45239,8 @@ catch (ApiException<UpdateCampaignScheduleError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignScheduleError](src/AmazonConnect/Errors/UpdateCampaignScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignScheduleError&gt;&gt; UpdateCampaignScheduleAsResult(UpdateCampaignScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32031,6 +45292,33 @@ catch (ApiException<UpdateCampaignSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCampaignSourceAsResult(new UpdateCampaignSourceRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32049,6 +45337,8 @@ catch (ApiException<UpdateCampaignSourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignSourceError](src/AmazonConnect/Errors/UpdateCampaignSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateCampaignSourceError&gt;&gt; UpdateCampaignSourceAsResult(UpdateCampaignSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32101,6 +45391,34 @@ catch (ApiException<UpdateContactRoutingDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateContactRoutingDataAsResult(new UpdateContactRoutingDataRequest
+{
+    InstanceId = "some example string",
+    ContactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidActiveRegionException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidActiveRegionException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32119,6 +45437,8 @@ catch (ApiException<UpdateContactRoutingDataError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateContactRoutingDataError](src/AmazonConnect/Errors/UpdateContactRoutingDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateContactRoutingDataError&gt;&gt; UpdateContactRoutingDataAsResult(UpdateContactRoutingDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32170,6 +45490,33 @@ catch (ApiException<UpdateCrossRegionRoutingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCrossRegionRoutingAsResult(new UpdateCrossRegionRoutingRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32188,6 +45535,8 @@ catch (ApiException<UpdateCrossRegionRoutingError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateCrossRegionRoutingError](src/AmazonConnect/Errors/UpdateCrossRegionRoutingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateCrossRegionRoutingError&gt;&gt; UpdateCrossRegionRoutingAsResult(UpdateCrossRegionRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32241,6 +45590,35 @@ catch (ApiException<UpdateOutboundEmailContactMessageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateOutboundEmailContactMessageAsResult(
+    new UpdateOutboundEmailContactMessageRequest
+    {
+        InstanceId = "some example string",
+        ContactId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateOutboundEmailContactMessageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32259,6 +45637,8 @@ catch (ApiException<UpdateOutboundEmailContactMessageError> ex)
 **OnSuccess**: <code>[UpdateOutboundEmailContactMessageResponse](src/AmazonConnect/Models/UpdateOutboundEmailContactMessageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateOutboundEmailContactMessageError](src/AmazonConnect/Errors/UpdateOutboundEmailContactMessageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateOutboundEmailContactMessageResponse, UpdateOutboundEmailContactMessageError&gt;&gt; UpdateOutboundEmailContactMessageAsResult(UpdateOutboundEmailContactMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32311,6 +45691,34 @@ catch (ApiException<UpdateQueueMaxContactsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateQueueMaxContactsAsResult(new UpdateQueueMaxContactsRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32329,6 +45737,8 @@ catch (ApiException<UpdateQueueMaxContactsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateQueueMaxContactsError](src/AmazonConnect/Errors/UpdateQueueMaxContactsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateQueueMaxContactsError&gt;&gt; UpdateQueueMaxContactsAsResult(UpdateQueueMaxContactsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32381,6 +45791,34 @@ catch (ApiException<UpdateQueueOutboundCallerConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateQueueOutboundCallerConfigAsResult(new UpdateQueueOutboundCallerConfigRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32399,6 +45837,8 @@ catch (ApiException<UpdateQueueOutboundCallerConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateQueueOutboundCallerConfigError](src/AmazonConnect/Errors/UpdateQueueOutboundCallerConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateQueueOutboundCallerConfigError&gt;&gt; UpdateQueueOutboundCallerConfigAsResult(UpdateQueueOutboundCallerConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32451,6 +45891,34 @@ catch (ApiException<UpdateQueueOutboundEmailConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateQueueOutboundEmailConfigAsResult(new UpdateQueueOutboundEmailConfigRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32469,6 +45937,8 @@ catch (ApiException<UpdateQueueOutboundEmailConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateQueueOutboundEmailConfigError](src/AmazonConnect/Errors/UpdateQueueOutboundEmailConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateQueueOutboundEmailConfigError&gt;&gt; UpdateQueueOutboundEmailConfigAsResult(UpdateQueueOutboundEmailConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32521,6 +45991,34 @@ catch (ApiException<UpdateQueueStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateQueueStatusAsResult(new UpdateQueueStatusRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32539,6 +46037,8 @@ catch (ApiException<UpdateQueueStatusError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateQueueStatusError](src/AmazonConnect/Errors/UpdateQueueStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateQueueStatusError&gt;&gt; UpdateQueueStatusAsResult(UpdateQueueStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32592,6 +46092,35 @@ catch (ApiException<UpdateRoutingProfileAgentAvailabilityTimerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRoutingProfileAgentAvailabilityTimerAsResult(
+    new UpdateRoutingProfileAgentAvailabilityTimerRequest
+    {
+        InstanceId = "some example string",
+        RoutingProfileId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32610,6 +46139,8 @@ catch (ApiException<UpdateRoutingProfileAgentAvailabilityTimerError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRoutingProfileAgentAvailabilityTimerError](src/AmazonConnect/Errors/UpdateRoutingProfileAgentAvailabilityTimerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateRoutingProfileAgentAvailabilityTimerError&gt;&gt; UpdateRoutingProfileAgentAvailabilityTimerAsResult(UpdateRoutingProfileAgentAvailabilityTimerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32662,6 +46193,34 @@ catch (ApiException<UpdateRoutingProfileConcurrencyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRoutingProfileConcurrencyAsResult(new UpdateRoutingProfileConcurrencyRequest
+{
+    InstanceId = "some example string",
+    RoutingProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32680,6 +46239,8 @@ catch (ApiException<UpdateRoutingProfileConcurrencyError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRoutingProfileConcurrencyError](src/AmazonConnect/Errors/UpdateRoutingProfileConcurrencyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateRoutingProfileConcurrencyError&gt;&gt; UpdateRoutingProfileConcurrencyAsResult(UpdateRoutingProfileConcurrencyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32733,6 +46294,35 @@ catch (ApiException<UpdateRoutingProfileDefaultOutboundQueueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRoutingProfileDefaultOutboundQueueAsResult(
+    new UpdateRoutingProfileDefaultOutboundQueueRequest
+    {
+        InstanceId = "some example string",
+        RoutingProfileId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32751,6 +46341,8 @@ catch (ApiException<UpdateRoutingProfileDefaultOutboundQueueError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRoutingProfileDefaultOutboundQueueError](src/AmazonConnect/Errors/UpdateRoutingProfileDefaultOutboundQueueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateRoutingProfileDefaultOutboundQueueError&gt;&gt; UpdateRoutingProfileDefaultOutboundQueueAsResult(UpdateRoutingProfileDefaultOutboundQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32802,6 +46394,33 @@ catch (ApiException<UpdateTrafficDistributionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateTrafficDistributionAsResult(new UpdateTrafficDistributionRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32820,6 +46439,8 @@ catch (ApiException<UpdateTrafficDistributionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateTrafficDistributionError](src/AmazonConnect/Errors/UpdateTrafficDistributionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateTrafficDistributionError&gt;&gt; UpdateTrafficDistributionAsResult(UpdateTrafficDistributionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32872,6 +46493,34 @@ catch (ApiException<UpdateUserHierarchyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateUserHierarchyAsResult(new UpdateUserHierarchyRequest
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32890,6 +46539,8 @@ catch (ApiException<UpdateUserHierarchyError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserHierarchyError](src/AmazonConnect/Errors/UpdateUserHierarchyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserHierarchyError&gt;&gt; UpdateUserHierarchyAsResult(UpdateUserHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -32941,6 +46592,33 @@ catch (ApiException<UpdateUserHierarchyStructureError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateUserHierarchyStructureAsResult(new UpdateUserHierarchyStructureRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -32959,6 +46637,8 @@ catch (ApiException<UpdateUserHierarchyStructureError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserHierarchyStructureError](src/AmazonConnect/Errors/UpdateUserHierarchyStructureError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserHierarchyStructureError&gt;&gt; UpdateUserHierarchyStructureAsResult(UpdateUserHierarchyStructureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33011,6 +46691,34 @@ catch (ApiException<UpdateUserPhoneConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateUserPhoneConfigAsResult(new UpdateUserPhoneConfigRequest
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33029,6 +46737,8 @@ catch (ApiException<UpdateUserPhoneConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserPhoneConfigError](src/AmazonConnect/Errors/UpdateUserPhoneConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserPhoneConfigError&gt;&gt; UpdateUserPhoneConfigAsResult(UpdateUserPhoneConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33081,6 +46791,34 @@ catch (ApiException<UpdateUserProficienciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateUserProficienciesAsResult(new UpdateUserProficienciesRequest
+{
+    InstanceId = "some example string",
+    UserId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33099,6 +46837,8 @@ catch (ApiException<UpdateUserProficienciesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserProficienciesError](src/AmazonConnect/Errors/UpdateUserProficienciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserProficienciesError&gt;&gt; UpdateUserProficienciesAsResult(UpdateUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33151,6 +46891,34 @@ catch (ApiException<UpdateWorkspaceThemeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateWorkspaceThemeAsResult(new UpdateWorkspaceThemeRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33169,6 +46937,8 @@ catch (ApiException<UpdateWorkspaceThemeError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkspaceThemeError](src/AmazonConnect/Errors/UpdateWorkspaceThemeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateWorkspaceThemeError&gt;&gt; UpdateWorkspaceThemeAsResult(UpdateWorkspaceThemeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33221,6 +46991,34 @@ catch (ApiException<UpdateWorkspaceVisibilityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateWorkspaceVisibilityAsResult(new UpdateWorkspaceVisibilityRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33239,6 +47037,8 @@ catch (ApiException<UpdateWorkspaceVisibilityError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkspaceVisibilityError](src/AmazonConnect/Errors/UpdateWorkspaceVisibilityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateWorkspaceVisibilityError&gt;&gt; UpdateWorkspaceVisibilityAsResult(UpdateWorkspaceVisibilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33295,6 +47095,34 @@ catch (ApiException<CreateHoursOfOperationOverrideError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Overrides.CreateHoursOfOperationOverrideAsResult(new CreateHoursOfOperationOverrideRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateHoursOfOperationOverrideResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33313,6 +47141,8 @@ catch (ApiException<CreateHoursOfOperationOverrideError> ex)
 **OnSuccess**: <code>[CreateHoursOfOperationOverrideResponse](src/AmazonConnect/Models/CreateHoursOfOperationOverrideResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateHoursOfOperationOverrideError](src/AmazonConnect/Errors/CreateHoursOfOperationOverrideError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateHoursOfOperationOverrideResponse, CreateHoursOfOperationOverrideError&gt;&gt; CreateHoursOfOperationOverrideAsResult(CreateHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33366,6 +47196,35 @@ catch (ApiException<DeleteHoursOfOperationOverrideError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Overrides.DeleteHoursOfOperationOverrideAsResult(new DeleteHoursOfOperationOverrideRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+    HoursOfOperationOverrideId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33384,6 +47243,8 @@ catch (ApiException<DeleteHoursOfOperationOverrideError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteHoursOfOperationOverrideError](src/AmazonConnect/Errors/DeleteHoursOfOperationOverrideError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteHoursOfOperationOverrideError&gt;&gt; DeleteHoursOfOperationOverrideAsResult(DeleteHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33437,6 +47298,35 @@ catch (ApiException<DescribeHoursOfOperationOverrideError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Overrides.DescribeHoursOfOperationOverrideAsResult(new DescribeHoursOfOperationOverrideRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+    HoursOfOperationOverrideId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeHoursOfOperationOverrideResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33455,6 +47345,8 @@ catch (ApiException<DescribeHoursOfOperationOverrideError> ex)
 **OnSuccess**: <code>[DescribeHoursOfOperationOverrideResponse](src/AmazonConnect/Models/DescribeHoursOfOperationOverrideResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeHoursOfOperationOverrideError](src/AmazonConnect/Errors/DescribeHoursOfOperationOverrideError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeHoursOfOperationOverrideResponse, DescribeHoursOfOperationOverrideError&gt;&gt; DescribeHoursOfOperationOverrideAsResult(DescribeHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33507,6 +47399,34 @@ catch (ApiException<ListHoursOfOperationOverridesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Overrides.ListHoursOfOperationOverridesAsResult(new ListHoursOfOperationOverridesRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListHoursOfOperationOverridesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33525,6 +47445,8 @@ catch (ApiException<ListHoursOfOperationOverridesError> ex)
 **OnSuccess**: <code>[ListHoursOfOperationOverridesResponse](src/AmazonConnect/Models/ListHoursOfOperationOverridesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListHoursOfOperationOverridesError](src/AmazonConnect/Errors/ListHoursOfOperationOverridesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListHoursOfOperationOverridesResponse, ListHoursOfOperationOverridesError&gt;&gt; ListHoursOfOperationOverridesAsResult(ListHoursOfOperationOverridesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33578,6 +47500,35 @@ catch (ApiException<UpdateHoursOfOperationOverrideError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Overrides.UpdateHoursOfOperationOverrideAsResult(new UpdateHoursOfOperationOverrideRequest
+{
+    InstanceId = "some example string",
+    HoursOfOperationId = "some example string",
+    HoursOfOperationOverrideId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33596,6 +47547,8 @@ catch (ApiException<UpdateHoursOfOperationOverrideError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateHoursOfOperationOverrideError](src/AmazonConnect/Errors/UpdateHoursOfOperationOverrideError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateHoursOfOperationOverrideError&gt;&gt; UpdateHoursOfOperationOverrideAsResult(UpdateHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33652,6 +47605,34 @@ catch (ApiException<CreateWorkspacePageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pages.CreateWorkspacePageAsResult(new CreateWorkspacePageRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33670,6 +47651,8 @@ catch (ApiException<CreateWorkspacePageError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateWorkspacePageError](src/AmazonConnect/Errors/CreateWorkspacePageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CreateWorkspacePageError&gt;&gt; CreateWorkspacePageAsResult(CreateWorkspacePageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33723,6 +47706,35 @@ catch (ApiException<DeleteWorkspacePageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pages.DeleteWorkspacePageAsResult(new DeleteWorkspacePageRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+    Page = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33741,6 +47753,8 @@ catch (ApiException<DeleteWorkspacePageError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkspacePageError](src/AmazonConnect/Errors/DeleteWorkspacePageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteWorkspacePageError&gt;&gt; DeleteWorkspacePageAsResult(DeleteWorkspacePageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33793,6 +47807,34 @@ catch (ApiException<ListWorkspacePagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pages.ListWorkspacePagesAsResult(new ListWorkspacePagesRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWorkspacePagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33811,6 +47853,8 @@ catch (ApiException<ListWorkspacePagesError> ex)
 **OnSuccess**: <code>[ListWorkspacePagesResponse](src/AmazonConnect/Models/ListWorkspacePagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListWorkspacePagesError](src/AmazonConnect/Errors/ListWorkspacePagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWorkspacePagesResponse, ListWorkspacePagesError&gt;&gt; ListWorkspacePagesAsResult(ListWorkspacePagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33864,6 +47908,35 @@ catch (ApiException<UpdateWorkspacePageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pages.UpdateWorkspacePageAsResult(new UpdateWorkspacePageRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+    Page = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33882,6 +47955,8 @@ catch (ApiException<UpdateWorkspacePageError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkspacePageError](src/AmazonConnect/Errors/UpdateWorkspacePageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateWorkspacePageError&gt;&gt; UpdateWorkspacePageAsResult(UpdateWorkspacePageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -33937,6 +48012,33 @@ catch (ApiException<CancelParticipantAuthenticationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.CancelParticipantAuthenticationAsResult(new CancelParticipantAuthenticationRequest
+{
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -33955,6 +48057,8 @@ catch (ApiException<CancelParticipantAuthenticationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CancelParticipantAuthenticationError](src/AmazonConnect/Errors/CancelParticipantAuthenticationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CancelParticipantAuthenticationError&gt;&gt; CancelParticipantAuthenticationAsResult(CancelParticipantAuthenticationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34006,6 +48110,33 @@ catch (ApiException<CompleteAttachmentUploadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.CompleteAttachmentUploadAsResult(new CompleteAttachmentUploadRequest
+{
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34024,6 +48155,8 @@ catch (ApiException<CompleteAttachmentUploadError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CompleteAttachmentUploadError](src/AmazonConnect/Errors/CompleteAttachmentUploadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CompleteAttachmentUploadError&gt;&gt; CompleteAttachmentUploadAsResult(CompleteAttachmentUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34075,6 +48208,33 @@ catch (ApiException<CreateParticipantConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.CreateParticipantConnectionAsResult(new CreateParticipantConnectionRequest
+{
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateParticipantConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34093,6 +48253,8 @@ catch (ApiException<CreateParticipantConnectionError> ex)
 **OnSuccess**: <code>[CreateParticipantConnectionResponse](src/AmazonConnect/Models/CreateParticipantConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateParticipantConnectionError](src/AmazonConnect/Errors/CreateParticipantConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateParticipantConnectionResponse, CreateParticipantConnectionError&gt;&gt; CreateParticipantConnectionAsResult(CreateParticipantConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34145,6 +48307,34 @@ catch (ApiException<DescribeViewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.DescribeViewAsResult(new DescribeViewRequest
+{
+    ViewToken = "some example string",
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeViewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34163,6 +48353,8 @@ catch (ApiException<DescribeViewError> ex)
 **OnSuccess**: <code>[DescribeViewResponse](src/AmazonConnect/Models/DescribeViewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeViewError](src/AmazonConnect/Errors/DescribeViewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeViewResponse, DescribeViewError&gt;&gt; DescribeViewAsResult(DescribeViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34214,6 +48406,33 @@ catch (ApiException<DisconnectParticipantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.DisconnectParticipantAsResult(new DisconnectParticipantRequest
+{
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34232,6 +48451,8 @@ catch (ApiException<DisconnectParticipantError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisconnectParticipantError](src/AmazonConnect/Errors/DisconnectParticipantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisconnectParticipantError&gt;&gt; DisconnectParticipantAsResult(DisconnectParticipantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34283,6 +48504,33 @@ catch (ApiException<GetAttachmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.GetAttachmentAsResult(new GetAttachmentRequest
+{
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAttachmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34301,6 +48549,8 @@ catch (ApiException<GetAttachmentError> ex)
 **OnSuccess**: <code>[GetAttachmentResponse](src/AmazonConnect/Models/GetAttachmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetAttachmentError](src/AmazonConnect/Errors/GetAttachmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAttachmentResponse, GetAttachmentError&gt;&gt; GetAttachmentAsResult(GetAttachmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34352,6 +48602,33 @@ catch (ApiException<GetAuthenticationUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.GetAuthenticationUrlAsResult(new GetAuthenticationUrlRequest
+{
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAuthenticationUrlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34370,6 +48647,8 @@ catch (ApiException<GetAuthenticationUrlError> ex)
 **OnSuccess**: <code>[GetAuthenticationUrlResponse](src/AmazonConnect/Models/GetAuthenticationUrlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetAuthenticationUrlError](src/AmazonConnect/Errors/GetAuthenticationUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAuthenticationUrlResponse, GetAuthenticationUrlError&gt;&gt; GetAuthenticationUrlAsResult(GetAuthenticationUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34421,6 +48700,33 @@ catch (ApiException<GetTranscriptError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.GetTranscriptAsResult(new GetTranscriptRequest
+{
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTranscriptResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34439,6 +48745,8 @@ catch (ApiException<GetTranscriptError> ex)
 **OnSuccess**: <code>[GetTranscriptResponse](src/AmazonConnect/Models/GetTranscriptResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetTranscriptError](src/AmazonConnect/Errors/GetTranscriptError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTranscriptResponse, GetTranscriptError&gt;&gt; GetTranscriptAsResult(GetTranscriptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34487,6 +48795,30 @@ catch (ApiException<SendEventError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.SendEventAsResult(new SendEventRequest { XAmzBearer = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SendEventResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34505,6 +48837,8 @@ catch (ApiException<SendEventError> ex)
 **OnSuccess**: <code>[SendEventResponse](src/AmazonConnect/Models/SendEventResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SendEventError](src/AmazonConnect/Errors/SendEventError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SendEventResponse, SendEventError&gt;&gt; SendEventAsResult(SendEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34553,6 +48887,33 @@ catch (ApiException<SendMessageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.SendMessageAsResult(new SendMessageRequest
+{
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SendMessageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34571,6 +48932,8 @@ catch (ApiException<SendMessageError> ex)
 **OnSuccess**: <code>[SendMessageResponse](src/AmazonConnect/Models/SendMessageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SendMessageError](src/AmazonConnect/Errors/SendMessageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SendMessageResponse, SendMessageError&gt;&gt; SendMessageAsResult(SendMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34622,6 +48985,33 @@ catch (ApiException<StartAttachmentUploadError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Participant.StartAttachmentUploadAsResult(new StartAttachmentUploadRequest
+{
+    XAmzBearer = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartAttachmentUploadResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParticipantConnectValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ParticipantConnectValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34640,6 +49030,8 @@ catch (ApiException<StartAttachmentUploadError> ex)
 **OnSuccess**: <code>[StartAttachmentUploadResponse](src/AmazonConnect/Models/StartAttachmentUploadResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartAttachmentUploadError](src/AmazonConnect/Errors/StartAttachmentUploadError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartAttachmentUploadResponse, StartAttachmentUploadError&gt;&gt; StartAttachmentUploadAsResult(StartAttachmentUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34692,6 +49084,30 @@ catch (ApiException<ClaimPhoneNumberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PhoneNumber.ClaimPhoneNumberAsResult(new ClaimPhoneNumberRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClaimPhoneNumberResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34710,6 +49126,8 @@ catch (ApiException<ClaimPhoneNumberError> ex)
 **OnSuccess**: <code>[ClaimPhoneNumberResponse](src/AmazonConnect/Models/ClaimPhoneNumberResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ClaimPhoneNumberError](src/AmazonConnect/Errors/ClaimPhoneNumberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClaimPhoneNumberResponse, ClaimPhoneNumberError&gt;&gt; ClaimPhoneNumberAsResult(ClaimPhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34761,6 +49179,33 @@ catch (ApiException<DescribePhoneNumberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PhoneNumber.DescribePhoneNumberAsResult(new DescribePhoneNumberRequest
+{
+    PhoneNumberId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePhoneNumberResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34779,6 +49224,8 @@ catch (ApiException<DescribePhoneNumberError> ex)
 **OnSuccess**: <code>[DescribePhoneNumberResponse](src/AmazonConnect/Models/DescribePhoneNumberResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribePhoneNumberError](src/AmazonConnect/Errors/DescribePhoneNumberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePhoneNumberResponse, DescribePhoneNumberError&gt;&gt; DescribePhoneNumberAsResult(DescribePhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34827,6 +49274,30 @@ catch (ApiException<ImportPhoneNumberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PhoneNumber.ImportPhoneNumberAsResult(new ImportPhoneNumberRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ImportPhoneNumberResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34845,6 +49316,8 @@ catch (ApiException<ImportPhoneNumberError> ex)
 **OnSuccess**: <code>[ImportPhoneNumberResponse](src/AmazonConnect/Models/ImportPhoneNumberResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ImportPhoneNumberError](src/AmazonConnect/Errors/ImportPhoneNumberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ImportPhoneNumberResponse, ImportPhoneNumberError&gt;&gt; ImportPhoneNumberAsResult(ImportPhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34893,6 +49366,30 @@ catch (ApiException<ListPhoneNumbersV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PhoneNumber.ListPhoneNumbersV2AsResult(new ListPhoneNumbersV2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPhoneNumbersV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34911,6 +49408,8 @@ catch (ApiException<ListPhoneNumbersV2Error> ex)
 **OnSuccess**: <code>[ListPhoneNumbersV2Response](src/AmazonConnect/Models/ListPhoneNumbersV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListPhoneNumbersV2Error](src/AmazonConnect/Errors/ListPhoneNumbersV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPhoneNumbersV2Response, ListPhoneNumbersV2Error&gt;&gt; ListPhoneNumbersV2AsResult(ListPhoneNumbersV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -34962,6 +49461,33 @@ catch (ApiException<ReleasePhoneNumberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PhoneNumber.ReleasePhoneNumberAsResult(new ReleasePhoneNumberRequest
+{
+    PhoneNumberId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -34980,6 +49506,8 @@ catch (ApiException<ReleasePhoneNumberError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ReleasePhoneNumberError](src/AmazonConnect/Errors/ReleasePhoneNumberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, ReleasePhoneNumberError&gt;&gt; ReleasePhoneNumberAsResult(ReleasePhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35028,6 +49556,30 @@ catch (ApiException<SearchAvailablePhoneNumbersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PhoneNumber.SearchAvailablePhoneNumbersAsResult(new SearchAvailablePhoneNumbersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchAvailablePhoneNumbersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35046,6 +49598,8 @@ catch (ApiException<SearchAvailablePhoneNumbersError> ex)
 **OnSuccess**: <code>[SearchAvailablePhoneNumbersResponse](src/AmazonConnect/Models/SearchAvailablePhoneNumbersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchAvailablePhoneNumbersError](src/AmazonConnect/Errors/SearchAvailablePhoneNumbersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchAvailablePhoneNumbersResponse, SearchAvailablePhoneNumbersError&gt;&gt; SearchAvailablePhoneNumbersAsResult(SearchAvailablePhoneNumbersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35097,6 +49651,33 @@ catch (ApiException<UpdatePhoneNumberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PhoneNumber.UpdatePhoneNumberAsResult(new UpdatePhoneNumberRequest
+{
+    PhoneNumberId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePhoneNumberResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35115,6 +49696,8 @@ catch (ApiException<UpdatePhoneNumberError> ex)
 **OnSuccess**: <code>[UpdatePhoneNumberResponse](src/AmazonConnect/Models/UpdatePhoneNumberResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdatePhoneNumberError](src/AmazonConnect/Errors/UpdatePhoneNumberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePhoneNumberResponse, UpdatePhoneNumberError&gt;&gt; UpdatePhoneNumberAsResult(UpdatePhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35170,6 +49753,33 @@ catch (ApiException<CreatePredefinedAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PredefinedAttributes.CreatePredefinedAttributeAsResult(new CreatePredefinedAttributeRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35188,6 +49798,8 @@ catch (ApiException<CreatePredefinedAttributeError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreatePredefinedAttributeError](src/AmazonConnect/Errors/CreatePredefinedAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, CreatePredefinedAttributeError&gt;&gt; CreatePredefinedAttributeAsResult(CreatePredefinedAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35240,6 +49852,34 @@ catch (ApiException<DeletePredefinedAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PredefinedAttributes.DeletePredefinedAttributeAsResult(new DeletePredefinedAttributeRequest
+{
+    InstanceId = "some example string",
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35258,6 +49898,8 @@ catch (ApiException<DeletePredefinedAttributeError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeletePredefinedAttributeError](src/AmazonConnect/Errors/DeletePredefinedAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeletePredefinedAttributeError&gt;&gt; DeletePredefinedAttributeAsResult(DeletePredefinedAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35310,6 +49952,31 @@ catch (ApiException<DescribePredefinedAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PredefinedAttributes.DescribePredefinedAttributeAsResult(
+    new DescribePredefinedAttributeRequest { InstanceId = "some example string", Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePredefinedAttributeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35328,6 +49995,8 @@ catch (ApiException<DescribePredefinedAttributeError> ex)
 **OnSuccess**: <code>[DescribePredefinedAttributeResponse](src/AmazonConnect/Models/DescribePredefinedAttributeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribePredefinedAttributeError](src/AmazonConnect/Errors/DescribePredefinedAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePredefinedAttributeResponse, DescribePredefinedAttributeError&gt;&gt; DescribePredefinedAttributeAsResult(DescribePredefinedAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35379,6 +50048,33 @@ catch (ApiException<ListPredefinedAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PredefinedAttributes.ListPredefinedAttributesAsResult(new ListPredefinedAttributesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPredefinedAttributesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35397,6 +50093,8 @@ catch (ApiException<ListPredefinedAttributesError> ex)
 **OnSuccess**: <code>[ListPredefinedAttributesResponse](src/AmazonConnect/Models/ListPredefinedAttributesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListPredefinedAttributesError](src/AmazonConnect/Errors/ListPredefinedAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPredefinedAttributesResponse, ListPredefinedAttributesError&gt;&gt; ListPredefinedAttributesAsResult(ListPredefinedAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35449,6 +50147,34 @@ catch (ApiException<UpdatePredefinedAttributeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PredefinedAttributes.UpdatePredefinedAttributeAsResult(new UpdatePredefinedAttributeRequest
+{
+    InstanceId = "some example string",
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35467,6 +50193,8 @@ catch (ApiException<UpdatePredefinedAttributeError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdatePredefinedAttributeError](src/AmazonConnect/Errors/UpdatePredefinedAttributeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdatePredefinedAttributeError&gt;&gt; UpdatePredefinedAttributeAsResult(UpdatePredefinedAttributeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35519,6 +50247,33 @@ catch (ApiException<AddProfileKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.AddProfileKeyAsResult(new AddProfileKeyRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddProfileKeyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35537,6 +50292,8 @@ catch (ApiException<AddProfileKeyError> ex)
 **OnSuccess**: <code>[AddProfileKeyResponse](src/AmazonConnect/Models/AddProfileKeyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AddProfileKeyError](src/AmazonConnect/Errors/AddProfileKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddProfileKeyResponse, AddProfileKeyError&gt;&gt; AddProfileKeyAsResult(AddProfileKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35588,6 +50345,33 @@ catch (ApiException<BatchPutProfileObjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.BatchPutProfileObjectAsResult(new BatchPutProfileObjectRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchPutProfileObjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35606,6 +50390,8 @@ catch (ApiException<BatchPutProfileObjectError> ex)
 **OnSuccess**: <code>[BatchPutProfileObjectResponse](src/AmazonConnect/Models/BatchPutProfileObjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchPutProfileObjectError](src/AmazonConnect/Errors/BatchPutProfileObjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchPutProfileObjectResponse, BatchPutProfileObjectError&gt;&gt; BatchPutProfileObjectAsResult(BatchPutProfileObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35654,6 +50440,33 @@ catch (ApiException<CreateProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.CreateProfileAsResult(new CreateProfileRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35672,6 +50485,8 @@ catch (ApiException<CreateProfileError> ex)
 **OnSuccess**: <code>[CreateProfileResponse](src/AmazonConnect/Models/CreateProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateProfileError](src/AmazonConnect/Errors/CreateProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateProfileResponse, CreateProfileError&gt;&gt; CreateProfileAsResult(CreateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35720,6 +50535,33 @@ catch (ApiException<DeleteProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.DeleteProfileAsResult(new DeleteProfileRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35738,6 +50580,8 @@ catch (ApiException<DeleteProfileError> ex)
 **OnSuccess**: <code>[DeleteProfileResponse](src/AmazonConnect/Models/DeleteProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteProfileError](src/AmazonConnect/Errors/DeleteProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteProfileResponse, DeleteProfileError&gt;&gt; DeleteProfileAsResult(DeleteProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35789,6 +50633,33 @@ catch (ApiException<DeleteProfileKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.DeleteProfileKeyAsResult(new DeleteProfileKeyRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteProfileKeyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35807,6 +50678,8 @@ catch (ApiException<DeleteProfileKeyError> ex)
 **OnSuccess**: <code>[DeleteProfileKeyResponse](src/AmazonConnect/Models/DeleteProfileKeyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteProfileKeyError](src/AmazonConnect/Errors/DeleteProfileKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteProfileKeyResponse, DeleteProfileKeyError&gt;&gt; DeleteProfileKeyAsResult(DeleteProfileKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35858,6 +50731,33 @@ catch (ApiException<DeleteProfileObjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.DeleteProfileObjectAsResult(new DeleteProfileObjectRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteProfileObjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35876,6 +50776,8 @@ catch (ApiException<DeleteProfileObjectError> ex)
 **OnSuccess**: <code>[DeleteProfileObjectResponse](src/AmazonConnect/Models/DeleteProfileObjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteProfileObjectError](src/AmazonConnect/Errors/DeleteProfileObjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteProfileObjectResponse, DeleteProfileObjectError&gt;&gt; DeleteProfileObjectAsResult(DeleteProfileObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35927,6 +50829,33 @@ catch (ApiException<ListProfileHistoryRecordsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.ListProfileHistoryRecordsAsResult(new ListProfileHistoryRecordsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProfileHistoryRecordsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -35945,6 +50874,8 @@ catch (ApiException<ListProfileHistoryRecordsError> ex)
 **OnSuccess**: <code>[ListProfileHistoryRecordsResponse](src/AmazonConnect/Models/ListProfileHistoryRecordsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListProfileHistoryRecordsError](src/AmazonConnect/Errors/ListProfileHistoryRecordsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProfileHistoryRecordsResponse, ListProfileHistoryRecordsError&gt;&gt; ListProfileHistoryRecordsAsResult(ListProfileHistoryRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -35996,6 +50927,33 @@ catch (ApiException<ListProfileObjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.ListProfileObjectsAsResult(new ListProfileObjectsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProfileObjectsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36014,6 +50972,8 @@ catch (ApiException<ListProfileObjectsError> ex)
 **OnSuccess**: <code>[ListProfileObjectsResponse](src/AmazonConnect/Models/ListProfileObjectsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListProfileObjectsError](src/AmazonConnect/Errors/ListProfileObjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProfileObjectsResponse, ListProfileObjectsError&gt;&gt; ListProfileObjectsAsResult(ListProfileObjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36065,6 +51025,33 @@ catch (ApiException<ListRuleBasedMatchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.ListRuleBasedMatchesAsResult(new ListRuleBasedMatchesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRuleBasedMatchesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36083,6 +51070,8 @@ catch (ApiException<ListRuleBasedMatchesError> ex)
 **OnSuccess**: <code>[ListRuleBasedMatchesResponse](src/AmazonConnect/Models/ListRuleBasedMatchesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRuleBasedMatchesError](src/AmazonConnect/Errors/ListRuleBasedMatchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRuleBasedMatchesResponse, ListRuleBasedMatchesError&gt;&gt; ListRuleBasedMatchesAsResult(ListRuleBasedMatchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36131,6 +51120,33 @@ catch (ApiException<MergeProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.MergeProfilesAsResult(new MergeProfilesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MergeProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36149,6 +51165,8 @@ catch (ApiException<MergeProfilesError> ex)
 **OnSuccess**: <code>[MergeProfilesResponse](src/AmazonConnect/Models/MergeProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[MergeProfilesError](src/AmazonConnect/Errors/MergeProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MergeProfilesResponse, MergeProfilesError&gt;&gt; MergeProfilesAsResult(MergeProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36200,6 +51218,33 @@ catch (ApiException<PutProfileObjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.PutProfileObjectAsResult(new PutProfileObjectRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutProfileObjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36218,6 +51263,8 @@ catch (ApiException<PutProfileObjectError> ex)
 **OnSuccess**: <code>[PutProfileObjectResponse](src/AmazonConnect/Models/PutProfileObjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutProfileObjectError](src/AmazonConnect/Errors/PutProfileObjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutProfileObjectResponse, PutProfileObjectError&gt;&gt; PutProfileObjectAsResult(PutProfileObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36269,6 +51316,33 @@ catch (ApiException<SearchProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.SearchProfilesAsResult(new SearchProfilesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36287,6 +51361,8 @@ catch (ApiException<SearchProfilesError> ex)
 **OnSuccess**: <code>[SearchProfilesResponse](src/AmazonConnect/Models/SearchProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[SearchProfilesError](src/AmazonConnect/Errors/SearchProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchProfilesResponse, SearchProfilesError&gt;&gt; SearchProfilesAsResult(SearchProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36335,6 +51411,33 @@ catch (ApiException<UpdateProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Profiles.UpdateProfileAsResult(new UpdateProfileRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36353,6 +51456,8 @@ catch (ApiException<UpdateProfileError> ex)
 **OnSuccess**: <code>[UpdateProfileResponse](src/AmazonConnect/Models/UpdateProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateProfileError](src/AmazonConnect/Errors/UpdateProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateProfileResponse, UpdateProfileError&gt;&gt; UpdateProfileAsResult(UpdateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36405,6 +51510,30 @@ catch (ApiException<CreatePromptError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Prompts.CreatePromptAsResult(new CreatePromptRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePromptResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36423,6 +51552,8 @@ catch (ApiException<CreatePromptError> ex)
 **OnSuccess**: <code>[CreatePromptResponse](src/AmazonConnect/Models/CreatePromptResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreatePromptError](src/AmazonConnect/Errors/CreatePromptError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePromptResponse, CreatePromptError&gt;&gt; CreatePromptAsResult(CreatePromptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36475,6 +51606,34 @@ catch (ApiException<DeletePromptError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Prompts.DeletePromptAsResult(new DeletePromptRequest
+{
+    InstanceId = "some example string",
+    PromptId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36493,6 +51652,8 @@ catch (ApiException<DeletePromptError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeletePromptError](src/AmazonConnect/Errors/DeletePromptError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeletePromptError&gt;&gt; DeletePromptAsResult(DeletePromptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36545,6 +51706,34 @@ catch (ApiException<DescribePromptError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Prompts.DescribePromptAsResult(new DescribePromptRequest
+{
+    InstanceId = "some example string",
+    PromptId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePromptResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36563,6 +51752,8 @@ catch (ApiException<DescribePromptError> ex)
 **OnSuccess**: <code>[DescribePromptResponse](src/AmazonConnect/Models/DescribePromptResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribePromptError](src/AmazonConnect/Errors/DescribePromptError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePromptResponse, DescribePromptError&gt;&gt; DescribePromptAsResult(DescribePromptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36615,6 +51806,34 @@ catch (ApiException<UpdatePromptError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Prompts.UpdatePromptAsResult(new UpdatePromptRequest
+{
+    InstanceId = "some example string",
+    PromptId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePromptResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36633,6 +51852,8 @@ catch (ApiException<UpdatePromptError> ex)
 **OnSuccess**: <code>[UpdatePromptResponse](src/AmazonConnect/Models/UpdatePromptResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdatePromptError](src/AmazonConnect/Errors/UpdatePromptError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePromptResponse, UpdatePromptError&gt;&gt; UpdatePromptAsResult(UpdatePromptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36685,6 +51906,30 @@ catch (ApiException<CreateQueueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queues.CreateQueueAsResult(new CreateQueueRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateQueueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36703,6 +51948,8 @@ catch (ApiException<CreateQueueError> ex)
 **OnSuccess**: <code>[CreateQueueResponse](src/AmazonConnect/Models/CreateQueueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateQueueError](src/AmazonConnect/Errors/CreateQueueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateQueueResponse, CreateQueueError&gt;&gt; CreateQueueAsResult(CreateQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36755,6 +52002,34 @@ catch (ApiException<DeleteQueueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queues.DeleteQueueAsResult(new DeleteQueueRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36773,6 +52048,8 @@ catch (ApiException<DeleteQueueError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteQueueError](src/AmazonConnect/Errors/DeleteQueueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteQueueError&gt;&gt; DeleteQueueAsResult(DeleteQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36825,6 +52102,34 @@ catch (ApiException<DescribeQueueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queues.DescribeQueueAsResult(new DescribeQueueRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeQueueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36843,6 +52148,8 @@ catch (ApiException<DescribeQueueError> ex)
 **OnSuccess**: <code>[DescribeQueueResponse](src/AmazonConnect/Models/DescribeQueueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeQueueError](src/AmazonConnect/Errors/DescribeQueueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeQueueResponse, DescribeQueueError&gt;&gt; DescribeQueueAsResult(DescribeQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36891,6 +52198,30 @@ catch (ApiException<ListQueues2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queues.ListQueues2AsResult(new ListQueues2Request { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListQueuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36909,6 +52240,8 @@ catch (ApiException<ListQueues2Error> ex)
 **OnSuccess**: <code>[ListQueuesResponse](src/AmazonConnect/Models/ListQueuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListQueues2Error](src/AmazonConnect/Errors/ListQueues2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListQueuesResponse, ListQueues2Error&gt;&gt; ListQueues2AsResult(ListQueues2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -36961,6 +52294,34 @@ catch (ApiException<ListRoutingProfileQueuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queues.ListRoutingProfileQueuesAsResult(new ListRoutingProfileQueuesRequest
+{
+    InstanceId = "some example string",
+    RoutingProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRoutingProfileQueuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -36979,6 +52340,8 @@ catch (ApiException<ListRoutingProfileQueuesError> ex)
 **OnSuccess**: <code>[ListRoutingProfileQueuesResponse](src/AmazonConnect/Models/ListRoutingProfileQueuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRoutingProfileQueuesError](src/AmazonConnect/Errors/ListRoutingProfileQueuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRoutingProfileQueuesResponse, ListRoutingProfileQueuesError&gt;&gt; ListRoutingProfileQueuesAsResult(ListRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37031,6 +52394,34 @@ catch (ApiException<UpdateRoutingProfileQueuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queues.UpdateRoutingProfileQueuesAsResult(new UpdateRoutingProfileQueuesRequest
+{
+    InstanceId = "some example string",
+    RoutingProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37049,6 +52440,8 @@ catch (ApiException<UpdateRoutingProfileQueuesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRoutingProfileQueuesError](src/AmazonConnect/Errors/UpdateRoutingProfileQueuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateRoutingProfileQueuesError&gt;&gt; UpdateRoutingProfileQueuesAsResult(UpdateRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37104,6 +52497,33 @@ catch (ApiException<CreateQuickConnectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QuickConnects.CreateQuickConnectAsResult(new CreateQuickConnectRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateQuickConnectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37122,6 +52542,8 @@ catch (ApiException<CreateQuickConnectError> ex)
 **OnSuccess**: <code>[CreateQuickConnectResponse](src/AmazonConnect/Models/CreateQuickConnectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateQuickConnectError](src/AmazonConnect/Errors/CreateQuickConnectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateQuickConnectResponse, CreateQuickConnectError&gt;&gt; CreateQuickConnectAsResult(CreateQuickConnectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37174,6 +52596,34 @@ catch (ApiException<DeleteQuickConnectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QuickConnects.DeleteQuickConnectAsResult(new DeleteQuickConnectRequest
+{
+    InstanceId = "some example string",
+    QuickConnectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37192,6 +52642,8 @@ catch (ApiException<DeleteQuickConnectError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteQuickConnectError](src/AmazonConnect/Errors/DeleteQuickConnectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteQuickConnectError&gt;&gt; DeleteQuickConnectAsResult(DeleteQuickConnectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37244,6 +52696,34 @@ catch (ApiException<DescribeQuickConnectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QuickConnects.DescribeQuickConnectAsResult(new DescribeQuickConnectRequest
+{
+    InstanceId = "some example string",
+    QuickConnectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeQuickConnectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37262,6 +52742,8 @@ catch (ApiException<DescribeQuickConnectError> ex)
 **OnSuccess**: <code>[DescribeQuickConnectResponse](src/AmazonConnect/Models/DescribeQuickConnectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeQuickConnectError](src/AmazonConnect/Errors/DescribeQuickConnectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeQuickConnectResponse, DescribeQuickConnectError&gt;&gt; DescribeQuickConnectAsResult(DescribeQuickConnectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37314,6 +52796,34 @@ catch (ApiException<ListQueueQuickConnectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QuickConnects.ListQueueQuickConnectsAsResult(new ListQueueQuickConnectsRequest
+{
+    InstanceId = "some example string",
+    QueueId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListQueueQuickConnectsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37332,6 +52842,8 @@ catch (ApiException<ListQueueQuickConnectsError> ex)
 **OnSuccess**: <code>[ListQueueQuickConnectsResponse](src/AmazonConnect/Models/ListQueueQuickConnectsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListQueueQuickConnectsError](src/AmazonConnect/Errors/ListQueueQuickConnectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListQueueQuickConnectsResponse, ListQueueQuickConnectsError&gt;&gt; ListQueueQuickConnectsAsResult(ListQueueQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37383,6 +52895,33 @@ catch (ApiException<ListQuickConnectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QuickConnects.ListQuickConnectsAsResult(new ListQuickConnectsRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListQuickConnectsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37401,6 +52940,8 @@ catch (ApiException<ListQuickConnectsError> ex)
 **OnSuccess**: <code>[ListQuickConnectsResponse](src/AmazonConnect/Models/ListQuickConnectsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListQuickConnectsError](src/AmazonConnect/Errors/ListQuickConnectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListQuickConnectsResponse, ListQuickConnectsError&gt;&gt; ListQuickConnectsAsResult(ListQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37457,6 +52998,34 @@ catch (ApiException<CreateRecommenderFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecommenderFilters.CreateRecommenderFilterAsResult(new CreateRecommenderFilterRequest
+{
+    DomainName = "some example string",
+    RecommenderFilterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRecommenderFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37475,6 +53044,8 @@ catch (ApiException<CreateRecommenderFilterError> ex)
 **OnSuccess**: <code>[CreateRecommenderFilterResponse](src/AmazonConnect/Models/CreateRecommenderFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateRecommenderFilterError](src/AmazonConnect/Errors/CreateRecommenderFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRecommenderFilterResponse, CreateRecommenderFilterError&gt;&gt; CreateRecommenderFilterAsResult(CreateRecommenderFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37527,6 +53098,34 @@ catch (ApiException<DeleteRecommenderFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecommenderFilters.DeleteRecommenderFilterAsResult(new DeleteRecommenderFilterRequest
+{
+    DomainName = "some example string",
+    RecommenderFilterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteRecommenderFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37545,6 +53144,8 @@ catch (ApiException<DeleteRecommenderFilterError> ex)
 **OnSuccess**: <code>[DeleteRecommenderFilterResponse](src/AmazonConnect/Models/DeleteRecommenderFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteRecommenderFilterError](src/AmazonConnect/Errors/DeleteRecommenderFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteRecommenderFilterResponse, DeleteRecommenderFilterError&gt;&gt; DeleteRecommenderFilterAsResult(DeleteRecommenderFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37597,6 +53198,34 @@ catch (ApiException<GetRecommenderFilterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecommenderFilters.GetRecommenderFilterAsResult(new GetRecommenderFilterRequest
+{
+    DomainName = "some example string",
+    RecommenderFilterName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRecommenderFilterResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37615,6 +53244,8 @@ catch (ApiException<GetRecommenderFilterError> ex)
 **OnSuccess**: <code>[GetRecommenderFilterResponse](src/AmazonConnect/Models/GetRecommenderFilterResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetRecommenderFilterError](src/AmazonConnect/Errors/GetRecommenderFilterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRecommenderFilterResponse, GetRecommenderFilterError&gt;&gt; GetRecommenderFilterAsResult(GetRecommenderFilterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37666,6 +53297,33 @@ catch (ApiException<ListRecommenderFiltersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecommenderFilters.ListRecommenderFiltersAsResult(new ListRecommenderFiltersRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRecommenderFiltersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37684,6 +53342,8 @@ catch (ApiException<ListRecommenderFiltersError> ex)
 **OnSuccess**: <code>[ListRecommenderFiltersResponse](src/AmazonConnect/Models/ListRecommenderFiltersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRecommenderFiltersError](src/AmazonConnect/Errors/ListRecommenderFiltersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRecommenderFiltersResponse, ListRecommenderFiltersError&gt;&gt; ListRecommenderFiltersAsResult(ListRecommenderFiltersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37740,6 +53400,34 @@ catch (ApiException<CreateRecommenderSchemaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecommenderSchemas.CreateRecommenderSchemaAsResult(new CreateRecommenderSchemaRequest
+{
+    DomainName = "some example string",
+    RecommenderSchemaName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRecommenderSchemaResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37758,6 +53446,8 @@ catch (ApiException<CreateRecommenderSchemaError> ex)
 **OnSuccess**: <code>[CreateRecommenderSchemaResponse](src/AmazonConnect/Models/CreateRecommenderSchemaResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateRecommenderSchemaError](src/AmazonConnect/Errors/CreateRecommenderSchemaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRecommenderSchemaResponse, CreateRecommenderSchemaError&gt;&gt; CreateRecommenderSchemaAsResult(CreateRecommenderSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37810,6 +53500,34 @@ catch (ApiException<DeleteRecommenderSchemaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecommenderSchemas.DeleteRecommenderSchemaAsResult(new DeleteRecommenderSchemaRequest
+{
+    DomainName = "some example string",
+    RecommenderSchemaName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37828,6 +53546,8 @@ catch (ApiException<DeleteRecommenderSchemaError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteRecommenderSchemaError](src/AmazonConnect/Errors/DeleteRecommenderSchemaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteRecommenderSchemaError&gt;&gt; DeleteRecommenderSchemaAsResult(DeleteRecommenderSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37880,6 +53600,34 @@ catch (ApiException<GetRecommenderSchemaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecommenderSchemas.GetRecommenderSchemaAsResult(new GetRecommenderSchemaRequest
+{
+    DomainName = "some example string",
+    RecommenderSchemaName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRecommenderSchemaResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37898,6 +53646,8 @@ catch (ApiException<GetRecommenderSchemaError> ex)
 **OnSuccess**: <code>[GetRecommenderSchemaResponse](src/AmazonConnect/Models/GetRecommenderSchemaResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetRecommenderSchemaError](src/AmazonConnect/Errors/GetRecommenderSchemaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRecommenderSchemaResponse, GetRecommenderSchemaError&gt;&gt; GetRecommenderSchemaAsResult(GetRecommenderSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -37949,6 +53699,33 @@ catch (ApiException<ListRecommenderSchemasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecommenderSchemas.ListRecommenderSchemasAsResult(new ListRecommenderSchemasRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRecommenderSchemasResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -37967,6 +53744,8 @@ catch (ApiException<ListRecommenderSchemasError> ex)
 **OnSuccess**: <code>[ListRecommenderSchemasResponse](src/AmazonConnect/Models/ListRecommenderSchemasResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRecommenderSchemasError](src/AmazonConnect/Errors/ListRecommenderSchemasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRecommenderSchemasResponse, ListRecommenderSchemasError&gt;&gt; ListRecommenderSchemasAsResult(ListRecommenderSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38023,6 +53802,34 @@ catch (ApiException<CreateRecommenderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recommenders.CreateRecommenderAsResult(new CreateRecommenderRequest
+{
+    DomainName = "some example string",
+    RecommenderName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRecommenderResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38041,6 +53848,8 @@ catch (ApiException<CreateRecommenderError> ex)
 **OnSuccess**: <code>[CreateRecommenderResponse](src/AmazonConnect/Models/CreateRecommenderResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateRecommenderError](src/AmazonConnect/Errors/CreateRecommenderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRecommenderResponse, CreateRecommenderError&gt;&gt; CreateRecommenderAsResult(CreateRecommenderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38093,6 +53902,34 @@ catch (ApiException<DeleteRecommenderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recommenders.DeleteRecommenderAsResult(new DeleteRecommenderRequest
+{
+    DomainName = "some example string",
+    RecommenderName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38111,6 +53948,8 @@ catch (ApiException<DeleteRecommenderError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteRecommenderError](src/AmazonConnect/Errors/DeleteRecommenderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteRecommenderError&gt;&gt; DeleteRecommenderAsResult(DeleteRecommenderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38163,6 +54002,34 @@ catch (ApiException<GetRecommenderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recommenders.GetRecommenderAsResult(new GetRecommenderRequest
+{
+    DomainName = "some example string",
+    RecommenderName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRecommenderResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38181,6 +54048,8 @@ catch (ApiException<GetRecommenderError> ex)
 **OnSuccess**: <code>[GetRecommenderResponse](src/AmazonConnect/Models/GetRecommenderResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetRecommenderError](src/AmazonConnect/Errors/GetRecommenderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRecommenderResponse, GetRecommenderError&gt;&gt; GetRecommenderAsResult(GetRecommenderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38232,6 +54101,33 @@ catch (ApiException<ListRecommendersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recommenders.ListRecommendersAsResult(new ListRecommendersRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRecommendersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38250,6 +54146,8 @@ catch (ApiException<ListRecommendersError> ex)
 **OnSuccess**: <code>[ListRecommendersResponse](src/AmazonConnect/Models/ListRecommendersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRecommendersError](src/AmazonConnect/Errors/ListRecommendersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRecommendersResponse, ListRecommendersError&gt;&gt; ListRecommendersAsResult(ListRecommendersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38302,6 +54200,34 @@ catch (ApiException<UpdateRecommenderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recommenders.UpdateRecommenderAsResult(new UpdateRecommenderRequest
+{
+    DomainName = "some example string",
+    RecommenderName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRecommenderResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38320,6 +54246,8 @@ catch (ApiException<UpdateRecommenderError> ex)
 **OnSuccess**: <code>[UpdateRecommenderResponse](src/AmazonConnect/Models/UpdateRecommenderResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRecommenderError](src/AmazonConnect/Errors/UpdateRecommenderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRecommenderResponse, UpdateRecommenderError&gt;&gt; UpdateRecommenderAsResult(UpdateRecommenderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38376,6 +54304,34 @@ catch (ApiException<CreateRelatedItemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RelatedItems.CreateRelatedItemAsResult(new CreateRelatedItemRequest
+{
+    DomainId = "some example string",
+    CaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRelatedItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38394,6 +54350,8 @@ catch (ApiException<CreateRelatedItemError> ex)
 **OnSuccess**: <code>[CreateRelatedItemResponse](src/AmazonConnect/Models/CreateRelatedItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateRelatedItemError](src/AmazonConnect/Errors/CreateRelatedItemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRelatedItemResponse, CreateRelatedItemError&gt;&gt; CreateRelatedItemAsResult(CreateRelatedItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38447,6 +54405,35 @@ catch (ApiException<DeleteRelatedItemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RelatedItems.DeleteRelatedItemAsResult(new DeleteRelatedItemRequest
+{
+    DomainId = "some example string",
+    CaseId = "some example string",
+    RelatedItemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38465,6 +54452,8 @@ catch (ApiException<DeleteRelatedItemError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteRelatedItemError](src/AmazonConnect/Errors/DeleteRelatedItemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteRelatedItemError&gt;&gt; DeleteRelatedItemAsResult(DeleteRelatedItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38518,6 +54507,35 @@ catch (ApiException<UpdateRelatedItemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RelatedItems.UpdateRelatedItemAsResult(new UpdateRelatedItemRequest
+{
+    DomainId = "some example string",
+    CaseId = "some example string",
+    RelatedItemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRelatedItemResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38536,6 +54554,8 @@ catch (ApiException<UpdateRelatedItemError> ex)
 **OnSuccess**: <code>[UpdateRelatedItemResponse](src/AmazonConnect/Models/UpdateRelatedItemResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRelatedItemError](src/AmazonConnect/Errors/UpdateRelatedItemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRelatedItemResponse, UpdateRelatedItemError&gt;&gt; UpdateRelatedItemAsResult(UpdateRelatedItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38591,6 +54611,33 @@ catch (ApiException<CreateRoutingProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RoutingProfiles.CreateRoutingProfileAsResult(new CreateRoutingProfileRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRoutingProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38609,6 +54656,8 @@ catch (ApiException<CreateRoutingProfileError> ex)
 **OnSuccess**: <code>[CreateRoutingProfileResponse](src/AmazonConnect/Models/CreateRoutingProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateRoutingProfileError](src/AmazonConnect/Errors/CreateRoutingProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRoutingProfileResponse, CreateRoutingProfileError&gt;&gt; CreateRoutingProfileAsResult(CreateRoutingProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38661,6 +54710,34 @@ catch (ApiException<DeleteRoutingProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RoutingProfiles.DeleteRoutingProfileAsResult(new DeleteRoutingProfileRequest
+{
+    InstanceId = "some example string",
+    RoutingProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38679,6 +54756,8 @@ catch (ApiException<DeleteRoutingProfileError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteRoutingProfileError](src/AmazonConnect/Errors/DeleteRoutingProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteRoutingProfileError&gt;&gt; DeleteRoutingProfileAsResult(DeleteRoutingProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38731,6 +54810,34 @@ catch (ApiException<DescribeRoutingProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RoutingProfiles.DescribeRoutingProfileAsResult(new DescribeRoutingProfileRequest
+{
+    InstanceId = "some example string",
+    RoutingProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeRoutingProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38749,6 +54856,8 @@ catch (ApiException<DescribeRoutingProfileError> ex)
 **OnSuccess**: <code>[DescribeRoutingProfileResponse](src/AmazonConnect/Models/DescribeRoutingProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeRoutingProfileError](src/AmazonConnect/Errors/DescribeRoutingProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeRoutingProfileResponse, DescribeRoutingProfileError&gt;&gt; DescribeRoutingProfileAsResult(DescribeRoutingProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38800,6 +54909,33 @@ catch (ApiException<ListRoutingProfiles2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RoutingProfiles.ListRoutingProfiles2AsResult(new ListRoutingProfiles2Request
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRoutingProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38818,6 +54954,8 @@ catch (ApiException<ListRoutingProfiles2Error> ex)
 **OnSuccess**: <code>[ListRoutingProfilesResponse](src/AmazonConnect/Models/ListRoutingProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRoutingProfiles2Error](src/AmazonConnect/Errors/ListRoutingProfiles2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRoutingProfilesResponse, ListRoutingProfiles2Error&gt;&gt; ListRoutingProfiles2AsResult(ListRoutingProfiles2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38870,6 +55008,34 @@ catch (ApiException<UpdateUserRoutingProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RoutingProfiles.UpdateUserRoutingProfileAsResult(new UpdateUserRoutingProfileRequest
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38888,6 +55054,8 @@ catch (ApiException<UpdateUserRoutingProfileError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserRoutingProfileError](src/AmazonConnect/Errors/UpdateUserRoutingProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserRoutingProfileError&gt;&gt; UpdateUserRoutingProfileAsResult(UpdateUserRoutingProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -38940,6 +55108,30 @@ catch (ApiException<CreateRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rules.CreateRuleAsResult(new CreateRuleRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRuleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -38958,6 +55150,8 @@ catch (ApiException<CreateRuleError> ex)
 **OnSuccess**: <code>[CreateRuleResponse](src/AmazonConnect/Models/CreateRuleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateRuleError](src/AmazonConnect/Errors/CreateRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRuleResponse, CreateRuleError&gt;&gt; CreateRuleAsResult(CreateRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39010,6 +55204,34 @@ catch (ApiException<DeleteRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rules.DeleteRuleAsResult(new DeleteRuleRequest
+{
+    InstanceId = "some example string",
+    RuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39028,6 +55250,8 @@ catch (ApiException<DeleteRuleError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteRuleError](src/AmazonConnect/Errors/DeleteRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteRuleError&gt;&gt; DeleteRuleAsResult(DeleteRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39080,6 +55304,34 @@ catch (ApiException<DescribeRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rules.DescribeRuleAsResult(new DescribeRuleRequest
+{
+    InstanceId = "some example string",
+    RuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeRuleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39098,6 +55350,8 @@ catch (ApiException<DescribeRuleError> ex)
 **OnSuccess**: <code>[DescribeRuleResponse](src/AmazonConnect/Models/DescribeRuleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeRuleError](src/AmazonConnect/Errors/DescribeRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeRuleResponse, DescribeRuleError&gt;&gt; DescribeRuleAsResult(DescribeRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39146,6 +55400,30 @@ catch (ApiException<ListRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rules.ListRulesAsResult(new ListRulesRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39164,6 +55442,8 @@ catch (ApiException<ListRulesError> ex)
 **OnSuccess**: <code>[ListRulesResponse](src/AmazonConnect/Models/ListRulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListRulesError](src/AmazonConnect/Errors/ListRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRulesResponse, ListRulesError&gt;&gt; ListRulesAsResult(ListRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39216,6 +55496,34 @@ catch (ApiException<UpdateRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rules.UpdateRuleAsResult(new UpdateRuleRequest
+{
+    RuleId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39234,6 +55542,8 @@ catch (ApiException<UpdateRuleError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRuleError](src/AmazonConnect/Errors/UpdateRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateRuleError&gt;&gt; UpdateRuleAsResult(UpdateRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39289,6 +55599,33 @@ catch (ApiException<CreateSecurityProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityProfiles.CreateSecurityProfileAsResult(new CreateSecurityProfileRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSecurityProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39307,6 +55644,8 @@ catch (ApiException<CreateSecurityProfileError> ex)
 **OnSuccess**: <code>[CreateSecurityProfileResponse](src/AmazonConnect/Models/CreateSecurityProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateSecurityProfileError](src/AmazonConnect/Errors/CreateSecurityProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSecurityProfileResponse, CreateSecurityProfileError&gt;&gt; CreateSecurityProfileAsResult(CreateSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39359,6 +55698,34 @@ catch (ApiException<DeleteSecurityProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityProfiles.DeleteSecurityProfileAsResult(new DeleteSecurityProfileRequest
+{
+    InstanceId = "some example string",
+    SecurityProfileId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39377,6 +55744,8 @@ catch (ApiException<DeleteSecurityProfileError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteSecurityProfileError](src/AmazonConnect/Errors/DeleteSecurityProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteSecurityProfileError&gt;&gt; DeleteSecurityProfileAsResult(DeleteSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39429,6 +55798,34 @@ catch (ApiException<DescribeSecurityProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityProfiles.DescribeSecurityProfileAsResult(new DescribeSecurityProfileRequest
+{
+    SecurityProfileId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeSecurityProfileResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39447,6 +55844,8 @@ catch (ApiException<DescribeSecurityProfileError> ex)
 **OnSuccess**: <code>[DescribeSecurityProfileResponse](src/AmazonConnect/Models/DescribeSecurityProfileResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeSecurityProfileError](src/AmazonConnect/Errors/DescribeSecurityProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeSecurityProfileResponse, DescribeSecurityProfileError&gt;&gt; DescribeSecurityProfileAsResult(DescribeSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39498,6 +55897,33 @@ catch (ApiException<ListSecurityProfiles2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityProfiles.ListSecurityProfiles2AsResult(new ListSecurityProfiles2Request
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSecurityProfilesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39516,6 +55942,8 @@ catch (ApiException<ListSecurityProfiles2Error> ex)
 **OnSuccess**: <code>[ListSecurityProfilesResponse](src/AmazonConnect/Models/ListSecurityProfilesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSecurityProfiles2Error](src/AmazonConnect/Errors/ListSecurityProfiles2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSecurityProfilesResponse, ListSecurityProfiles2Error&gt;&gt; ListSecurityProfiles2AsResult(ListSecurityProfiles2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39568,6 +55996,34 @@ catch (ApiException<UpdateSecurityProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityProfiles.UpdateSecurityProfileAsResult(new UpdateSecurityProfileRequest
+{
+    SecurityProfileId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39586,6 +56042,8 @@ catch (ApiException<UpdateSecurityProfileError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateSecurityProfileError](src/AmazonConnect/Errors/UpdateSecurityProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateSecurityProfileError&gt;&gt; UpdateSecurityProfileAsResult(UpdateSecurityProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39638,6 +56096,34 @@ catch (ApiException<UpdateUserSecurityProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityProfiles.UpdateUserSecurityProfilesAsResult(new UpdateUserSecurityProfilesRequest
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39656,6 +56142,8 @@ catch (ApiException<UpdateUserSecurityProfilesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserSecurityProfilesError](src/AmazonConnect/Errors/UpdateUserSecurityProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserSecurityProfilesError&gt;&gt; UpdateUserSecurityProfilesAsResult(UpdateUserSecurityProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39712,6 +56200,34 @@ catch (ApiException<CreateSegmentDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SegmentDefinitions.CreateSegmentDefinitionAsResult(new CreateSegmentDefinitionRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSegmentDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39730,6 +56246,8 @@ catch (ApiException<CreateSegmentDefinitionError> ex)
 **OnSuccess**: <code>[CreateSegmentDefinitionResponse](src/AmazonConnect/Models/CreateSegmentDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateSegmentDefinitionError](src/AmazonConnect/Errors/CreateSegmentDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSegmentDefinitionResponse, CreateSegmentDefinitionError&gt;&gt; CreateSegmentDefinitionAsResult(CreateSegmentDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39782,6 +56300,34 @@ catch (ApiException<DeleteSegmentDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SegmentDefinitions.DeleteSegmentDefinitionAsResult(new DeleteSegmentDefinitionRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteSegmentDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39800,6 +56346,8 @@ catch (ApiException<DeleteSegmentDefinitionError> ex)
 **OnSuccess**: <code>[DeleteSegmentDefinitionResponse](src/AmazonConnect/Models/DeleteSegmentDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteSegmentDefinitionError](src/AmazonConnect/Errors/DeleteSegmentDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteSegmentDefinitionResponse, DeleteSegmentDefinitionError&gt;&gt; DeleteSegmentDefinitionAsResult(DeleteSegmentDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39852,6 +56400,34 @@ catch (ApiException<GetSegmentDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SegmentDefinitions.GetSegmentDefinitionAsResult(new GetSegmentDefinitionRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSegmentDefinitionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39870,6 +56446,8 @@ catch (ApiException<GetSegmentDefinitionError> ex)
 **OnSuccess**: <code>[GetSegmentDefinitionResponse](src/AmazonConnect/Models/GetSegmentDefinitionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetSegmentDefinitionError](src/AmazonConnect/Errors/GetSegmentDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSegmentDefinitionResponse, GetSegmentDefinitionError&gt;&gt; GetSegmentDefinitionAsResult(GetSegmentDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39921,6 +56499,33 @@ catch (ApiException<ListSegmentDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SegmentDefinitions.ListSegmentDefinitionsAsResult(new ListSegmentDefinitionsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSegmentDefinitionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -39939,6 +56544,8 @@ catch (ApiException<ListSegmentDefinitionsError> ex)
 **OnSuccess**: <code>[ListSegmentDefinitionsResponse](src/AmazonConnect/Models/ListSegmentDefinitionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSegmentDefinitionsError](src/AmazonConnect/Errors/ListSegmentDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSegmentDefinitionsResponse, ListSegmentDefinitionsError&gt;&gt; ListSegmentDefinitionsAsResult(ListSegmentDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -39994,6 +56601,33 @@ catch (ApiException<AssociateStreamForSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SegmentStreams.AssociateStreamForSegmentsAsResult(new AssociateStreamForSegmentsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40012,6 +56646,8 @@ catch (ApiException<AssociateStreamForSegmentsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateStreamForSegmentsError](src/AmazonConnect/Errors/AssociateStreamForSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateStreamForSegmentsError&gt;&gt; AssociateStreamForSegmentsAsResult(AssociateStreamForSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40063,6 +56699,33 @@ catch (ApiException<DisassociateStreamForSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SegmentStreams.DisassociateStreamForSegmentsAsResult(new DisassociateStreamForSegmentsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisassociateStreamForSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40081,6 +56744,8 @@ catch (ApiException<DisassociateStreamForSegmentsError> ex)
 **OnSuccess**: <code>[DisassociateStreamForSegmentsResponse](src/AmazonConnect/Models/DisassociateStreamForSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateStreamForSegmentsError](src/AmazonConnect/Errors/DisassociateStreamForSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisassociateStreamForSegmentsResponse, DisassociateStreamForSegmentsError&gt;&gt; DisassociateStreamForSegmentsAsResult(DisassociateStreamForSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40132,6 +56797,33 @@ catch (ApiException<GetStreamForSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SegmentStreams.GetStreamForSegmentsAsResult(new GetStreamForSegmentsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetStreamForSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40150,6 +56842,8 @@ catch (ApiException<GetStreamForSegmentsError> ex)
 **OnSuccess**: <code>[GetStreamForSegmentsResponse](src/AmazonConnect/Models/GetStreamForSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetStreamForSegmentsError](src/AmazonConnect/Errors/GetStreamForSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetStreamForSegmentsResponse, GetStreamForSegmentsError&gt;&gt; GetStreamForSegmentsAsResult(GetStreamForSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40204,6 +56898,29 @@ catch (ApiException<DeleteSpeakerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SpeakerApi.DeleteSpeakerAsResult(new DeleteSpeakerOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonConnectServiceSpeakerApi.VoiceIdDeleteSpeaker,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40222,6 +56939,8 @@ catch (ApiException<DeleteSpeakerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteSpeakerError](src/AmazonConnect/Errors/DeleteSpeakerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSpeakerError&gt;&gt; DeleteSpeakerAsResult(DeleteSpeakerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40272,6 +56991,29 @@ catch (ApiException<DescribeSpeakerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SpeakerApi.DescribeSpeakerAsResult(new DescribeSpeakerOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeSpeaker.VoiceIdDescribeSpeaker,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40290,6 +57032,8 @@ catch (ApiException<DescribeSpeakerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeSpeakerError](src/AmazonConnect/Errors/DescribeSpeakerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeSpeakerError&gt;&gt; DescribeSpeakerAsResult(DescribeSpeakerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40340,6 +57084,29 @@ catch (ApiException<ListSpeakersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SpeakerApi.ListSpeakersAsResult(new ListSpeakersOperationRequest
+{
+    XAmzTarget = XAmzTargetListSpeakers.VoiceIdListSpeakers,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40358,6 +57125,8 @@ catch (ApiException<ListSpeakersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSpeakersError](src/AmazonConnect/Errors/ListSpeakersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSpeakersError&gt;&gt; ListSpeakersAsResult(ListSpeakersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40412,6 +57181,30 @@ catch (ApiException<DescribeSpeakerEnrollmentJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SpeakerEnrollmentJobApi.DescribeSpeakerEnrollmentJobAsResult(
+    new DescribeSpeakerEnrollmentJobOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonConnectServiceSpeakerEnrollmentJobApi.VoiceIdDescribeSpeakerEnrollmentJob,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40430,6 +57223,8 @@ catch (ApiException<DescribeSpeakerEnrollmentJobError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeSpeakerEnrollmentJobError](src/AmazonConnect/Errors/DescribeSpeakerEnrollmentJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeSpeakerEnrollmentJobError&gt;&gt; DescribeSpeakerEnrollmentJobAsResult(DescribeSpeakerEnrollmentJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40480,6 +57275,30 @@ catch (ApiException<ListSpeakerEnrollmentJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SpeakerEnrollmentJobApi.ListSpeakerEnrollmentJobsAsResult(
+    new ListSpeakerEnrollmentJobsOperationRequest
+    {
+        XAmzTarget = XAmzTargetListSpeakerEnrollmentJobs.VoiceIdListSpeakerEnrollmentJobs,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40498,6 +57317,8 @@ catch (ApiException<ListSpeakerEnrollmentJobsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListSpeakerEnrollmentJobsError](src/AmazonConnect/Errors/ListSpeakerEnrollmentJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSpeakerEnrollmentJobsError&gt;&gt; ListSpeakerEnrollmentJobsAsResult(ListSpeakerEnrollmentJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40548,6 +57369,30 @@ catch (ApiException<StartSpeakerEnrollmentJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SpeakerEnrollmentJobApi.StartSpeakerEnrollmentJobAsResult(
+    new StartSpeakerEnrollmentJobOperationRequest
+    {
+        XAmzTarget = XAmzTargetStartSpeakerEnrollmentJob.VoiceIdStartSpeakerEnrollmentJob,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40566,6 +57411,8 @@ catch (ApiException<StartSpeakerEnrollmentJobError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartSpeakerEnrollmentJobError](src/AmazonConnect/Errors/StartSpeakerEnrollmentJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartSpeakerEnrollmentJobError&gt;&gt; StartSpeakerEnrollmentJobAsResult(StartSpeakerEnrollmentJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40618,6 +57465,30 @@ catch (ApiException<StartCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Start.StartCampaignAsResult(new StartCampaignRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40636,6 +57507,8 @@ catch (ApiException<StartCampaignError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartCampaignError](src/AmazonConnect/Errors/StartCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, StartCampaignError&gt;&gt; StartCampaignAsResult(StartCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40684,6 +57557,30 @@ catch (ApiException<StartCampaign1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Start.StartCampaign1AsResult(new StartCampaign1Request { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40702,6 +57599,8 @@ catch (ApiException<StartCampaign1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartCampaign1Error](src/AmazonConnect/Errors/StartCampaign1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, StartCampaign1Error&gt;&gt; StartCampaign1AsResult(StartCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40754,6 +57653,34 @@ catch (ApiException<StartRecommenderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Start.StartRecommenderAsResult(new StartRecommenderRequest
+{
+    DomainName = "some example string",
+    RecommenderName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40772,6 +57699,8 @@ catch (ApiException<StartRecommenderError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartRecommenderError](src/AmazonConnect/Errors/StartRecommenderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartRecommenderError&gt;&gt; StartRecommenderAsResult(StartRecommenderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40824,6 +57753,30 @@ catch (ApiException<StopCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Stop.StopCampaignAsResult(new StopCampaignRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40842,6 +57795,8 @@ catch (ApiException<StopCampaignError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StopCampaignError](src/AmazonConnect/Errors/StopCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, StopCampaignError&gt;&gt; StopCampaignAsResult(StopCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40890,6 +57845,30 @@ catch (ApiException<StopCampaign1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Stop.StopCampaign1AsResult(new StopCampaign1Request { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40908,6 +57887,8 @@ catch (ApiException<StopCampaign1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StopCampaign1Error](src/AmazonConnect/Errors/StopCampaign1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, StopCampaign1Error&gt;&gt; StopCampaign1AsResult(StopCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -40960,6 +57941,34 @@ catch (ApiException<StopRecommenderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Stop.StopRecommenderAsResult(new StopRecommenderRequest
+{
+    DomainName = "some example string",
+    RecommenderName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -40978,6 +57987,8 @@ catch (ApiException<StopRecommenderError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StopRecommenderError](src/AmazonConnect/Errors/StopRecommenderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopRecommenderError&gt;&gt; StopRecommenderAsResult(StopRecommenderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41030,6 +58041,34 @@ catch (ApiException<StopUploadJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Stop.StopUploadJobAsResult(new StopUploadJobRequest
+{
+    DomainName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41048,6 +58087,8 @@ catch (ApiException<StopUploadJobError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StopUploadJobError](src/AmazonConnect/Errors/StopUploadJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StopUploadJobError&gt;&gt; StopUploadJobAsResult(StopUploadJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41103,6 +58144,33 @@ catch (ApiException<AssociateInstanceStorageConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StorageConfig.AssociateInstanceStorageConfigAsResult(new AssociateInstanceStorageConfigRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociateInstanceStorageConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41121,6 +58189,8 @@ catch (ApiException<AssociateInstanceStorageConfigError> ex)
 **OnSuccess**: <code>[AssociateInstanceStorageConfigResponse](src/AmazonConnect/Models/AssociateInstanceStorageConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateInstanceStorageConfigError](src/AmazonConnect/Errors/AssociateInstanceStorageConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociateInstanceStorageConfigResponse, AssociateInstanceStorageConfigError&gt;&gt; AssociateInstanceStorageConfigAsResult(AssociateInstanceStorageConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41174,6 +58244,35 @@ catch (ApiException<DescribeInstanceStorageConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StorageConfig.DescribeInstanceStorageConfigAsResult(new DescribeInstanceStorageConfigRequest
+{
+    InstanceId = "some example string",
+    AssociationId = "some example string",
+    ResourceType = ResourceTypeVariantZypxlp.ChatTranscripts,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeInstanceStorageConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41192,6 +58291,8 @@ catch (ApiException<DescribeInstanceStorageConfigError> ex)
 **OnSuccess**: <code>[DescribeInstanceStorageConfigResponse](src/AmazonConnect/Models/DescribeInstanceStorageConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeInstanceStorageConfigError](src/AmazonConnect/Errors/DescribeInstanceStorageConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeInstanceStorageConfigResponse, DescribeInstanceStorageConfigError&gt;&gt; DescribeInstanceStorageConfigAsResult(DescribeInstanceStorageConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41246,6 +58347,36 @@ catch (ApiException<DisassociateInstanceStorageConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StorageConfig.DisassociateInstanceStorageConfigAsResult(
+    new DisassociateInstanceStorageConfigRequest
+    {
+        InstanceId = "some example string",
+        AssociationId = "some example string",
+        ResourceType = ResourceTypeVariantZypxlp.ChatTranscripts,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41264,6 +58395,8 @@ catch (ApiException<DisassociateInstanceStorageConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateInstanceStorageConfigError](src/AmazonConnect/Errors/DisassociateInstanceStorageConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateInstanceStorageConfigError&gt;&gt; DisassociateInstanceStorageConfigAsResult(DisassociateInstanceStorageConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41316,6 +58449,34 @@ catch (ApiException<ListInstanceStorageConfigs2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StorageConfig.ListInstanceStorageConfigs2AsResult(new ListInstanceStorageConfigs2Request
+{
+    InstanceId = "some example string",
+    ResourceType = ResourceTypeVariantZypxlp.ChatTranscripts,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInstanceStorageConfigsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41334,6 +58495,8 @@ catch (ApiException<ListInstanceStorageConfigs2Error> ex)
 **OnSuccess**: <code>[ListInstanceStorageConfigsResponse](src/AmazonConnect/Models/ListInstanceStorageConfigsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListInstanceStorageConfigs2Error](src/AmazonConnect/Errors/ListInstanceStorageConfigs2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInstanceStorageConfigsResponse, ListInstanceStorageConfigs2Error&gt;&gt; ListInstanceStorageConfigs2AsResult(ListInstanceStorageConfigs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41387,6 +58550,35 @@ catch (ApiException<UpdateInstanceStorageConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.StorageConfig.UpdateInstanceStorageConfigAsResult(new UpdateInstanceStorageConfigRequest
+{
+    InstanceId = "some example string",
+    AssociationId = "some example string",
+    ResourceType = ResourceTypeVariantZypxlp.ChatTranscripts,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41405,6 +58597,8 @@ catch (ApiException<UpdateInstanceStorageConfigError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateInstanceStorageConfigError](src/AmazonConnect/Errors/UpdateInstanceStorageConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateInstanceStorageConfigError&gt;&gt; UpdateInstanceStorageConfigAsResult(UpdateInstanceStorageConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41461,6 +58655,34 @@ catch (ApiException<DeleteSegmentSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.DeleteSegmentSubscriptionAsResult(new DeleteSegmentSubscriptionRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteSegmentSubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41479,6 +58701,8 @@ catch (ApiException<DeleteSegmentSubscriptionError> ex)
 **OnSuccess**: <code>[DeleteSegmentSubscriptionResponse](src/AmazonConnect/Models/DeleteSegmentSubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteSegmentSubscriptionError](src/AmazonConnect/Errors/DeleteSegmentSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteSegmentSubscriptionResponse, DeleteSegmentSubscriptionError&gt;&gt; DeleteSegmentSubscriptionAsResult(DeleteSegmentSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41531,6 +58755,34 @@ catch (ApiException<GetSegmentSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.GetSegmentSubscriptionAsResult(new GetSegmentSubscriptionRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSegmentSubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41549,6 +58801,8 @@ catch (ApiException<GetSegmentSubscriptionError> ex)
 **OnSuccess**: <code>[GetSegmentSubscriptionResponse](src/AmazonConnect/Models/GetSegmentSubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetSegmentSubscriptionError](src/AmazonConnect/Errors/GetSegmentSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSegmentSubscriptionResponse, GetSegmentSubscriptionError&gt;&gt; GetSegmentSubscriptionAsResult(GetSegmentSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41601,6 +58855,34 @@ catch (ApiException<PutSegmentSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subscriptions.PutSegmentSubscriptionAsResult(new PutSegmentSubscriptionRequest
+{
+    DomainName = "some example string",
+    SegmentDefinitionName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutSegmentSubscriptionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41619,6 +58901,8 @@ catch (ApiException<PutSegmentSubscriptionError> ex)
 **OnSuccess**: <code>[PutSegmentSubscriptionResponse](src/AmazonConnect/Models/PutSegmentSubscriptionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutSegmentSubscriptionError](src/AmazonConnect/Errors/PutSegmentSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutSegmentSubscriptionResponse, PutSegmentSubscriptionError&gt;&gt; PutSegmentSubscriptionAsResult(PutSegmentSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41674,6 +58958,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceOperationRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41692,6 +59003,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonConnect/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonConnect/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41743,6 +59056,33 @@ catch (ApiException<ListTagsForResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResource1AsResult(new ListTagsForResource1Request
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ConnectCampaignsListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41761,6 +59101,8 @@ catch (ApiException<ListTagsForResource1Error> ex)
 **OnSuccess**: <code>[ConnectCampaignsListTagsForResourceResponse](src/AmazonConnect/Models/ConnectCampaignsListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResource1Error](src/AmazonConnect/Errors/ListTagsForResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ConnectCampaignsListTagsForResourceResponse, ListTagsForResource1Error&gt;&gt; ListTagsForResource1AsResult(ListTagsForResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41810,6 +59152,31 @@ catch (ApiException<ListTagsForResourceAmazonConnectServiceTagsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAmazonConnectServiceTagsApiAsResult(
+    new ListTagsForResourceAmazonConnectServiceTagsApiRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CasesListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41828,6 +59195,8 @@ catch (ApiException<ListTagsForResourceAmazonConnectServiceTagsApiError> ex)
 **OnSuccess**: <code>[CasesListTagsForResourceResponse](src/AmazonConnect/Models/CasesListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceAmazonConnectServiceTagsApiError](src/AmazonConnect/Errors/ListTagsForResourceAmazonConnectServiceTagsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CasesListTagsForResourceResponse, ListTagsForResourceAmazonConnectServiceTagsApiError&gt;&gt; ListTagsForResourceAmazonConnectServiceTagsApiAsResult(ListTagsForResourceAmazonConnectServiceTagsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41879,6 +59248,30 @@ catch (ApiException<ListTagsForResourceAmazonConnectServiceTagsApiPostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAmazonConnectServiceTagsApiPostAsResult(
+    new ListTagsForResourceAmazonConnectServiceTagsApiPostRequest
+    {
+        XAmzTarget = XAmzTargetAmazonConnectServiceTagsApi.VoiceIdListTagsForResource,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41897,6 +59290,8 @@ catch (ApiException<ListTagsForResourceAmazonConnectServiceTagsApiPostError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceAmazonConnectServiceTagsApiPostError](src/AmazonConnect/Errors/ListTagsForResourceAmazonConnectServiceTagsApiPostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceAmazonConnectServiceTagsApiPostError&gt;&gt; ListTagsForResourceAmazonConnectServiceTagsApiPostAsResult(ListTagsForResourceAmazonConnectServiceTagsApiPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -41945,6 +59340,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -41963,6 +59382,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonConnect/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42011,6 +59432,30 @@ catch (ApiException<TagResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResource1AsResult(new TagResource1Request { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42029,6 +59474,8 @@ catch (ApiException<TagResource1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[TagResource1Error](src/AmazonConnect/Errors/TagResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, TagResource1Error&gt;&gt; TagResource1AsResult(TagResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42078,6 +59525,31 @@ catch (ApiException<TagResourceAmazonConnectServiceTagsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAmazonConnectServiceTagsApiAsResult(
+    new TagResourceAmazonConnectServiceTagsApiRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42096,6 +59568,8 @@ catch (ApiException<TagResourceAmazonConnectServiceTagsApiError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[TagResourceAmazonConnectServiceTagsApiError](src/AmazonConnect/Errors/TagResourceAmazonConnectServiceTagsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, TagResourceAmazonConnectServiceTagsApiError&gt;&gt; TagResourceAmazonConnectServiceTagsApiAsResult(TagResourceAmazonConnectServiceTagsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42148,6 +59622,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42166,6 +59668,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonConnect/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42218,6 +59722,34 @@ catch (ApiException<UntagResource1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResource1AsResult(new UntagResource1Request
+{
+    Arn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConnectCampaignsValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConnectCampaignsValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42236,6 +59768,8 @@ catch (ApiException<UntagResource1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UntagResource1Error](src/AmazonConnect/Errors/UntagResource1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UntagResource1Error&gt;&gt; UntagResource1AsResult(UntagResource1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42289,6 +59823,35 @@ catch (ApiException<UntagResourceAmazonConnectServiceTagsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAmazonConnectServiceTagsApiAsResult(
+    new UntagResourceAmazonConnectServiceTagsApiRequest
+    {
+        Arn = "some example string",
+        TagKeys = ["some example string"],
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42307,6 +59870,8 @@ catch (ApiException<UntagResourceAmazonConnectServiceTagsApiError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UntagResourceAmazonConnectServiceTagsApiError](src/AmazonConnect/Errors/UntagResourceAmazonConnectServiceTagsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UntagResourceAmazonConnectServiceTagsApiError&gt;&gt; UntagResourceAmazonConnectServiceTagsApiAsResult(UntagResourceAmazonConnectServiceTagsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42362,6 +59927,33 @@ catch (ApiException<CreateTaskTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskApi.CreateTaskTemplateAsResult(new CreateTaskTemplateRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateTaskTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42380,6 +59972,8 @@ catch (ApiException<CreateTaskTemplateError> ex)
 **OnSuccess**: <code>[CreateTaskTemplateResponse](src/AmazonConnect/Models/CreateTaskTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateTaskTemplateError](src/AmazonConnect/Errors/CreateTaskTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateTaskTemplateResponse, CreateTaskTemplateError&gt;&gt; CreateTaskTemplateAsResult(CreateTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42432,6 +60026,34 @@ catch (ApiException<DeleteTaskTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskApi.DeleteTaskTemplateAsResult(new DeleteTaskTemplateRequest
+{
+    InstanceId = "some example string",
+    TaskTemplateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42450,6 +60072,8 @@ catch (ApiException<DeleteTaskTemplateError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteTaskTemplateError](src/AmazonConnect/Errors/DeleteTaskTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteTaskTemplateError&gt;&gt; DeleteTaskTemplateAsResult(DeleteTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42502,6 +60126,34 @@ catch (ApiException<GetTaskTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskApi.GetTaskTemplateAsResult(new GetTaskTemplateRequest
+{
+    InstanceId = "some example string",
+    TaskTemplateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTaskTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42520,6 +60172,8 @@ catch (ApiException<GetTaskTemplateError> ex)
 **OnSuccess**: <code>[GetTaskTemplateResponse](src/AmazonConnect/Models/GetTaskTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetTaskTemplateError](src/AmazonConnect/Errors/GetTaskTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTaskTemplateResponse, GetTaskTemplateError&gt;&gt; GetTaskTemplateAsResult(GetTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42571,6 +60225,33 @@ catch (ApiException<ListTaskTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskApi.ListTaskTemplatesAsResult(new ListTaskTemplatesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTaskTemplatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42589,6 +60270,8 @@ catch (ApiException<ListTaskTemplatesError> ex)
 **OnSuccess**: <code>[ListTaskTemplatesResponse](src/AmazonConnect/Models/ListTaskTemplatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTaskTemplatesError](src/AmazonConnect/Errors/ListTaskTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTaskTemplatesResponse, ListTaskTemplatesError&gt;&gt; ListTaskTemplatesAsResult(ListTaskTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42641,6 +60324,34 @@ catch (ApiException<UpdateTaskTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskApi.UpdateTaskTemplateAsResult(new UpdateTaskTemplateRequest
+{
+    TaskTemplateId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateTaskTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42659,6 +60370,8 @@ catch (ApiException<UpdateTaskTemplateError> ex)
 **OnSuccess**: <code>[UpdateTaskTemplateResponse](src/AmazonConnect/Models/UpdateTaskTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateTaskTemplateError](src/AmazonConnect/Errors/UpdateTaskTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateTaskTemplateResponse, UpdateTaskTemplateError&gt;&gt; UpdateTaskTemplateAsResult(UpdateTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42714,6 +60427,33 @@ catch (ApiException<CreateTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.CreateTemplateAsResult(new CreateTemplateRequest
+{
+    DomainId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42732,6 +60472,8 @@ catch (ApiException<CreateTemplateError> ex)
 **OnSuccess**: <code>[CreateTemplateResponse](src/AmazonConnect/Models/CreateTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateTemplateError](src/AmazonConnect/Errors/CreateTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateTemplateResponse, CreateTemplateError&gt;&gt; CreateTemplateAsResult(CreateTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42784,6 +60526,34 @@ catch (ApiException<DeleteTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.DeleteTemplateAsResult(new DeleteTemplateRequest
+{
+    DomainId = "some example string",
+    TemplateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42802,6 +60572,8 @@ catch (ApiException<DeleteTemplateError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteTemplateError](src/AmazonConnect/Errors/DeleteTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteTemplateError&gt;&gt; DeleteTemplateAsResult(DeleteTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42853,6 +60625,33 @@ catch (ApiException<GetProfileObjectTypeTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.GetProfileObjectTypeTemplateAsResult(new GetProfileObjectTypeTemplateRequest
+{
+    TemplateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetProfileObjectTypeTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42871,6 +60670,8 @@ catch (ApiException<GetProfileObjectTypeTemplateError> ex)
 **OnSuccess**: <code>[GetProfileObjectTypeTemplateResponse](src/AmazonConnect/Models/GetProfileObjectTypeTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetProfileObjectTypeTemplateError](src/AmazonConnect/Errors/GetProfileObjectTypeTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetProfileObjectTypeTemplateResponse, GetProfileObjectTypeTemplateError&gt;&gt; GetProfileObjectTypeTemplateAsResult(GetProfileObjectTypeTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42923,6 +60724,34 @@ catch (ApiException<GetTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.GetTemplateAsResult(new GetTemplateRequest
+{
+    DomainId = "some example string",
+    TemplateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetTemplateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -42941,6 +60770,8 @@ catch (ApiException<GetTemplateError> ex)
 **OnSuccess**: <code>[GetTemplateResponse](src/AmazonConnect/Models/GetTemplateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetTemplateError](src/AmazonConnect/Errors/GetTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetTemplateResponse, GetTemplateError&gt;&gt; GetTemplateAsResult(GetTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -42989,6 +60820,30 @@ catch (ApiException<ListProfileObjectTypeTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.ListProfileObjectTypeTemplatesAsResult(new ListProfileObjectTypeTemplatesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProfileObjectTypeTemplatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43007,6 +60862,8 @@ catch (ApiException<ListProfileObjectTypeTemplatesError> ex)
 **OnSuccess**: <code>[ListProfileObjectTypeTemplatesResponse](src/AmazonConnect/Models/ListProfileObjectTypeTemplatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListProfileObjectTypeTemplatesError](src/AmazonConnect/Errors/ListProfileObjectTypeTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProfileObjectTypeTemplatesResponse, ListProfileObjectTypeTemplatesError&gt;&gt; ListProfileObjectTypeTemplatesAsResult(ListProfileObjectTypeTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43059,6 +60916,34 @@ catch (ApiException<UpdateTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.UpdateTemplateAsResult(new UpdateTemplateRequest
+{
+    DomainId = "some example string",
+    TemplateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43077,6 +60962,8 @@ catch (ApiException<UpdateTemplateError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateTemplateError](src/AmazonConnect/Errors/UpdateTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateTemplateError&gt;&gt; UpdateTemplateAsResult(UpdateTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43132,6 +61019,33 @@ catch (ApiException<CreateTestCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TestCases.CreateTestCaseAsResult(new CreateTestCaseRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateTestCaseResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43150,6 +61064,8 @@ catch (ApiException<CreateTestCaseError> ex)
 **OnSuccess**: <code>[CreateTestCaseResponse](src/AmazonConnect/Models/CreateTestCaseResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateTestCaseError](src/AmazonConnect/Errors/CreateTestCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateTestCaseResponse, CreateTestCaseError&gt;&gt; CreateTestCaseAsResult(CreateTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43202,6 +61118,34 @@ catch (ApiException<DeleteTestCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TestCases.DeleteTestCaseAsResult(new DeleteTestCaseRequest
+{
+    InstanceId = "some example string",
+    TestCaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43220,6 +61164,8 @@ catch (ApiException<DeleteTestCaseError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteTestCaseError](src/AmazonConnect/Errors/DeleteTestCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteTestCaseError&gt;&gt; DeleteTestCaseAsResult(DeleteTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43272,6 +61218,34 @@ catch (ApiException<DescribeTestCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TestCases.DescribeTestCaseAsResult(new DescribeTestCaseRequest
+{
+    InstanceId = "some example string",
+    TestCaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeTestCaseResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43290,6 +61264,8 @@ catch (ApiException<DescribeTestCaseError> ex)
 **OnSuccess**: <code>[DescribeTestCaseResponse](src/AmazonConnect/Models/DescribeTestCaseResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeTestCaseError](src/AmazonConnect/Errors/DescribeTestCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeTestCaseResponse, DescribeTestCaseError&gt;&gt; DescribeTestCaseAsResult(DescribeTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43342,6 +61318,34 @@ catch (ApiException<UpdateTestCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TestCases.UpdateTestCaseAsResult(new UpdateTestCaseRequest
+{
+    InstanceId = "some example string",
+    TestCaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43360,6 +61364,8 @@ catch (ApiException<UpdateTestCaseError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateTestCaseError](src/AmazonConnect/Errors/UpdateTestCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateTestCaseError&gt;&gt; UpdateTestCaseAsResult(UpdateTestCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43413,6 +61419,31 @@ catch (ApiException<CreateTrafficDistributionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrafficDistributionGroupApi.CreateTrafficDistributionGroupAsResult(
+    new CreateTrafficDistributionGroupRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateTrafficDistributionGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43431,6 +61462,8 @@ catch (ApiException<CreateTrafficDistributionGroupError> ex)
 **OnSuccess**: <code>[CreateTrafficDistributionGroupResponse](src/AmazonConnect/Models/CreateTrafficDistributionGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateTrafficDistributionGroupError](src/AmazonConnect/Errors/CreateTrafficDistributionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateTrafficDistributionGroupResponse, CreateTrafficDistributionGroupError&gt;&gt; CreateTrafficDistributionGroupAsResult(CreateTrafficDistributionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43480,6 +61513,31 @@ catch (ApiException<DeleteTrafficDistributionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrafficDistributionGroupApi.DeleteTrafficDistributionGroupAsResult(
+    new DeleteTrafficDistributionGroupRequest { TrafficDistributionGroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43498,6 +61556,8 @@ catch (ApiException<DeleteTrafficDistributionGroupError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteTrafficDistributionGroupError](src/AmazonConnect/Errors/DeleteTrafficDistributionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteTrafficDistributionGroupError&gt;&gt; DeleteTrafficDistributionGroupAsResult(DeleteTrafficDistributionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43547,6 +61607,31 @@ catch (ApiException<DescribeTrafficDistributionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrafficDistributionGroupApi.DescribeTrafficDistributionGroupAsResult(
+    new DescribeTrafficDistributionGroupRequest { TrafficDistributionGroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeTrafficDistributionGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43565,6 +61650,8 @@ catch (ApiException<DescribeTrafficDistributionGroupError> ex)
 **OnSuccess**: <code>[DescribeTrafficDistributionGroupResponse](src/AmazonConnect/Models/DescribeTrafficDistributionGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeTrafficDistributionGroupError](src/AmazonConnect/Errors/DescribeTrafficDistributionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeTrafficDistributionGroupResponse, DescribeTrafficDistributionGroupError&gt;&gt; DescribeTrafficDistributionGroupAsResult(DescribeTrafficDistributionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43614,6 +61701,31 @@ catch (ApiException<ListTrafficDistributionGroups2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TrafficDistributionGroupApi.ListTrafficDistributionGroups2AsResult(
+    new ListTrafficDistributionGroups2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTrafficDistributionGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43632,6 +61744,8 @@ catch (ApiException<ListTrafficDistributionGroups2Error> ex)
 **OnSuccess**: <code>[ListTrafficDistributionGroupsResponse](src/AmazonConnect/Models/ListTrafficDistributionGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTrafficDistributionGroups2Error](src/AmazonConnect/Errors/ListTrafficDistributionGroups2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTrafficDistributionGroupsResponse, ListTrafficDistributionGroups2Error&gt;&gt; ListTrafficDistributionGroups2AsResult(ListTrafficDistributionGroups2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43687,6 +61801,33 @@ catch (ApiException<CreateUploadJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UploadJobs.CreateUploadJobAsResult(new CreateUploadJobRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateUploadJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43705,6 +61846,8 @@ catch (ApiException<CreateUploadJobError> ex)
 **OnSuccess**: <code>[CreateUploadJobResponse](src/AmazonConnect/Models/CreateUploadJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateUploadJobError](src/AmazonConnect/Errors/CreateUploadJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateUploadJobResponse, CreateUploadJobError&gt;&gt; CreateUploadJobAsResult(CreateUploadJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43757,6 +61900,34 @@ catch (ApiException<GetUploadJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UploadJobs.GetUploadJobAsResult(new GetUploadJobRequest
+{
+    DomainName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetUploadJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43775,6 +61946,8 @@ catch (ApiException<GetUploadJobError> ex)
 **OnSuccess**: <code>[GetUploadJobResponse](src/AmazonConnect/Models/GetUploadJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetUploadJobError](src/AmazonConnect/Errors/GetUploadJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetUploadJobResponse, GetUploadJobError&gt;&gt; GetUploadJobAsResult(GetUploadJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43826,6 +61999,33 @@ catch (ApiException<ListUploadJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UploadJobs.ListUploadJobsAsResult(new ListUploadJobsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListUploadJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43844,6 +62044,8 @@ catch (ApiException<ListUploadJobsError> ex)
 **OnSuccess**: <code>[ListUploadJobsResponse](src/AmazonConnect/Models/ListUploadJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListUploadJobsError](src/AmazonConnect/Errors/ListUploadJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListUploadJobsResponse, ListUploadJobsError&gt;&gt; ListUploadJobsAsResult(ListUploadJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43896,6 +62098,34 @@ catch (ApiException<StartUploadJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UploadJobs.StartUploadJobAsResult(new StartUploadJobRequest
+{
+    DomainName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43914,6 +62144,8 @@ catch (ApiException<StartUploadJobError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[StartUploadJobError](src/AmazonConnect/Errors/StartUploadJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, StartUploadJobError&gt;&gt; StartUploadJobAsResult(StartUploadJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -43970,6 +62202,34 @@ catch (ApiException<CreateUseCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UseCases.CreateUseCaseAsResult(new CreateUseCaseRequest
+{
+    InstanceId = "some example string",
+    IntegrationAssociationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateUseCaseResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -43988,6 +62248,8 @@ catch (ApiException<CreateUseCaseError> ex)
 **OnSuccess**: <code>[CreateUseCaseResponse](src/AmazonConnect/Models/CreateUseCaseResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateUseCaseError](src/AmazonConnect/Errors/CreateUseCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateUseCaseResponse, CreateUseCaseError&gt;&gt; CreateUseCaseAsResult(CreateUseCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44041,6 +62303,35 @@ catch (ApiException<DeleteUseCaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UseCases.DeleteUseCaseAsResult(new DeleteUseCaseRequest
+{
+    InstanceId = "some example string",
+    IntegrationAssociationId = "some example string",
+    UseCaseId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44059,6 +62350,8 @@ catch (ApiException<DeleteUseCaseError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteUseCaseError](src/AmazonConnect/Errors/DeleteUseCaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteUseCaseError&gt;&gt; DeleteUseCaseAsResult(DeleteUseCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44111,6 +62404,34 @@ catch (ApiException<ListUseCasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UseCases.ListUseCasesAsResult(new ListUseCasesRequest
+{
+    InstanceId = "some example string",
+    IntegrationAssociationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListUseCasesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44129,6 +62450,8 @@ catch (ApiException<ListUseCasesError> ex)
 **OnSuccess**: <code>[ListUseCasesResponse](src/AmazonConnect/Models/ListUseCasesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListUseCasesError](src/AmazonConnect/Errors/ListUseCasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListUseCasesResponse, ListUseCasesError&gt;&gt; ListUseCasesAsResult(ListUseCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44184,6 +62507,33 @@ catch (ApiException<CreateUserHierarchyGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserHierarchyGroups.CreateUserHierarchyGroupAsResult(new CreateUserHierarchyGroupRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateUserHierarchyGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44202,6 +62552,8 @@ catch (ApiException<CreateUserHierarchyGroupError> ex)
 **OnSuccess**: <code>[CreateUserHierarchyGroupResponse](src/AmazonConnect/Models/CreateUserHierarchyGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateUserHierarchyGroupError](src/AmazonConnect/Errors/CreateUserHierarchyGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateUserHierarchyGroupResponse, CreateUserHierarchyGroupError&gt;&gt; CreateUserHierarchyGroupAsResult(CreateUserHierarchyGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44254,6 +62606,34 @@ catch (ApiException<DeleteUserHierarchyGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserHierarchyGroups.DeleteUserHierarchyGroupAsResult(new DeleteUserHierarchyGroupRequest
+{
+    HierarchyGroupId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44272,6 +62652,8 @@ catch (ApiException<DeleteUserHierarchyGroupError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteUserHierarchyGroupError](src/AmazonConnect/Errors/DeleteUserHierarchyGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteUserHierarchyGroupError&gt;&gt; DeleteUserHierarchyGroupAsResult(DeleteUserHierarchyGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44324,6 +62706,34 @@ catch (ApiException<DescribeUserHierarchyGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.UserHierarchyGroups.DescribeUserHierarchyGroupAsResult(new DescribeUserHierarchyGroupRequest
+{
+    HierarchyGroupId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeUserHierarchyGroupResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44342,6 +62752,8 @@ catch (ApiException<DescribeUserHierarchyGroupError> ex)
 **OnSuccess**: <code>[DescribeUserHierarchyGroupResponse](src/AmazonConnect/Models/DescribeUserHierarchyGroupResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeUserHierarchyGroupError](src/AmazonConnect/Errors/DescribeUserHierarchyGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeUserHierarchyGroupResponse, DescribeUserHierarchyGroupError&gt;&gt; DescribeUserHierarchyGroupAsResult(DescribeUserHierarchyGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44395,6 +62807,31 @@ catch (ApiException<AssociateTrafficDistributionGroupUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.AssociateTrafficDistributionGroupUserAsResult(
+    new AssociateTrafficDistributionGroupUserRequest { TrafficDistributionGroupId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44413,6 +62850,8 @@ catch (ApiException<AssociateTrafficDistributionGroupUserError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateTrafficDistributionGroupUserError](src/AmazonConnect/Errors/AssociateTrafficDistributionGroupUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateTrafficDistributionGroupUserError&gt;&gt; AssociateTrafficDistributionGroupUserAsResult(AssociateTrafficDistributionGroupUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44461,6 +62900,30 @@ catch (ApiException<CreateUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.CreateUserAsResult(new CreateUserRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateUserResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44479,6 +62942,8 @@ catch (ApiException<CreateUserError> ex)
 **OnSuccess**: <code>[CreateUserResponse](src/AmazonConnect/Models/CreateUserResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateUserError](src/AmazonConnect/Errors/CreateUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateUserResponse, CreateUserError&gt;&gt; CreateUserAsResult(CreateUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44531,6 +62996,34 @@ catch (ApiException<DeleteUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.DeleteUserAsResult(new DeleteUserRequest
+{
+    InstanceId = "some example string",
+    UserId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44549,6 +63042,8 @@ catch (ApiException<DeleteUserError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteUserError](src/AmazonConnect/Errors/DeleteUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteUserError&gt;&gt; DeleteUserAsResult(DeleteUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44601,6 +63096,34 @@ catch (ApiException<DescribeUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.DescribeUserAsResult(new DescribeUserRequest
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeUserResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44619,6 +63142,8 @@ catch (ApiException<DescribeUserError> ex)
 **OnSuccess**: <code>[DescribeUserResponse](src/AmazonConnect/Models/DescribeUserResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeUserError](src/AmazonConnect/Errors/DescribeUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeUserResponse, DescribeUserError&gt;&gt; DescribeUserAsResult(DescribeUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44673,6 +63198,36 @@ catch (ApiException<DisassociateTrafficDistributionGroupUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.DisassociateTrafficDistributionGroupUserAsResult(
+    new DisassociateTrafficDistributionGroupUserRequest
+    {
+        TrafficDistributionGroupId = "some example string",
+        UserId = "some example string",
+        InstanceId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44691,6 +63246,8 @@ catch (ApiException<DisassociateTrafficDistributionGroupUserError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateTrafficDistributionGroupUserError](src/AmazonConnect/Errors/DisassociateTrafficDistributionGroupUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateTrafficDistributionGroupUserError&gt;&gt; DisassociateTrafficDistributionGroupUserAsResult(DisassociateTrafficDistributionGroupUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44742,6 +63299,33 @@ catch (ApiException<GetFederationToken2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.GetFederationToken2AsResult(new GetFederationToken2Request
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFederationTokenResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44760,6 +63344,8 @@ catch (ApiException<GetFederationToken2Error> ex)
 **OnSuccess**: <code>[GetFederationTokenResponse](src/AmazonConnect/Models/GetFederationTokenResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetFederationToken2Error](src/AmazonConnect/Errors/GetFederationToken2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFederationTokenResponse, GetFederationToken2Error&gt;&gt; GetFederationToken2AsResult(GetFederationToken2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44811,6 +63397,33 @@ catch (ApiException<ListTrafficDistributionGroupUsersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.ListTrafficDistributionGroupUsersAsResult(new ListTrafficDistributionGroupUsersRequest
+{
+    TrafficDistributionGroupId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTrafficDistributionGroupUsersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44829,6 +63442,8 @@ catch (ApiException<ListTrafficDistributionGroupUsersError> ex)
 **OnSuccess**: <code>[ListTrafficDistributionGroupUsersResponse](src/AmazonConnect/Models/ListTrafficDistributionGroupUsersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListTrafficDistributionGroupUsersError](src/AmazonConnect/Errors/ListTrafficDistributionGroupUsersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTrafficDistributionGroupUsersResponse, ListTrafficDistributionGroupUsersError&gt;&gt; ListTrafficDistributionGroupUsersAsResult(ListTrafficDistributionGroupUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44877,6 +63492,30 @@ catch (ApiException<ListUsers2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.ListUsers2AsResult(new ListUsers2Request { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListUsersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44895,6 +63534,8 @@ catch (ApiException<ListUsers2Error> ex)
 **OnSuccess**: <code>[ListUsersResponse](src/AmazonConnect/Models/ListUsersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListUsers2Error](src/AmazonConnect/Errors/ListUsers2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListUsersResponse, ListUsers2Error&gt;&gt; ListUsers2AsResult(ListUsers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -44947,6 +63588,34 @@ catch (ApiException<PutUserStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.PutUserStatusAsResult(new PutUserStatusRequest
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -44965,6 +63634,8 @@ catch (ApiException<PutUserStatusError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[PutUserStatusError](src/AmazonConnect/Errors/PutUserStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, PutUserStatusError&gt;&gt; PutUserStatusAsResult(PutUserStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45017,6 +63688,34 @@ catch (ApiException<UpdateUserIdentityInfoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.UpdateUserIdentityInfoAsResult(new UpdateUserIdentityInfoRequest
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45035,6 +63734,8 @@ catch (ApiException<UpdateUserIdentityInfoError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserIdentityInfoError](src/AmazonConnect/Errors/UpdateUserIdentityInfoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserIdentityInfoError&gt;&gt; UpdateUserIdentityInfoAsResult(UpdateUserIdentityInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45087,6 +63788,34 @@ catch (ApiException<UpdateUserRoutingProfile2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Users.UpdateUserRoutingProfile2AsResult(new UpdateUserRoutingProfile2Request
+{
+    UserId = "some example string",
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45105,6 +63834,8 @@ catch (ApiException<UpdateUserRoutingProfile2Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateUserRoutingProfile2Error](src/AmazonConnect/Errors/UpdateUserRoutingProfile2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateUserRoutingProfile2Error&gt;&gt; UpdateUserRoutingProfile2AsResult(UpdateUserRoutingProfile2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45161,6 +63892,34 @@ catch (ApiException<BatchCreateDataTableValueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.BatchCreateDataTableValueAsResult(new BatchCreateDataTableValueRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchCreateDataTableValueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45179,6 +63938,8 @@ catch (ApiException<BatchCreateDataTableValueError> ex)
 **OnSuccess**: <code>[BatchCreateDataTableValueResponse](src/AmazonConnect/Models/BatchCreateDataTableValueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchCreateDataTableValueError](src/AmazonConnect/Errors/BatchCreateDataTableValueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchCreateDataTableValueResponse, BatchCreateDataTableValueError&gt;&gt; BatchCreateDataTableValueAsResult(BatchCreateDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45231,6 +63992,34 @@ catch (ApiException<BatchDeleteDataTableValueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.BatchDeleteDataTableValueAsResult(new BatchDeleteDataTableValueRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDeleteDataTableValueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45249,6 +64038,8 @@ catch (ApiException<BatchDeleteDataTableValueError> ex)
 **OnSuccess**: <code>[BatchDeleteDataTableValueResponse](src/AmazonConnect/Models/BatchDeleteDataTableValueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchDeleteDataTableValueError](src/AmazonConnect/Errors/BatchDeleteDataTableValueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDeleteDataTableValueResponse, BatchDeleteDataTableValueError&gt;&gt; BatchDeleteDataTableValueAsResult(BatchDeleteDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45301,6 +64092,34 @@ catch (ApiException<BatchDescribeDataTableValueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.BatchDescribeDataTableValueAsResult(new BatchDescribeDataTableValueRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDescribeDataTableValueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45319,6 +64138,8 @@ catch (ApiException<BatchDescribeDataTableValueError> ex)
 **OnSuccess**: <code>[BatchDescribeDataTableValueResponse](src/AmazonConnect/Models/BatchDescribeDataTableValueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchDescribeDataTableValueError](src/AmazonConnect/Errors/BatchDescribeDataTableValueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDescribeDataTableValueResponse, BatchDescribeDataTableValueError&gt;&gt; BatchDescribeDataTableValueAsResult(BatchDescribeDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45371,6 +64192,34 @@ catch (ApiException<BatchUpdateDataTableValueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.BatchUpdateDataTableValueAsResult(new BatchUpdateDataTableValueRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchUpdateDataTableValueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45389,6 +64238,8 @@ catch (ApiException<BatchUpdateDataTableValueError> ex)
 **OnSuccess**: <code>[BatchUpdateDataTableValueResponse](src/AmazonConnect/Models/BatchUpdateDataTableValueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[BatchUpdateDataTableValueError](src/AmazonConnect/Errors/BatchUpdateDataTableValueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchUpdateDataTableValueResponse, BatchUpdateDataTableValueError&gt;&gt; BatchUpdateDataTableValueAsResult(BatchUpdateDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45441,6 +64292,34 @@ catch (ApiException<EvaluateDataTableValuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.EvaluateDataTableValuesAsResult(new EvaluateDataTableValuesRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EvaluateDataTableValuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45459,6 +64338,8 @@ catch (ApiException<EvaluateDataTableValuesError> ex)
 **OnSuccess**: <code>[EvaluateDataTableValuesResponse](src/AmazonConnect/Models/EvaluateDataTableValuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[EvaluateDataTableValuesError](src/AmazonConnect/Errors/EvaluateDataTableValuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EvaluateDataTableValuesResponse, EvaluateDataTableValuesError&gt;&gt; EvaluateDataTableValuesAsResult(EvaluateDataTableValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45511,6 +64392,34 @@ catch (ApiException<ListDataTablePrimaryValuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.ListDataTablePrimaryValuesAsResult(new ListDataTablePrimaryValuesRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataTablePrimaryValuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45529,6 +64438,8 @@ catch (ApiException<ListDataTablePrimaryValuesError> ex)
 **OnSuccess**: <code>[ListDataTablePrimaryValuesResponse](src/AmazonConnect/Models/ListDataTablePrimaryValuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDataTablePrimaryValuesError](src/AmazonConnect/Errors/ListDataTablePrimaryValuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataTablePrimaryValuesResponse, ListDataTablePrimaryValuesError&gt;&gt; ListDataTablePrimaryValuesAsResult(ListDataTablePrimaryValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45581,6 +64492,34 @@ catch (ApiException<ListDataTableValuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.ListDataTableValuesAsResult(new ListDataTableValuesRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataTableValuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45599,6 +64538,8 @@ catch (ApiException<ListDataTableValuesError> ex)
 **OnSuccess**: <code>[ListDataTableValuesResponse](src/AmazonConnect/Models/ListDataTableValuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListDataTableValuesError](src/AmazonConnect/Errors/ListDataTableValuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataTableValuesResponse, ListDataTableValuesError&gt;&gt; ListDataTableValuesAsResult(ListDataTableValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45652,6 +64593,35 @@ catch (ApiException<ListObjectTypeAttributeValuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.ListObjectTypeAttributeValuesAsResult(new ListObjectTypeAttributeValuesRequest
+{
+    DomainName = "some example string",
+    ObjectTypeName = "some example string",
+    AttributeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListObjectTypeAttributeValuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45670,6 +64640,8 @@ catch (ApiException<ListObjectTypeAttributeValuesError> ex)
 **OnSuccess**: <code>[ListObjectTypeAttributeValuesResponse](src/AmazonConnect/Models/ListObjectTypeAttributeValuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListObjectTypeAttributeValuesError](src/AmazonConnect/Errors/ListObjectTypeAttributeValuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListObjectTypeAttributeValuesResponse, ListObjectTypeAttributeValuesError&gt;&gt; ListObjectTypeAttributeValuesAsResult(ListObjectTypeAttributeValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45722,6 +64694,34 @@ catch (ApiException<ListProfileAttributeValuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.ListProfileAttributeValuesAsResult(new ListProfileAttributeValuesRequest
+{
+    DomainName = "some example string",
+    AttributeName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProfileAttributeValuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45740,6 +64740,8 @@ catch (ApiException<ListProfileAttributeValuesError> ex)
 **OnSuccess**: <code>[ProfileAttributeValuesResponse](src/AmazonConnect/Models/ProfileAttributeValuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListProfileAttributeValuesError](src/AmazonConnect/Errors/ListProfileAttributeValuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProfileAttributeValuesResponse, ListProfileAttributeValuesError&gt;&gt; ListProfileAttributeValuesAsResult(ListProfileAttributeValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45792,6 +64794,34 @@ catch (ApiException<UpdateDataTablePrimaryValuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Values.UpdateDataTablePrimaryValuesAsResult(new UpdateDataTablePrimaryValuesRequest
+{
+    InstanceId = "some example string",
+    DataTableId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDataTablePrimaryValuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45810,6 +64840,8 @@ catch (ApiException<UpdateDataTablePrimaryValuesError> ex)
 **OnSuccess**: <code>[UpdateDataTablePrimaryValuesResponse](src/AmazonConnect/Models/UpdateDataTablePrimaryValuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDataTablePrimaryValuesError](src/AmazonConnect/Errors/UpdateDataTablePrimaryValuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDataTablePrimaryValuesResponse, UpdateDataTablePrimaryValuesError&gt;&gt; UpdateDataTablePrimaryValuesAsResult(UpdateDataTablePrimaryValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45866,6 +64898,34 @@ catch (ApiException<CreateContactFlowModuleVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.CreateContactFlowModuleVersionAsResult(new CreateContactFlowModuleVersionRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateContactFlowModuleVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45884,6 +64944,8 @@ catch (ApiException<CreateContactFlowModuleVersionError> ex)
 **OnSuccess**: <code>[CreateContactFlowModuleVersionResponse](src/AmazonConnect/Models/CreateContactFlowModuleVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateContactFlowModuleVersionError](src/AmazonConnect/Errors/CreateContactFlowModuleVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateContactFlowModuleVersionResponse, CreateContactFlowModuleVersionError&gt;&gt; CreateContactFlowModuleVersionAsResult(CreateContactFlowModuleVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -45936,6 +64998,34 @@ catch (ApiException<CreateContactFlowVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.CreateContactFlowVersionAsResult(new CreateContactFlowVersionRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateContactFlowVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -45954,6 +65044,8 @@ catch (ApiException<CreateContactFlowVersionError> ex)
 **OnSuccess**: <code>[CreateContactFlowVersionResponse](src/AmazonConnect/Models/CreateContactFlowVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateContactFlowVersionError](src/AmazonConnect/Errors/CreateContactFlowVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateContactFlowVersionResponse, CreateContactFlowVersionError&gt;&gt; CreateContactFlowVersionAsResult(CreateContactFlowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46006,6 +65098,34 @@ catch (ApiException<CreateViewVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.CreateViewVersionAsResult(new CreateViewVersionRequest
+{
+    InstanceId = "some example string",
+    ViewId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateViewVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46024,6 +65144,8 @@ catch (ApiException<CreateViewVersionError> ex)
 **OnSuccess**: <code>[CreateViewVersionResponse](src/AmazonConnect/Models/CreateViewVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateViewVersionError](src/AmazonConnect/Errors/CreateViewVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateViewVersionResponse, CreateViewVersionError&gt;&gt; CreateViewVersionAsResult(CreateViewVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46077,6 +65199,35 @@ catch (ApiException<DeleteContactFlowModuleVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.DeleteContactFlowModuleVersionAsResult(new DeleteContactFlowModuleVersionRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+    ContactFlowModuleVersion = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46095,6 +65246,8 @@ catch (ApiException<DeleteContactFlowModuleVersionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteContactFlowModuleVersionError](src/AmazonConnect/Errors/DeleteContactFlowModuleVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteContactFlowModuleVersionError&gt;&gt; DeleteContactFlowModuleVersionAsResult(DeleteContactFlowModuleVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46148,6 +65301,35 @@ catch (ApiException<DeleteContactFlowVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.DeleteContactFlowVersionAsResult(new DeleteContactFlowVersionRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+    ContactFlowVersion = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46166,6 +65348,8 @@ catch (ApiException<DeleteContactFlowVersionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteContactFlowVersionError](src/AmazonConnect/Errors/DeleteContactFlowVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteContactFlowVersionError&gt;&gt; DeleteContactFlowVersionAsResult(DeleteContactFlowVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46219,6 +65403,35 @@ catch (ApiException<DeleteViewVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.DeleteViewVersionAsResult(new DeleteViewVersionRequest
+{
+    InstanceId = "some example string",
+    ViewId = "some example string",
+    ViewVersion = 1,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46237,6 +65450,8 @@ catch (ApiException<DeleteViewVersionError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteViewVersionError](src/AmazonConnect/Errors/DeleteViewVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteViewVersionError&gt;&gt; DeleteViewVersionAsResult(DeleteViewVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46289,6 +65504,34 @@ catch (ApiException<ListContactFlowModuleVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.ListContactFlowModuleVersionsAsResult(new ListContactFlowModuleVersionsRequest
+{
+    InstanceId = "some example string",
+    ContactFlowModuleId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListContactFlowModuleVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46307,6 +65550,8 @@ catch (ApiException<ListContactFlowModuleVersionsError> ex)
 **OnSuccess**: <code>[ListContactFlowModuleVersionsResponse](src/AmazonConnect/Models/ListContactFlowModuleVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListContactFlowModuleVersionsError](src/AmazonConnect/Errors/ListContactFlowModuleVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListContactFlowModuleVersionsResponse, ListContactFlowModuleVersionsError&gt;&gt; ListContactFlowModuleVersionsAsResult(ListContactFlowModuleVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46359,6 +65604,34 @@ catch (ApiException<ListContactFlowVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.ListContactFlowVersionsAsResult(new ListContactFlowVersionsRequest
+{
+    InstanceId = "some example string",
+    ContactFlowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListContactFlowVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46377,6 +65650,8 @@ catch (ApiException<ListContactFlowVersionsError> ex)
 **OnSuccess**: <code>[ListContactFlowVersionsResponse](src/AmazonConnect/Models/ListContactFlowVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListContactFlowVersionsError](src/AmazonConnect/Errors/ListContactFlowVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListContactFlowVersionsResponse, ListContactFlowVersionsError&gt;&gt; ListContactFlowVersionsAsResult(ListContactFlowVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46429,6 +65704,34 @@ catch (ApiException<ListEvaluationFormVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.ListEvaluationFormVersionsAsResult(new ListEvaluationFormVersionsRequest
+{
+    InstanceId = "some example string",
+    EvaluationFormId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEvaluationFormVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46447,6 +65750,8 @@ catch (ApiException<ListEvaluationFormVersionsError> ex)
 **OnSuccess**: <code>[ListEvaluationFormVersionsResponse](src/AmazonConnect/Models/ListEvaluationFormVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListEvaluationFormVersionsError](src/AmazonConnect/Errors/ListEvaluationFormVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEvaluationFormVersionsResponse, ListEvaluationFormVersionsError&gt;&gt; ListEvaluationFormVersionsAsResult(ListEvaluationFormVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46499,6 +65804,34 @@ catch (ApiException<ListViewVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.VersionApi.ListViewVersionsAsResult(new ListViewVersionsRequest
+{
+    InstanceId = "some example string",
+    ViewId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListViewVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46517,6 +65850,8 @@ catch (ApiException<ListViewVersionsError> ex)
 **OnSuccess**: <code>[ListViewVersionsResponse](src/AmazonConnect/Models/ListViewVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListViewVersionsError](src/AmazonConnect/Errors/ListViewVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListViewVersionsResponse, ListViewVersionsError&gt;&gt; ListViewVersionsAsResult(ListViewVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46569,6 +65904,30 @@ catch (ApiException<CreateViewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.CreateViewAsResult(new CreateViewRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateViewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46587,6 +65946,8 @@ catch (ApiException<CreateViewError> ex)
 **OnSuccess**: <code>[CreateViewResponse](src/AmazonConnect/Models/CreateViewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateViewError](src/AmazonConnect/Errors/CreateViewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateViewResponse, CreateViewError&gt;&gt; CreateViewAsResult(CreateViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46639,6 +66000,34 @@ catch (ApiException<DeleteViewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.DeleteViewAsResult(new DeleteViewRequest
+{
+    InstanceId = "some example string",
+    ViewId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46657,6 +66046,8 @@ catch (ApiException<DeleteViewError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteViewError](src/AmazonConnect/Errors/DeleteViewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteViewError&gt;&gt; DeleteViewAsResult(DeleteViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46709,6 +66100,34 @@ catch (ApiException<DescribeView2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.DescribeView2AsResult(new DescribeView2Request
+{
+    InstanceId = "some example string",
+    ViewId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeViewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46727,6 +66146,8 @@ catch (ApiException<DescribeView2Error> ex)
 **OnSuccess**: <code>[DescribeViewResponse](src/AmazonConnect/Models/DescribeViewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeView2Error](src/AmazonConnect/Errors/DescribeView2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeViewResponse, DescribeView2Error&gt;&gt; DescribeView2AsResult(DescribeView2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46775,6 +66196,30 @@ catch (ApiException<ListViewsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.ListViewsAsResult(new ListViewsRequest { InstanceId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListViewsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46793,6 +66238,8 @@ catch (ApiException<ListViewsError> ex)
 **OnSuccess**: <code>[ListViewsResponse](src/AmazonConnect/Models/ListViewsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListViewsError](src/AmazonConnect/Errors/ListViewsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListViewsResponse, ListViewsError&gt;&gt; ListViewsAsResult(ListViewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46845,6 +66292,34 @@ catch (ApiException<UpdateViewContentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Views.UpdateViewContentAsResult(new UpdateViewContentRequest
+{
+    InstanceId = "some example string",
+    ViewId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateViewContentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46863,6 +66338,8 @@ catch (ApiException<UpdateViewContentError> ex)
 **OnSuccess**: <code>[UpdateViewContentResponse](src/AmazonConnect/Models/UpdateViewContentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateViewContentError](src/AmazonConnect/Errors/UpdateViewContentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateViewContentResponse, UpdateViewContentError&gt;&gt; UpdateViewContentAsResult(UpdateViewContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46917,6 +66394,29 @@ catch (ApiException<CreateWatchlistError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WatchlistApi.CreateWatchlistAsResult(new CreateWatchlistOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonConnectServiceWatchlistApi.VoiceIdCreateWatchlist,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -46935,6 +66435,8 @@ catch (ApiException<CreateWatchlistError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateWatchlistError](src/AmazonConnect/Errors/CreateWatchlistError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateWatchlistError&gt;&gt; CreateWatchlistAsResult(CreateWatchlistOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -46985,6 +66487,29 @@ catch (ApiException<DeleteWatchlistError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WatchlistApi.DeleteWatchlistAsResult(new DeleteWatchlistOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteWatchlist.VoiceIdDeleteWatchlist,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47003,6 +66528,8 @@ catch (ApiException<DeleteWatchlistError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteWatchlistError](src/AmazonConnect/Errors/DeleteWatchlistError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteWatchlistError&gt;&gt; DeleteWatchlistAsResult(DeleteWatchlistOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47053,6 +66580,29 @@ catch (ApiException<DescribeWatchlistError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WatchlistApi.DescribeWatchlistAsResult(new DescribeWatchlistOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeWatchlist.VoiceIdDescribeWatchlist,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47071,6 +66621,8 @@ catch (ApiException<DescribeWatchlistError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeWatchlistError](src/AmazonConnect/Errors/DescribeWatchlistError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeWatchlistError&gt;&gt; DescribeWatchlistAsResult(DescribeWatchlistOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47121,6 +66673,29 @@ catch (ApiException<ListWatchlistsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WatchlistApi.ListWatchlistsAsResult(new ListWatchlistsOperationRequest
+{
+    XAmzTarget = XAmzTargetListWatchlists.VoiceIdListWatchlists,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47139,6 +66714,8 @@ catch (ApiException<ListWatchlistsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListWatchlistsError](src/AmazonConnect/Errors/ListWatchlistsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListWatchlistsError&gt;&gt; ListWatchlistsAsResult(ListWatchlistsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47189,6 +66766,29 @@ catch (ApiException<UpdateWatchlistError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WatchlistApi.UpdateWatchlistAsResult(new UpdateWatchlistOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateWatchlist.VoiceIdUpdateWatchlist,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47207,6 +66807,8 @@ catch (ApiException<UpdateWatchlistError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateWatchlistError](src/AmazonConnect/Errors/UpdateWatchlistError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateWatchlistError&gt;&gt; UpdateWatchlistAsResult(UpdateWatchlistOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47262,6 +66864,33 @@ catch (ApiException<CreateIntegrationWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workflows.CreateIntegrationWorkflowAsResult(new CreateIntegrationWorkflowRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateIntegrationWorkflowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47280,6 +66909,8 @@ catch (ApiException<CreateIntegrationWorkflowError> ex)
 **OnSuccess**: <code>[CreateIntegrationWorkflowResponse](src/AmazonConnect/Models/CreateIntegrationWorkflowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateIntegrationWorkflowError](src/AmazonConnect/Errors/CreateIntegrationWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateIntegrationWorkflowResponse, CreateIntegrationWorkflowError&gt;&gt; CreateIntegrationWorkflowAsResult(CreateIntegrationWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47332,6 +66963,34 @@ catch (ApiException<DeleteWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workflows.DeleteWorkflowAsResult(new DeleteWorkflowRequest
+{
+    DomainName = "some example string",
+    WorkflowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47350,6 +67009,8 @@ catch (ApiException<DeleteWorkflowError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkflowError](src/AmazonConnect/Errors/DeleteWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteWorkflowError&gt;&gt; DeleteWorkflowAsResult(DeleteWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47402,6 +67063,34 @@ catch (ApiException<GetWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workflows.GetWorkflowAsResult(new GetWorkflowRequest
+{
+    DomainName = "some example string",
+    WorkflowId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetWorkflowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47420,6 +67109,8 @@ catch (ApiException<GetWorkflowError> ex)
 **OnSuccess**: <code>[GetWorkflowResponse](src/AmazonConnect/Models/GetWorkflowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[GetWorkflowError](src/AmazonConnect/Errors/GetWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetWorkflowResponse, GetWorkflowError&gt;&gt; GetWorkflowAsResult(GetWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47471,6 +67162,33 @@ catch (ApiException<ListWorkflowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workflows.ListWorkflowsAsResult(new ListWorkflowsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWorkflowsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47489,6 +67207,8 @@ catch (ApiException<ListWorkflowsError> ex)
 **OnSuccess**: <code>[ListWorkflowsResponse](src/AmazonConnect/Models/ListWorkflowsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListWorkflowsError](src/AmazonConnect/Errors/ListWorkflowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWorkflowsResponse, ListWorkflowsError&gt;&gt; ListWorkflowsAsResult(ListWorkflowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47544,6 +67264,33 @@ catch (ApiException<CreateWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.CreateWorkspaceAsResult(new CreateWorkspaceRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateWorkspaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47562,6 +67309,8 @@ catch (ApiException<CreateWorkspaceError> ex)
 **OnSuccess**: <code>[CreateWorkspaceResponse](src/AmazonConnect/Models/CreateWorkspaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[CreateWorkspaceError](src/AmazonConnect/Errors/CreateWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateWorkspaceResponse, CreateWorkspaceError&gt;&gt; CreateWorkspaceAsResult(CreateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47614,6 +67363,34 @@ catch (ApiException<DeleteWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.DeleteWorkspaceAsResult(new DeleteWorkspaceRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47632,6 +67409,8 @@ catch (ApiException<DeleteWorkspaceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkspaceError](src/AmazonConnect/Errors/DeleteWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteWorkspaceError&gt;&gt; DeleteWorkspaceAsResult(DeleteWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47684,6 +67463,34 @@ catch (ApiException<DescribeWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.DescribeWorkspaceAsResult(new DescribeWorkspaceRequest
+{
+    InstanceId = "some example string",
+    WorkspaceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeWorkspaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47702,6 +67509,8 @@ catch (ApiException<DescribeWorkspaceError> ex)
 **OnSuccess**: <code>[DescribeWorkspaceResponse](src/AmazonConnect/Models/DescribeWorkspaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeWorkspaceError](src/AmazonConnect/Errors/DescribeWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeWorkspaceResponse, DescribeWorkspaceError&gt;&gt; DescribeWorkspaceAsResult(DescribeWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -47753,6 +67562,33 @@ catch (ApiException<ListWorkspacesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.ListWorkspacesAsResult(new ListWorkspacesRequest
+{
+    InstanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWorkspacesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -47771,6 +67607,8 @@ catch (ApiException<ListWorkspacesError> ex)
 **OnSuccess**: <code>[ListWorkspacesResponse](src/AmazonConnect/Models/ListWorkspacesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonConnect/Core/Exceptions/ApiException.cs)&lt;[ListWorkspacesError](src/AmazonConnect/Errors/ListWorkspacesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWorkspacesResponse, ListWorkspacesError&gt;&gt; ListWorkspacesAsResult(ListWorkspacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

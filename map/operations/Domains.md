@@ -13,6 +13,7 @@ Accessor: `client.Domains` · Source: `src/AmazonConnect/Api/Domains.cs` · 2 op
 - **Signature**: `ListDomains2(ListDomains2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `ProfileListDomainsResponse`
+- **Result**: `Task<ApiResult<ProfileListDomainsResponse, ListDomains2Error>> ListDomains2AsResult(ListDomains2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomains2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Domains` · Source: `src/AmazonConnect/Api/Domains.cs` · 2 op
 - **Signature**: `ListDomainsAmazonConnectServiceDomainsApi(ListDomainsAmazonConnectServiceDomainsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListDomainsAmazonConnectServiceDomainsApiError>> ListDomainsAmazonConnectServiceDomainsApiAsResult(ListDomainsAmazonConnectServiceDomainsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomainsAmazonConnectServiceDomainsApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

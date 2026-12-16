@@ -13,6 +13,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
 - **Signature**: `AddProfileKey(AddProfileKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `AddProfileKeyResponse`
+- **Result**: `Task<ApiResult<AddProfileKeyResponse, AddProfileKeyError>> AddProfileKeyAsResult(AddProfileKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddProfileKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
 - **Signature**: `BatchPutProfileObject(BatchPutProfileObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `BatchPutProfileObjectResponse`
+- **Result**: `Task<ApiResult<BatchPutProfileObjectResponse, BatchPutProfileObjectError>> BatchPutProfileObjectAsResult(BatchPutProfileObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchPutProfileObjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +59,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
 - **Signature**: `CreateProfile(CreateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `CreateProfileResponse`
+- **Result**: `Task<ApiResult<CreateProfileResponse, CreateProfileError>> CreateProfileAsResult(CreateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +82,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
 - **Signature**: `DeleteProfile(DeleteProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DeleteProfileResponse`
+- **Result**: `Task<ApiResult<DeleteProfileResponse, DeleteProfileError>> DeleteProfileAsResult(DeleteProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +105,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
 - **Signature**: `DeleteProfileKey(DeleteProfileKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DeleteProfileKeyResponse`
+- **Result**: `Task<ApiResult<DeleteProfileKeyResponse, DeleteProfileKeyError>> DeleteProfileKeyAsResult(DeleteProfileKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteProfileKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -123,6 +128,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
 - **Signature**: `DeleteProfileObject(DeleteProfileObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DeleteProfileObjectResponse`
+- **Result**: `Task<ApiResult<DeleteProfileObjectResponse, DeleteProfileObjectError>> DeleteProfileObjectAsResult(DeleteProfileObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteProfileObjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +152,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
   - required: `DomainName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `ListProfileHistoryRecordsResponse`
+- **Result**: `Task<ApiResult<ListProfileHistoryRecordsResponse, ListProfileHistoryRecordsError>> ListProfileHistoryRecordsAsResult(ListProfileHistoryRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListProfileHistoryRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -169,6 +176,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
   - required: `DomainName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `ListProfileObjectsResponse`
+- **Result**: `Task<ApiResult<ListProfileObjectsResponse, ListProfileObjectsError>> ListProfileObjectsAsResult(ListProfileObjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListProfileObjectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -192,6 +200,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
   - required: `DomainName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `ListRuleBasedMatchesResponse`
+- **Result**: `Task<ApiResult<ListRuleBasedMatchesResponse, ListRuleBasedMatchesError>> ListRuleBasedMatchesAsResult(ListRuleBasedMatchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRuleBasedMatchesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -213,6 +222,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
 - **Signature**: `MergeProfiles(MergeProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `MergeProfilesResponse`
+- **Result**: `Task<ApiResult<MergeProfilesResponse, MergeProfilesError>> MergeProfilesAsResult(MergeProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MergeProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -234,6 +244,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
 - **Signature**: `PutProfileObject(PutProfileObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `PutProfileObjectResponse`
+- **Result**: `Task<ApiResult<PutProfileObjectResponse, PutProfileObjectError>> PutProfileObjectAsResult(PutProfileObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutProfileObjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -257,6 +268,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
   - required: `DomainName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `SearchProfilesResponse`
+- **Result**: `Task<ApiResult<SearchProfilesResponse, SearchProfilesError>> SearchProfilesAsResult(SearchProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -279,6 +291,7 @@ Accessor: `client.Profiles` · Source: `src/AmazonConnect/Api/Profiles.cs` · 13
 - **Signature**: `UpdateProfile(UpdateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `UpdateProfileResponse`
+- **Result**: `Task<ApiResult<UpdateProfileResponse, UpdateProfileError>> UpdateProfileAsResult(UpdateProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

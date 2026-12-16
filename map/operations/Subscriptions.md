@@ -13,6 +13,7 @@ Accessor: `client.Subscriptions` · Source: `src/AmazonConnect/Api/Subscriptions
 - **Signature**: `DeleteSegmentSubscription(DeleteSegmentSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `SegmentDefinitionName`
 - **Returns**: `DeleteSegmentSubscriptionResponse`
+- **Result**: `Task<ApiResult<DeleteSegmentSubscriptionResponse, DeleteSegmentSubscriptionError>> DeleteSegmentSubscriptionAsResult(DeleteSegmentSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSegmentSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Subscriptions` · Source: `src/AmazonConnect/Api/Subscriptions
 - **Signature**: `GetSegmentSubscription(GetSegmentSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `SegmentDefinitionName`
 - **Returns**: `GetSegmentSubscriptionResponse`
+- **Result**: `Task<ApiResult<GetSegmentSubscriptionResponse, GetSegmentSubscriptionError>> GetSegmentSubscriptionAsResult(GetSegmentSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSegmentSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.Subscriptions` · Source: `src/AmazonConnect/Api/Subscriptions
 - **Signature**: `PutSegmentSubscription(PutSegmentSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `SegmentDefinitionName`
 - **Returns**: `PutSegmentSubscriptionResponse`
+- **Result**: `Task<ApiResult<PutSegmentSubscriptionResponse, PutSegmentSubscriptionError>> PutSegmentSubscriptionAsResult(PutSegmentSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutSegmentSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

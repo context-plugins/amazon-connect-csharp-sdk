@@ -12,6 +12,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
 - **Signature**: `AssociateAnalyticsDataSet(AssociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `AssociateAnalyticsDataSetResponse`
+- **Result**: `Task<ApiResult<AssociateAnalyticsDataSetResponse, AssociateAnalyticsDataSetError>> AssociateAnalyticsDataSetAsResult(AssociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateAnalyticsDataSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
 - **Signature**: `BatchAssociateAnalyticsDataSet(BatchAssociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `BatchAssociateAnalyticsDataSetResponse`
+- **Result**: `Task<ApiResult<BatchAssociateAnalyticsDataSetResponse, BatchAssociateAnalyticsDataSetError>> BatchAssociateAnalyticsDataSetAsResult(BatchAssociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchAssociateAnalyticsDataSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
 - **Signature**: `BatchDisassociateAnalyticsDataSet(BatchDisassociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `BatchDisassociateAnalyticsDataSetResponse`
+- **Result**: `Task<ApiResult<BatchDisassociateAnalyticsDataSetResponse, BatchDisassociateAnalyticsDataSetError>> BatchDisassociateAnalyticsDataSetAsResult(BatchDisassociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDisassociateAnalyticsDataSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
 - **Signature**: `CreateDataIntegrationAssociation(CreateDataIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DataIntegrationIdentifier`
 - **Returns**: `CreateDataIntegrationAssociationResponse`
+- **Result**: `Task<ApiResult<CreateDataIntegrationAssociationResponse, CreateDataIntegrationAssociationError>> CreateDataIntegrationAssociationAsResult(CreateDataIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDataIntegrationAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetAppIntegrationsResourceNotFoundException([NotNullWhen(true)] out AppIntegrationsResourceNotFoundException? value)` [404] · `TryGetResourceQuotaExceededException([NotNullWhen(true)] out ResourceQuotaExceededException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +98,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
 - **Signature**: `DisassociateAnalyticsDataSet(DisassociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateAnalyticsDataSetError>> DisassociateAnalyticsDataSetAsResult(DisassociateAnalyticsDataSetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateAnalyticsDataSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +119,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `DataSetId` ← `DataSetId`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListAnalyticsDataAssociationsResponse`
+- **Result**: `Task<ApiResult<ListAnalyticsDataAssociationsResponse, ListAnalyticsDataAssociationsError>> ListAnalyticsDataAssociationsAsResult(ListAnalyticsDataAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAnalyticsDataAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -135,6 +141,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
   - required: `ApplicationId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListApplicationAssociationsResponse`
+- **Result**: `Task<ApiResult<ListApplicationAssociationsResponse, ListApplicationAssociationsError>> ListApplicationAssociationsAsResult(ListApplicationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListApplicationAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetAppIntegrationsResourceNotFoundException([NotNullWhen(true)] out AppIntegrationsResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -157,6 +164,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
   - required: `DataIntegrationIdentifier`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListDataIntegrationAssociationsResponse`
+- **Result**: `Task<ApiResult<ListDataIntegrationAssociationsResponse, ListDataIntegrationAssociationsError>> ListDataIntegrationAssociationsAsResult(ListDataIntegrationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDataIntegrationAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetAppIntegrationsResourceNotFoundException([NotNullWhen(true)] out AppIntegrationsResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -179,6 +187,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
   - required: `EventIntegrationName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListEventIntegrationAssociationsResponse`
+- **Result**: `Task<ApiResult<ListEventIntegrationAssociationsResponse, ListEventIntegrationAssociationsError>> ListEventIntegrationAssociationsAsResult(ListEventIntegrationAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEventIntegrationAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetAppIntegrationsResourceNotFoundException([NotNullWhen(true)] out AppIntegrationsResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -200,6 +209,7 @@ Accessor: `client.Association` · Source: `src/AmazonConnect/Api/Association.cs`
 - **Signature**: `UpdateDataIntegrationAssociation(UpdateDataIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DataIntegrationIdentifier`, `DataIntegrationAssociationIdentifier`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateDataIntegrationAssociationError>> UpdateDataIntegrationAssociationAsResult(UpdateDataIntegrationAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDataIntegrationAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetAppIntegrationsResourceNotFoundException([NotNullWhen(true)] out AppIntegrationsResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

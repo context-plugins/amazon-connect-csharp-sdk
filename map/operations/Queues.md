@@ -12,6 +12,7 @@ Accessor: `client.Queues` · Source: `src/AmazonConnect/Api/Queues.cs` · 6 oper
 - **Signature**: `CreateQueue(CreateQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateQueueResponse`
+- **Result**: `Task<ApiResult<CreateQueueResponse, CreateQueueError>> CreateQueueAsResult(CreateQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateQueueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Queues` · Source: `src/AmazonConnect/Api/Queues.cs` · 6 oper
 - **Signature**: `DeleteQueue(DeleteQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteQueueError>> DeleteQueueAsResult(DeleteQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteQueueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Queues` · Source: `src/AmazonConnect/Api/Queues.cs` · 6 oper
 - **Signature**: `DescribeQueue(DescribeQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `DescribeQueueResponse`
+- **Result**: `Task<ApiResult<DescribeQueueResponse, DescribeQueueError>> DescribeQueueAsResult(DescribeQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeQueueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.Queues` · Source: `src/AmazonConnect/Api/Queues.cs` · 6 oper
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `queueTypes` ← `QueueTypes`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListQueuesResponse`
+- **Result**: `Task<ApiResult<ListQueuesResponse, ListQueues2Error>> ListQueues2AsResult(ListQueues2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListQueues2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +97,7 @@ Accessor: `client.Queues` · Source: `src/AmazonConnect/Api/Queues.cs` · 6 oper
   - required: `InstanceId`, `RoutingProfileId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListRoutingProfileQueuesResponse`
+- **Result**: `Task<ApiResult<ListRoutingProfileQueuesResponse, ListRoutingProfileQueuesError>> ListRoutingProfileQueuesAsResult(ListRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRoutingProfileQueuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +117,7 @@ Accessor: `client.Queues` · Source: `src/AmazonConnect/Api/Queues.cs` · 6 oper
 - **Signature**: `UpdateRoutingProfileQueues(UpdateRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `RoutingProfileId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateRoutingProfileQueuesError>> UpdateRoutingProfileQueuesAsResult(UpdateRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRoutingProfileQueuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

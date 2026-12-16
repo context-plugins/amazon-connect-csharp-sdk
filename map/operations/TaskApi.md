@@ -12,6 +12,7 @@ Accessor: `client.TaskApi` · Source: `src/AmazonConnect/Api/TaskApi.cs` · 5 op
 - **Signature**: `CreateTaskTemplate(CreateTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateTaskTemplateResponse`
+- **Result**: `Task<ApiResult<CreateTaskTemplateResponse, CreateTaskTemplateError>> CreateTaskTemplateAsResult(CreateTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTaskTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.TaskApi` · Source: `src/AmazonConnect/Api/TaskApi.cs` · 5 op
 - **Signature**: `DeleteTaskTemplate(DeleteTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `TaskTemplateId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteTaskTemplateError>> DeleteTaskTemplateAsResult(DeleteTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTaskTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.TaskApi` · Source: `src/AmazonConnect/Api/TaskApi.cs` · 5 op
   - required: `InstanceId`, `TaskTemplateId`
 - **Query params (wire ← C#)**: `snapshotVersion` ← `SnapshotVersion`
 - **Returns**: `GetTaskTemplateResponse`
+- **Result**: `Task<ApiResult<GetTaskTemplateResponse, GetTaskTemplateError>> GetTaskTemplateAsResult(GetTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTaskTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.TaskApi` · Source: `src/AmazonConnect/Api/TaskApi.cs` · 5 op
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `status` ← `Status`, `name` ← `Name`
 - **Returns**: `ListTaskTemplatesResponse`
+- **Result**: `Task<ApiResult<ListTaskTemplatesResponse, ListTaskTemplatesError>> ListTaskTemplatesAsResult(ListTaskTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTaskTemplatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.TaskApi` · Source: `src/AmazonConnect/Api/TaskApi.cs` · 5 op
 - **Signature**: `UpdateTaskTemplate(UpdateTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TaskTemplateId`, `InstanceId`
 - **Returns**: `UpdateTaskTemplateResponse`
+- **Result**: `Task<ApiResult<UpdateTaskTemplateResponse, UpdateTaskTemplateError>> UpdateTaskTemplateAsResult(UpdateTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTaskTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

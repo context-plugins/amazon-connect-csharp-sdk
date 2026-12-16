@@ -8,8 +8,9 @@ public record InboundEmailContent
     /// <summary>
     /// The message source type, that is, RAW.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("MessageSourceType")]
-    public string MessageSourceType { get; } = "RAW";
+    public string MessageSourceType { get; private init; } = "RAW";
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("RawMessage")]

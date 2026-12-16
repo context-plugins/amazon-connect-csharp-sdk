@@ -12,6 +12,7 @@ Accessor: `client.UseCases` · Source: `src/AmazonConnect/Api/UseCases.cs` · 3 
 - **Signature**: `CreateUseCase(CreateUseCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `IntegrationAssociationId`
 - **Returns**: `CreateUseCaseResponse`
+- **Result**: `Task<ApiResult<CreateUseCaseResponse, CreateUseCaseError>> CreateUseCaseAsResult(CreateUseCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateUseCaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.UseCases` · Source: `src/AmazonConnect/Api/UseCases.cs` · 3 
 - **Signature**: `DeleteUseCase(DeleteUseCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `IntegrationAssociationId`, `UseCaseId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteUseCaseError>> DeleteUseCaseAsResult(DeleteUseCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteUseCaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.UseCases` · Source: `src/AmazonConnect/Api/UseCases.cs` · 3 
   - required: `InstanceId`, `IntegrationAssociationId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListUseCasesResponse`
+- **Result**: `Task<ApiResult<ListUseCasesResponse, ListUseCasesError>> ListUseCasesAsResult(ListUseCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListUseCasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

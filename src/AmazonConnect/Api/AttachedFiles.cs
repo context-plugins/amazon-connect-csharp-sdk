@@ -56,6 +56,32 @@ public sealed class AttachedFiles
             cancellationToken);
 
     /// <summary>
+    /// Batch Get Attached File Metadata
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetAttachedFileMetadataResponse"/> of <see cref="BatchGetAttachedFileMetadataError"/> instance.</returns>
+    /// <remarks>
+    /// Allows you to retrieve metadata about multiple attached files on an associated resource. Each attached file provided in the input list must be associated with the input AssociatedResourceArn.
+    /// </remarks>
+    public Task<ApiResult<BatchGetAttachedFileMetadataResponse, BatchGetAttachedFileMetadataError>> BatchGetAttachedFileMetadataAsResult(BatchGetAttachedFileMetadataRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/attached-files/{InstanceId}"),
+            [new TemplateParam("InstanceId", request.InstanceId)],
+            [new Param("associatedResourceArn", request.AssociatedResourceArn)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<BatchGetAttachedFileMetadataResponse>(),
+            BatchGetAttachedFileMetadataError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Complete Attached File Upload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +109,32 @@ public sealed class AttachedFiles
             cancellationToken);
 
     /// <summary>
+    /// Complete Attached File Upload
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="CompleteAttachedFileUploadError"/> instance.</returns>
+    /// <remarks>
+    /// Allows you to confirm that the attached file has been uploaded using the pre-signed URL provided in the StartAttachedFileUpload API.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CompleteAttachedFileUploadError>> CompleteAttachedFileUploadAsResult(CompleteAttachedFileUploadRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/attached-files/{InstanceId}/{FileId}"),
+            [new TemplateParam("InstanceId", request.InstanceId), new TemplateParam("FileId", request.FileId)],
+            [new Param("associatedResourceArn", request.AssociatedResourceArn)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            CompleteAttachedFileUploadError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Attached File
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +149,32 @@ public sealed class AttachedFiles
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/attached-files/{InstanceId}/{FileId}"),
+            [new TemplateParam("InstanceId", request.InstanceId), new TemplateParam("FileId", request.FileId)],
+            [new Param("associatedResourceArn", request.AssociatedResourceArn)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteAttachedFileError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Attached File
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteAttachedFileError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes an attached file along with the underlying S3 Object. The attached file is permanently deleted if S3 bucket versioning is not enabled.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteAttachedFileError>> DeleteAttachedFileAsResult(DeleteAttachedFileRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/attached-files/{InstanceId}/{FileId}"),
             [new TemplateParam("InstanceId", request.InstanceId), new TemplateParam("FileId", request.FileId)],
             [new Param("associatedResourceArn", request.AssociatedResourceArn)],
@@ -141,6 +219,36 @@ public sealed class AttachedFiles
             cancellationToken);
 
     /// <summary>
+    /// Get Attached File
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetAttachedFileResponse"/> of <see cref="GetAttachedFileError"/> instance.</returns>
+    /// <remarks>
+    /// Provides a pre-signed URL for download of an approved attached file. This API also returns metadata about the attached file. It will only return a downloadURL if the status of the attached file is APPROVED.
+    /// </remarks>
+    public Task<ApiResult<GetAttachedFileResponse, GetAttachedFileError>> GetAttachedFileAsResult(GetAttachedFileRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/attached-files/{InstanceId}/{FileId}"),
+            [new TemplateParam("InstanceId", request.InstanceId), new TemplateParam("FileId", request.FileId)],
+            [
+                new Param("associatedResourceArn", request.AssociatedResourceArn),
+                new Param("urlExpiryInSeconds", request.UrlExpiryInSeconds),
+                new Param("urlContentDisposition", request.UrlContentDisposition),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetAttachedFileResponse>(),
+            GetAttachedFileError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Start Attached File Upload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -155,6 +263,32 @@ public sealed class AttachedFiles
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/attached-files/{InstanceId}"),
+            [new TemplateParam("InstanceId", request.InstanceId)],
+            [new Param("associatedResourceArn", request.AssociatedResourceArn)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<StartAttachedFileUploadResponse>(),
+            StartAttachedFileUploadError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Start Attached File Upload
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="StartAttachedFileUploadResponse"/> of <see cref="StartAttachedFileUploadError"/> instance.</returns>
+    /// <remarks>
+    /// Provides a pre-signed Amazon S3 URL in response for uploading your content. You may only use this API to upload attachments to a Connect Customer Case, Connect Customer Email, or Connect Customer Task.
+    /// </remarks>
+    public Task<ApiResult<StartAttachedFileUploadResponse, StartAttachedFileUploadError>> StartAttachedFileUploadAsResult(StartAttachedFileUploadRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/attached-files/{InstanceId}"),
             [new TemplateParam("InstanceId", request.InstanceId)],
             [new Param("associatedResourceArn", request.AssociatedResourceArn)],

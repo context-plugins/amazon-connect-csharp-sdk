@@ -12,6 +12,7 @@ Accessor: `client.AttachedFilesConfigurations` · Source: `src/AmazonConnect/Api
 - **Signature**: `DescribeAttachedFilesConfiguration(DescribeAttachedFilesConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `AttachmentScope`
 - **Returns**: `DescribeAttachedFilesConfigurationResponse`
+- **Result**: `Task<ApiResult<DescribeAttachedFilesConfigurationResponse, DescribeAttachedFilesConfigurationError>> DescribeAttachedFilesConfigurationAsResult(DescribeAttachedFilesConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAttachedFilesConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.AttachedFilesConfigurations` · Source: `src/AmazonConnect/Api
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListAttachedFilesConfigurationsResponse`
+- **Result**: `Task<ApiResult<ListAttachedFilesConfigurationsResponse, ListAttachedFilesConfigurationsError>> ListAttachedFilesConfigurationsAsResult(ListAttachedFilesConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAttachedFilesConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.AttachedFilesConfigurations` · Source: `src/AmazonConnect/Api
 - **Signature**: `UpdateAttachedFilesConfiguration(UpdateAttachedFilesConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `AttachmentScope`
 - **Returns**: `UpdateAttachedFilesConfigurationResponse`
+- **Result**: `Task<ApiResult<UpdateAttachedFilesConfigurationResponse, UpdateAttachedFilesConfigurationError>> UpdateAttachedFilesConfigurationAsResult(UpdateAttachedFilesConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAttachedFilesConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

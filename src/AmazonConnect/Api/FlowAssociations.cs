@@ -56,6 +56,32 @@ public sealed class FlowAssociations
             cancellationToken);
 
     /// <summary>
+    /// Associate Flow
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="AssociateFlowError"/> instance.</returns>
+    /// <remarks>
+    /// Associates a connect resource to a flow.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AssociateFlowError>> AssociateFlowAsResult(AssociateFlowRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/flow-associations/{InstanceId}"),
+            [new TemplateParam("InstanceId", request.InstanceId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            AssociateFlowError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Disassociate Flow
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -87,6 +113,36 @@ public sealed class FlowAssociations
             cancellationToken);
 
     /// <summary>
+    /// Disassociate Flow
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DisassociateFlowError"/> instance.</returns>
+    /// <remarks>
+    /// Disassociates a connect resource from a flow.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateFlowError>> DisassociateFlowAsResult(DisassociateFlowRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/flow-associations/{InstanceId}/{ResourceId}/{ResourceType}"),
+            [
+                new TemplateParam("InstanceId", request.InstanceId),
+                new TemplateParam("ResourceId", request.ResourceId),
+                new TemplateParam("ResourceType", request.ResourceType),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DisassociateFlowError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Flow Association
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -101,6 +157,36 @@ public sealed class FlowAssociations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/flow-associations/{InstanceId}/{ResourceId}/{ResourceType}"),
+            [
+                new TemplateParam("InstanceId", request.InstanceId),
+                new TemplateParam("ResourceId", request.ResourceId),
+                new TemplateParam("ResourceType", request.ResourceType),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetFlowAssociationResponse>(),
+            GetFlowAssociationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Flow Association
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetFlowAssociationResponse"/> of <see cref="GetFlowAssociationError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves the flow associated for a given resource.
+    /// </remarks>
+    public Task<ApiResult<GetFlowAssociationResponse, GetFlowAssociationError>> GetFlowAssociationAsResult(GetFlowAssociationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/flow-associations/{InstanceId}/{ResourceId}/{ResourceType}"),
             [
                 new TemplateParam("InstanceId", request.InstanceId),

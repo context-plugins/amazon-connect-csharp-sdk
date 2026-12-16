@@ -13,6 +13,7 @@ Accessor: `client.FraudsterRegistrationJobApi` · Source: `src/AmazonConnect/Api
 - **Signature**: `DescribeFraudsterRegistrationJob(DescribeFraudsterRegistrationJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeFraudsterRegistrationJobError>> DescribeFraudsterRegistrationJobAsResult(DescribeFraudsterRegistrationJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFraudsterRegistrationJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.FraudsterRegistrationJobApi` · Source: `src/AmazonConnect/Api
 - **Signature**: `ListFraudsterRegistrationJobs(ListFraudsterRegistrationJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListFraudsterRegistrationJobsError>> ListFraudsterRegistrationJobsAsResult(ListFraudsterRegistrationJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFraudsterRegistrationJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.FraudsterRegistrationJobApi` · Source: `src/AmazonConnect/Api
 - **Signature**: `StartFraudsterRegistrationJob(StartFraudsterRegistrationJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartFraudsterRegistrationJobError>> StartFraudsterRegistrationJobAsResult(StartFraudsterRegistrationJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartFraudsterRegistrationJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 402, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

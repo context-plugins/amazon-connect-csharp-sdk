@@ -12,6 +12,7 @@ Accessor: `client.Overrides` · Source: `src/AmazonConnect/Api/Overrides.cs` · 
 - **Signature**: `CreateHoursOfOperationOverride(CreateHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `HoursOfOperationId`
 - **Returns**: `CreateHoursOfOperationOverrideResponse`
+- **Result**: `Task<ApiResult<CreateHoursOfOperationOverrideResponse, CreateHoursOfOperationOverrideError>> CreateHoursOfOperationOverrideAsResult(CreateHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateHoursOfOperationOverrideError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Overrides` · Source: `src/AmazonConnect/Api/Overrides.cs` · 
 - **Signature**: `DeleteHoursOfOperationOverride(DeleteHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `HoursOfOperationId`, `HoursOfOperationOverrideId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteHoursOfOperationOverrideError>> DeleteHoursOfOperationOverrideAsResult(DeleteHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteHoursOfOperationOverrideError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Overrides` · Source: `src/AmazonConnect/Api/Overrides.cs` · 
 - **Signature**: `DescribeHoursOfOperationOverride(DescribeHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `HoursOfOperationId`, `HoursOfOperationOverrideId`
 - **Returns**: `DescribeHoursOfOperationOverrideResponse`
+- **Result**: `Task<ApiResult<DescribeHoursOfOperationOverrideResponse, DescribeHoursOfOperationOverrideError>> DescribeHoursOfOperationOverrideAsResult(DescribeHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeHoursOfOperationOverrideError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Overrides` · Source: `src/AmazonConnect/Api/Overrides.cs` · 
   - required: `InstanceId`, `HoursOfOperationId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListHoursOfOperationOverridesResponse`
+- **Result**: `Task<ApiResult<ListHoursOfOperationOverridesResponse, ListHoursOfOperationOverridesError>> ListHoursOfOperationOverridesAsResult(ListHoursOfOperationOverridesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListHoursOfOperationOverridesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,6 +94,7 @@ Accessor: `client.Overrides` · Source: `src/AmazonConnect/Api/Overrides.cs` · 
 - **Signature**: `UpdateHoursOfOperationOverride(UpdateHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `HoursOfOperationId`, `HoursOfOperationOverrideId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateHoursOfOperationOverrideError>> UpdateHoursOfOperationOverrideAsResult(UpdateHoursOfOperationOverrideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateHoursOfOperationOverrideError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConditionalOperationFailedException([NotNullWhen(true)] out ConditionalOperationFailedException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

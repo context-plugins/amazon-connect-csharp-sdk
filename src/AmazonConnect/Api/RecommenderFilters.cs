@@ -57,6 +57,35 @@ public sealed class RecommenderFilters
             cancellationToken);
 
     /// <summary>
+    /// Create Recommender Filter
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateRecommenderFilterResponse"/> of <see cref="CreateRecommenderFilterError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a recommender filter. A recommender filter specifies which items to include or exclude from recommendations.
+    /// </remarks>
+    public Task<ApiResult<CreateRecommenderFilterResponse, CreateRecommenderFilterError>> CreateRecommenderFilterAsResult(CreateRecommenderFilterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Secondary("/domains/{DomainName}/recommender-filters/{RecommenderFilterName}"),
+            [
+                new TemplateParam("DomainName", request.DomainName),
+                new TemplateParam("RecommenderFilterName", request.RecommenderFilterName),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateRecommenderFilterResponse>(),
+            CreateRecommenderFilterError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Recommender Filter
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +100,35 @@ public sealed class RecommenderFilters
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Secondary("/domains/{DomainName}/recommender-filters/{RecommenderFilterName}"),
+            [
+                new TemplateParam("DomainName", request.DomainName),
+                new TemplateParam("RecommenderFilterName", request.RecommenderFilterName),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteRecommenderFilterResponse>(),
+            DeleteRecommenderFilterError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Recommender Filter
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteRecommenderFilterResponse"/> of <see cref="DeleteRecommenderFilterError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a recommender filter from a domain.
+    /// </remarks>
+    public Task<ApiResult<DeleteRecommenderFilterResponse, DeleteRecommenderFilterError>> DeleteRecommenderFilterAsResult(DeleteRecommenderFilterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Secondary("/domains/{DomainName}/recommender-filters/{RecommenderFilterName}"),
             [
                 new TemplateParam("DomainName", request.DomainName),
@@ -117,6 +175,35 @@ public sealed class RecommenderFilters
             cancellationToken);
 
     /// <summary>
+    /// Get Recommender Filter
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetRecommenderFilterResponse"/> of <see cref="GetRecommenderFilterError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about a specific recommender filter in a domain.
+    /// </remarks>
+    public Task<ApiResult<GetRecommenderFilterResponse, GetRecommenderFilterError>> GetRecommenderFilterAsResult(GetRecommenderFilterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Secondary("/domains/{DomainName}/recommender-filters/{RecommenderFilterName}"),
+            [
+                new TemplateParam("DomainName", request.DomainName),
+                new TemplateParam("RecommenderFilterName", request.RecommenderFilterName),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetRecommenderFilterResponse>(),
+            GetRecommenderFilterError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Recommender Filters
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -131,6 +218,32 @@ public sealed class RecommenderFilters
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Secondary("/domains/{DomainName}/recommender-filters"),
+            [new TemplateParam("DomainName", request.DomainName)],
+            [new Param("max-results", request.MaxResults), new Param("next-token", request.NextToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListRecommenderFiltersResponse>(),
+            ListRecommenderFiltersError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Recommender Filters
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListRecommenderFiltersResponse"/> of <see cref="ListRecommenderFiltersError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of recommender filters in the specified domain.
+    /// </remarks>
+    public Task<ApiResult<ListRecommenderFiltersResponse, ListRecommenderFiltersError>> ListRecommenderFiltersAsResult(ListRecommenderFiltersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Secondary("/domains/{DomainName}/recommender-filters"),
             [new TemplateParam("DomainName", request.DomainName)],
             [new Param("max-results", request.MaxResults), new Param("next-token", request.NextToken)],

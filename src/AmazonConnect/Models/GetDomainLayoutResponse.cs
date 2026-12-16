@@ -48,8 +48,9 @@ public record GetDomainLayoutResponse
     /// <summary>
     /// The type of layout that can be used to view data under a Customer Profiles domain.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("LayoutType")]
-    public string LayoutType { get; } = "PROFILE_EXPLORER";
+    public string LayoutType { get; private init; } = "PROFILE_EXPLORER";
 
     /// <summary>
     /// A customizable layout that can be used to view data under a Customer Profiles domain.

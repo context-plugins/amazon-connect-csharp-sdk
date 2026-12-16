@@ -54,6 +54,32 @@ public sealed class Prompts
             cancellationToken);
 
     /// <summary>
+    /// Create Prompt
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreatePromptResponse"/> of <see cref="CreatePromptError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a prompt. For more information about prompts, such as supported file types and maximum length, see Create prompts in the Connect Customer Administrator Guide.
+    /// </remarks>
+    public Task<ApiResult<CreatePromptResponse, CreatePromptError>> CreatePromptAsResult(CreatePromptRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/prompts/{InstanceId}"),
+            [new TemplateParam("InstanceId", request.InstanceId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreatePromptResponse>(),
+            CreatePromptError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Prompt
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class Prompts
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/prompts/{InstanceId}/{PromptId}"),
+            [new TemplateParam("InstanceId", request.InstanceId), new TemplateParam("PromptId", request.PromptId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<string>(),
+            DeletePromptError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Prompt
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="DeletePromptError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a prompt.
+    /// </remarks>
+    public Task<ApiResult<string, DeletePromptError>> DeletePromptAsResult(DeletePromptRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/prompts/{InstanceId}/{PromptId}"),
             [new TemplateParam("InstanceId", request.InstanceId), new TemplateParam("PromptId", request.PromptId)],
             [],
@@ -108,6 +160,32 @@ public sealed class Prompts
             cancellationToken);
 
     /// <summary>
+    /// Describe Prompt
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribePromptResponse"/> of <see cref="DescribePromptError"/> instance.</returns>
+    /// <remarks>
+    /// Describes the prompt.
+    /// </remarks>
+    public Task<ApiResult<DescribePromptResponse, DescribePromptError>> DescribePromptAsResult(DescribePromptRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/prompts/{InstanceId}/{PromptId}"),
+            [new TemplateParam("InstanceId", request.InstanceId), new TemplateParam("PromptId", request.PromptId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribePromptResponse>(),
+            DescribePromptError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Prompt
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class Prompts
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/prompts/{InstanceId}/{PromptId}"),
+            [new TemplateParam("InstanceId", request.InstanceId), new TemplateParam("PromptId", request.PromptId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdatePromptResponse>(),
+            UpdatePromptError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Prompt
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdatePromptResponse"/> of <see cref="UpdatePromptError"/> instance.</returns>
+    /// <remarks>
+    /// Updates a prompt.
+    /// </remarks>
+    public Task<ApiResult<UpdatePromptResponse, UpdatePromptError>> UpdatePromptAsResult(UpdatePromptRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/prompts/{InstanceId}/{PromptId}"),
             [new TemplateParam("InstanceId", request.InstanceId), new TemplateParam("PromptId", request.PromptId)],
             [],

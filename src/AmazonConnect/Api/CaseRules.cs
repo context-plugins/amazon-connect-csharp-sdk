@@ -56,6 +56,32 @@ public sealed class CaseRules
             cancellationToken);
 
     /// <summary>
+    /// Create Case Rule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateCaseRuleResponse"/> of <see cref="CreateCaseRuleError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// </remarks>
+    public Task<ApiResult<CreateCaseRuleResponse, CreateCaseRuleError>> CreateCaseRuleAsResult(CreateCaseRuleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonConnectServiceCaseRulesApi("/domains/{domainId}/case-rules"),
+            [new TemplateParam("domainId", request.DomainId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateCaseRuleResponse>(),
+            CreateCaseRuleError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Case Rule
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +109,32 @@ public sealed class CaseRules
             cancellationToken);
 
     /// <summary>
+    /// Delete Case Rule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteCaseRuleError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteCaseRuleError>> DeleteCaseRuleAsResult(DeleteCaseRuleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonConnectServiceCaseRulesApi("/domains/{domainId}/case-rules/{caseRuleId}"),
+            [new TemplateParam("domainId", request.DomainId), new TemplateParam("caseRuleId", request.CaseRuleId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteCaseRuleError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Case Rule
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +149,32 @@ public sealed class CaseRules
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonConnectServiceCaseRulesApi("/domains/{domainId}/case-rules/{caseRuleId}"),
+            [new TemplateParam("domainId", request.DomainId), new TemplateParam("caseRuleId", request.CaseRuleId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            UpdateCaseRuleError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Case Rule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="UpdateCaseRuleError"/> instance.</returns>
+    /// <remarks>
+    /// Updates a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateCaseRuleError>> UpdateCaseRuleAsResult(UpdateCaseRuleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonConnectServiceCaseRulesApi("/domains/{domainId}/case-rules/{caseRuleId}"),
             [new TemplateParam("domainId", request.DomainId), new TemplateParam("caseRuleId", request.CaseRuleId)],
             [],

@@ -12,6 +12,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
 - **Signature**: `AssociateTrafficDistributionGroupUser(AssociateTrafficDistributionGroupUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TrafficDistributionGroupId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AssociateTrafficDistributionGroupUserError>> AssociateTrafficDistributionGroupUserAsResult(AssociateTrafficDistributionGroupUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateTrafficDistributionGroupUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
 - **Signature**: `CreateUser(CreateUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateUserResponse`
+- **Result**: `Task<ApiResult<CreateUserResponse, CreateUserError>> CreateUserAsResult(CreateUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
 - **Signature**: `DeleteUser(DeleteUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `UserId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteUserError>> DeleteUserAsResult(DeleteUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
 - **Signature**: `DescribeUser(DescribeUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `InstanceId`
 - **Returns**: `DescribeUserResponse`
+- **Result**: `Task<ApiResult<DescribeUserResponse, DescribeUserError>> DescribeUserAsResult(DescribeUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
   - required: `TrafficDistributionGroupId`, `UserId`, `InstanceId`
 - **Query params (wire ← C#)**: `UserId` ← `UserId`, `InstanceId` ← `InstanceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateTrafficDistributionGroupUserError>> DisassociateTrafficDistributionGroupUserAsResult(DisassociateTrafficDistributionGroupUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateTrafficDistributionGroupUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +117,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
 - **Signature**: `GetFederationToken2(GetFederationToken2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `GetFederationTokenResponse`
+- **Result**: `Task<ApiResult<GetFederationTokenResponse, GetFederationToken2Error>> GetFederationToken2AsResult(GetFederationToken2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFederationToken2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -133,6 +139,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
   - required: `TrafficDistributionGroupId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListTrafficDistributionGroupUsersResponse`
+- **Result**: `Task<ApiResult<ListTrafficDistributionGroupUsersResponse, ListTrafficDistributionGroupUsersError>> ListTrafficDistributionGroupUsersAsResult(ListTrafficDistributionGroupUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTrafficDistributionGroupUsersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -154,6 +161,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListUsersResponse`
+- **Result**: `Task<ApiResult<ListUsersResponse, ListUsers2Error>> ListUsers2AsResult(ListUsers2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListUsers2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -173,6 +181,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
 - **Signature**: `PutUserStatus(PutUserStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `InstanceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, PutUserStatusError>> PutUserStatusAsResult(PutUserStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutUserStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -193,6 +202,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
 - **Signature**: `UpdateUserIdentityInfo(UpdateUserIdentityInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateUserIdentityInfoError>> UpdateUserIdentityInfoAsResult(UpdateUserIdentityInfoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateUserIdentityInfoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -212,6 +222,7 @@ Accessor: `client.Users` · Source: `src/AmazonConnect/Api/Users.cs` · 11 opera
 - **Signature**: `UpdateUserRoutingProfile2(UpdateUserRoutingProfile2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateUserRoutingProfile2Error>> UpdateUserRoutingProfile2AsResult(UpdateUserRoutingProfile2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateUserRoutingProfile2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -13,6 +13,7 @@ Accessor: `client.IdentityResolutionJobs` · Source: `src/AmazonConnect/Api/Iden
 - **Signature**: `GetAutoMergingPreview(GetAutoMergingPreviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `GetAutoMergingPreviewResponse`
+- **Result**: `Task<ApiResult<GetAutoMergingPreviewResponse, GetAutoMergingPreviewError>> GetAutoMergingPreviewAsResult(GetAutoMergingPreviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAutoMergingPreviewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.IdentityResolutionJobs` · Source: `src/AmazonConnect/Api/Iden
 - **Signature**: `GetIdentityResolutionJob(GetIdentityResolutionJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `JobId`
 - **Returns**: `GetIdentityResolutionJobResponse`
+- **Result**: `Task<ApiResult<GetIdentityResolutionJobResponse, GetIdentityResolutionJobError>> GetIdentityResolutionJobAsResult(GetIdentityResolutionJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIdentityResolutionJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +59,7 @@ Accessor: `client.IdentityResolutionJobs` · Source: `src/AmazonConnect/Api/Iden
   - required: `DomainName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `ListIdentityResolutionJobsResponse`
+- **Result**: `Task<ApiResult<ListIdentityResolutionJobsResponse, ListIdentityResolutionJobsError>> ListIdentityResolutionJobsAsResult(ListIdentityResolutionJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIdentityResolutionJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

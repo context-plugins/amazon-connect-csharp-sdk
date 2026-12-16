@@ -12,6 +12,7 @@ Accessor: `client.Dataintegrations` · Source: `src/AmazonConnect/Api/Dataintegr
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateDataIntegration(CreateDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateDataIntegrationResponse`
+- **Result**: `Task<ApiResult<CreateDataIntegrationResponse, CreateDataIntegrationError>> CreateDataIntegrationAsResult(CreateDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDataIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetResourceQuotaExceededException([NotNullWhen(true)] out ResourceQuotaExceededException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Dataintegrations` · Source: `src/AmazonConnect/Api/Dataintegr
 - **Signature**: `DeleteDataIntegration(DeleteDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DataIntegrationIdentifier`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteDataIntegrationError>> DeleteDataIntegrationAsResult(DeleteDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDataIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetAppIntegrationsResourceNotFoundException([NotNullWhen(true)] out AppIntegrationsResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Dataintegrations` · Source: `src/AmazonConnect/Api/Dataintegr
 - **Signature**: `GetDataIntegration(GetDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Identifier`
 - **Returns**: `GetDataIntegrationResponse`
+- **Result**: `Task<ApiResult<GetDataIntegrationResponse, GetDataIntegrationError>> GetDataIntegrationAsResult(GetDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDataIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetAppIntegrationsResourceNotFoundException([NotNullWhen(true)] out AppIntegrationsResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.Dataintegrations` · Source: `src/AmazonConnect/Api/Dataintegr
 - **Signature**: `ListDataIntegrations(ListDataIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListDataIntegrationsResponse`
+- **Result**: `Task<ApiResult<ListDataIntegrationsResponse, ListDataIntegrationsError>> ListDataIntegrationsAsResult(ListDataIntegrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDataIntegrationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +99,7 @@ Accessor: `client.Dataintegrations` · Source: `src/AmazonConnect/Api/Dataintegr
 - **Signature**: `UpdateDataIntegration(UpdateDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Identifier`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateDataIntegrationError>> UpdateDataIntegrationAsResult(UpdateDataIntegrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDataIntegrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAppIntegrationsInvalidRequestException([NotNullWhen(true)] out AppIntegrationsInvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetAppIntegrationsResourceNotFoundException([NotNullWhen(true)] out AppIntegrationsResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceError([NotNullWhen(true)] out InternalServiceError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

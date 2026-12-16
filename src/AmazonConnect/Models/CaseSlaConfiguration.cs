@@ -21,8 +21,9 @@ public record CaseSlaConfiguration
     /// <summary>
     /// Type of SLA for Case SlaAssignmentType.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Type")]
-    public string Type { get; } = "CaseField";
+    public string Type { get; private init; } = "CaseField";
 
     /// <summary>
     /// Unique identifier of a Case field.

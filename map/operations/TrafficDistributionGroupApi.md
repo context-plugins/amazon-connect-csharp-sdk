@@ -11,6 +11,7 @@ Accessor: `client.TrafficDistributionGroupApi` · Source: `src/AmazonConnect/Api
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateTrafficDistributionGroup(CreateTrafficDistributionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateTrafficDistributionGroupResponse`
+- **Result**: `Task<ApiResult<CreateTrafficDistributionGroupResponse, CreateTrafficDistributionGroupError>> CreateTrafficDistributionGroupAsResult(CreateTrafficDistributionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTrafficDistributionGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.TrafficDistributionGroupApi` · Source: `src/AmazonConnect/Api
 - **Signature**: `DeleteTrafficDistributionGroup(DeleteTrafficDistributionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TrafficDistributionGroupId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteTrafficDistributionGroupError>> DeleteTrafficDistributionGroupAsResult(DeleteTrafficDistributionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTrafficDistributionGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.TrafficDistributionGroupApi` · Source: `src/AmazonConnect/Api
 - **Signature**: `DescribeTrafficDistributionGroup(DescribeTrafficDistributionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `TrafficDistributionGroupId`
 - **Returns**: `DescribeTrafficDistributionGroupResponse`
+- **Result**: `Task<ApiResult<DescribeTrafficDistributionGroupResponse, DescribeTrafficDistributionGroupError>> DescribeTrafficDistributionGroupAsResult(DescribeTrafficDistributionGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTrafficDistributionGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.TrafficDistributionGroupApi` · Source: `src/AmazonConnect/Api
 - **Signature**: `ListTrafficDistributionGroups2(ListTrafficDistributionGroups2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `instanceId` ← `InstanceId`
 - **Returns**: `ListTrafficDistributionGroupsResponse`
+- **Result**: `Task<ApiResult<ListTrafficDistributionGroupsResponse, ListTrafficDistributionGroups2Error>> ListTrafficDistributionGroups2AsResult(ListTrafficDistributionGroups2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTrafficDistributionGroups2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

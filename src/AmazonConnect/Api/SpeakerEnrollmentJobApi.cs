@@ -53,6 +53,32 @@ public sealed class SpeakerEnrollmentJobApi
             cancellationToken);
 
     /// <summary>
+    /// Describe Speaker Enrollment Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DescribeSpeakerEnrollmentJobError"/> instance.</returns>
+    /// <remarks>
+    /// Describes the specified speaker enrollment job.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DescribeSpeakerEnrollmentJobError>> DescribeSpeakerEnrollmentJobAsResult(DescribeSpeakerEnrollmentJobOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/#DescribeSpeakerEnrollmentJob"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DescribeSpeakerEnrollmentJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Speaker Enrollment Jobs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -80,6 +106,32 @@ public sealed class SpeakerEnrollmentJobApi
             cancellationToken);
 
     /// <summary>
+    /// List Speaker Enrollment Jobs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ListSpeakerEnrollmentJobsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all the speaker enrollment jobs in the domain with the specified JobStatus. If JobStatus is not provided, this lists all jobs with all possible speaker enrollment job statuses.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ListSpeakerEnrollmentJobsError>> ListSpeakerEnrollmentJobsAsResult(ListSpeakerEnrollmentJobsOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/#ListSpeakerEnrollmentJobs"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            ListSpeakerEnrollmentJobsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Start Speaker Enrollment Job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -94,6 +146,32 @@ public sealed class SpeakerEnrollmentJobApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/#StartSpeakerEnrollmentJob"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            StartSpeakerEnrollmentJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Start Speaker Enrollment Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="StartSpeakerEnrollmentJobError"/> instance.</returns>
+    /// <remarks>
+    /// Starts a new batch speaker enrollment job using specified details.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, StartSpeakerEnrollmentJobError>> StartSpeakerEnrollmentJobAsResult(StartSpeakerEnrollmentJobOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/#StartSpeakerEnrollmentJob"),
             [],
             [],

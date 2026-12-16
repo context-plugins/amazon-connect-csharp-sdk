@@ -13,6 +13,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `CancelParticipantAuthentication(CancelParticipantAuthenticationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CancelParticipantAuthenticationError>> CancelParticipantAuthenticationAsResult(CancelParticipantAuthenticationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelParticipantAuthenticationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `CompleteAttachmentUpload(CompleteAttachmentUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CompleteAttachmentUploadError>> CompleteAttachmentUploadAsResult(CompleteAttachmentUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CompleteAttachmentUploadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectServiceQuotaExceededException([NotNullWhen(true)] out ParticipantConnectServiceQuotaExceededException? value)` [402] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectConflictException([NotNullWhen(true)] out ParticipantConnectConflictException? value)` [409] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `CreateParticipantConnection(CreateParticipantConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `CreateParticipantConnectionResponse`
+- **Result**: `Task<ApiResult<CreateParticipantConnectionResponse, CreateParticipantConnectionError>> CreateParticipantConnectionAsResult(CreateParticipantConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateParticipantConnectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +79,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `DescribeView(DescribeViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ViewToken`, `XAmzBearer`
 - **Returns**: `DescribeViewResponse`
+- **Result**: `Task<ApiResult<DescribeViewResponse, DescribeViewError>> DescribeViewAsResult(DescribeViewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeViewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectResourceNotFoundException([NotNullWhen(true)] out ParticipantConnectResourceNotFoundException? value)` [404] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +101,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `DisconnectParticipant(DisconnectParticipantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisconnectParticipantError>> DisconnectParticipantAsResult(DisconnectParticipantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisconnectParticipantError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +122,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `GetAttachment(GetAttachmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `GetAttachmentResponse`
+- **Result**: `Task<ApiResult<GetAttachmentResponse, GetAttachmentError>> GetAttachmentAsResult(GetAttachmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAttachmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -138,6 +144,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `GetAuthenticationUrl(GetAuthenticationUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `GetAuthenticationUrlResponse`
+- **Result**: `Task<ApiResult<GetAuthenticationUrlResponse, GetAuthenticationUrlError>> GetAuthenticationUrlAsResult(GetAuthenticationUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAuthenticationUrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -159,6 +166,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `GetTranscript(GetTranscriptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `GetTranscriptResponse`
+- **Result**: `Task<ApiResult<GetTranscriptResponse, GetTranscriptError>> GetTranscriptAsResult(GetTranscriptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTranscriptError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -180,6 +188,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `SendEvent(SendEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `SendEventResponse`
+- **Result**: `Task<ApiResult<SendEventResponse, SendEventError>> SendEventAsResult(SendEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectConflictException([NotNullWhen(true)] out ParticipantConnectConflictException? value)` [409] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -202,6 +211,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `SendMessage(SendMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `SendMessageResponse`
+- **Result**: `Task<ApiResult<SendMessageResponse, SendMessageError>> SendMessageAsResult(SendMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendMessageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -223,6 +233,7 @@ Accessor: `client.Participant` · Source: `src/AmazonConnect/Api/Participant.cs`
 - **Signature**: `StartAttachmentUpload(StartAttachmentUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzBearer`
 - **Returns**: `StartAttachmentUploadResponse`
+- **Result**: `Task<ApiResult<StartAttachmentUploadResponse, StartAttachmentUploadError>> StartAttachmentUploadAsResult(StartAttachmentUploadRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartAttachmentUploadError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParticipantConnectValidationException([NotNullWhen(true)] out ParticipantConnectValidationException? value)` [400] · `TryGetParticipantConnectServiceQuotaExceededException([NotNullWhen(true)] out ParticipantConnectServiceQuotaExceededException? value)` [402] · `TryGetParticipantConnectAccessDeniedException([NotNullWhen(true)] out ParticipantConnectAccessDeniedException? value)` [403] · `TryGetParticipantConnectThrottlingException([NotNullWhen(true)] out ParticipantConnectThrottlingException? value)` [429] · `TryGetParticipantConnectInternalServerException([NotNullWhen(true)] out ParticipantConnectInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

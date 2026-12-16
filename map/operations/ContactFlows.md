@@ -12,6 +12,7 @@ Accessor: `client.ContactFlows` · Source: `src/AmazonConnect/Api/ContactFlows.c
 - **Signature**: `AssociatePhoneNumberContactFlow(AssociatePhoneNumberContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PhoneNumberId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociatePhoneNumberContactFlowError>> AssociatePhoneNumberContactFlowAsResult(AssociatePhoneNumberContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociatePhoneNumberContactFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.ContactFlows` · Source: `src/AmazonConnect/Api/ContactFlows.c
 - **Signature**: `CreateContactFlow(CreateContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateContactFlowResponse`
+- **Result**: `Task<ApiResult<CreateContactFlowResponse, CreateContactFlowError>> CreateContactFlowAsResult(CreateContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateContactFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidContactFlowException([NotNullWhen(true)] out InvalidContactFlowException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.ContactFlows` · Source: `src/AmazonConnect/Api/ContactFlows.c
 - **Signature**: `DeleteContactFlow(DeleteContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactFlowId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteContactFlowError>> DeleteContactFlowAsResult(DeleteContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteContactFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.ContactFlows` · Source: `src/AmazonConnect/Api/ContactFlows.c
 - **Signature**: `DescribeContactFlow(DescribeContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactFlowId`
 - **Returns**: `DescribeContactFlowResponse`
+- **Result**: `Task<ApiResult<DescribeContactFlowResponse, DescribeContactFlowError>> DescribeContactFlowAsResult(DescribeContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeContactFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetContactFlowNotPublishedException([NotNullWhen(true)] out ContactFlowNotPublishedException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.ContactFlows` · Source: `src/AmazonConnect/Api/ContactFlows.c
   - required: `PhoneNumberId`, `InstanceId`
 - **Query params (wire ← C#)**: `instanceId` ← `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociatePhoneNumberContactFlowError>> DisassociatePhoneNumberContactFlowAsResult(DisassociatePhoneNumberContactFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociatePhoneNumberContactFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +117,7 @@ Accessor: `client.ContactFlows` · Source: `src/AmazonConnect/Api/ContactFlows.c
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `contactFlowTypes` ← `ContactFlowTypes`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListContactFlowsResponse`
+- **Result**: `Task<ApiResult<ListContactFlowsResponse, ListContactFlowsError>> ListContactFlowsAsResult(ListContactFlowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListContactFlowsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

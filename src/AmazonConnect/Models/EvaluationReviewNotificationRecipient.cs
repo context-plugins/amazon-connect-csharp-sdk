@@ -9,8 +9,9 @@ public record EvaluationReviewNotificationRecipient
     /// <summary>
     /// The type of notification recipient.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Type")]
-    public string Type { get; } = "USER_ID";
+    public string Type { get; private init; } = "USER_ID";
 
     [JsonPropertyName("Value")]
     public required EvaluationReviewNotificationRecipientValue Value

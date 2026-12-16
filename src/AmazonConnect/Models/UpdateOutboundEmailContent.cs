@@ -9,8 +9,9 @@ public record UpdateOutboundEmailContent
     /// <summary>
     /// The message source type. The only supported value is RAW.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("MessageSourceType")]
-    public string MessageSourceType { get; } = "RAW";
+    public string MessageSourceType { get; private init; } = "RAW";
 
     [JsonPropertyName("RawMessage")]
     public required UpdateOutboundRawMessage RawMessage

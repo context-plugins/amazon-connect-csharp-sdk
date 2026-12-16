@@ -12,6 +12,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
 - **Signature**: `BatchCreateDataTableValue(BatchCreateDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `DataTableId`
 - **Returns**: `BatchCreateDataTableValueResponse`
+- **Result**: `Task<ApiResult<BatchCreateDataTableValueResponse, BatchCreateDataTableValueError>> BatchCreateDataTableValueAsResult(BatchCreateDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchCreateDataTableValueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
 - **Signature**: `BatchDeleteDataTableValue(BatchDeleteDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `DataTableId`
 - **Returns**: `BatchDeleteDataTableValueResponse`
+- **Result**: `Task<ApiResult<BatchDeleteDataTableValueResponse, BatchDeleteDataTableValueError>> BatchDeleteDataTableValueAsResult(BatchDeleteDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDeleteDataTableValueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +59,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
 - **Signature**: `BatchDescribeDataTableValue(BatchDescribeDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `DataTableId`
 - **Returns**: `BatchDescribeDataTableValueResponse`
+- **Result**: `Task<ApiResult<BatchDescribeDataTableValueResponse, BatchDescribeDataTableValueError>> BatchDescribeDataTableValueAsResult(BatchDescribeDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDescribeDataTableValueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +81,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
 - **Signature**: `BatchUpdateDataTableValue(BatchUpdateDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `DataTableId`
 - **Returns**: `BatchUpdateDataTableValueResponse`
+- **Result**: `Task<ApiResult<BatchUpdateDataTableValueResponse, BatchUpdateDataTableValueError>> BatchUpdateDataTableValueAsResult(BatchUpdateDataTableValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchUpdateDataTableValueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +105,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
   - required: `InstanceId`, `DataTableId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `EvaluateDataTableValuesResponse`
+- **Result**: `Task<ApiResult<EvaluateDataTableValuesResponse, EvaluateDataTableValuesError>> EvaluateDataTableValuesAsResult(EvaluateDataTableValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EvaluateDataTableValuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -123,6 +128,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
   - required: `InstanceId`, `DataTableId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListDataTablePrimaryValuesResponse`
+- **Result**: `Task<ApiResult<ListDataTablePrimaryValuesResponse, ListDataTablePrimaryValuesError>> ListDataTablePrimaryValuesAsResult(ListDataTablePrimaryValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDataTablePrimaryValuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -145,6 +151,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
   - required: `InstanceId`, `DataTableId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListDataTableValuesResponse`
+- **Result**: `Task<ApiResult<ListDataTableValuesResponse, ListDataTableValuesError>> ListDataTableValuesAsResult(ListDataTableValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDataTableValuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -168,6 +175,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
   - required: `DomainName`, `ObjectTypeName`, `AttributeName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `ListObjectTypeAttributeValuesResponse`
+- **Result**: `Task<ApiResult<ListObjectTypeAttributeValuesResponse, ListObjectTypeAttributeValuesError>> ListObjectTypeAttributeValuesAsResult(ListObjectTypeAttributeValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListObjectTypeAttributeValuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -189,6 +197,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
 - **Signature**: `ListProfileAttributeValues(ListProfileAttributeValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `AttributeName`
 - **Returns**: `ProfileAttributeValuesResponse`
+- **Result**: `Task<ApiResult<ProfileAttributeValuesResponse, ListProfileAttributeValuesError>> ListProfileAttributeValuesAsResult(ListProfileAttributeValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListProfileAttributeValuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -209,6 +218,7 @@ Accessor: `client.Values` · Source: `src/AmazonConnect/Api/Values.cs` · 10 ope
 - **Signature**: `UpdateDataTablePrimaryValues(UpdateDataTablePrimaryValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `DataTableId`
 - **Returns**: `UpdateDataTablePrimaryValuesResponse`
+- **Result**: `Task<ApiResult<UpdateDataTablePrimaryValuesResponse, UpdateDataTablePrimaryValuesError>> UpdateDataTablePrimaryValuesAsResult(UpdateDataTablePrimaryValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDataTablePrimaryValuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

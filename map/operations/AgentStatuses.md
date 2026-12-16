@@ -13,6 +13,7 @@ Accessor: `client.AgentStatuses` · Source: `src/AmazonConnect/Api/AgentStatuses
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `AgentStatusTypes` ← `AgentStatusTypes`
 - **Returns**: `ListAgentStatusResponse`
+- **Result**: `Task<ApiResult<ListAgentStatusResponse, ListAgentStatuses2Error>> ListAgentStatuses2AsResult(ListAgentStatuses2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAgentStatuses2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

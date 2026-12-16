@@ -13,6 +13,7 @@ Accessor: `client.RecommenderSchemas` · Source: `src/AmazonConnect/Api/Recommen
 - **Signature**: `CreateRecommenderSchema(CreateRecommenderSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `RecommenderSchemaName`
 - **Returns**: `CreateRecommenderSchemaResponse`
+- **Result**: `Task<ApiResult<CreateRecommenderSchemaResponse, CreateRecommenderSchemaError>> CreateRecommenderSchemaAsResult(CreateRecommenderSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRecommenderSchemaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.RecommenderSchemas` · Source: `src/AmazonConnect/Api/Recommen
 - **Signature**: `DeleteRecommenderSchema(DeleteRecommenderSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `RecommenderSchemaName`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteRecommenderSchemaError>> DeleteRecommenderSchemaAsResult(DeleteRecommenderSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRecommenderSchemaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.RecommenderSchemas` · Source: `src/AmazonConnect/Api/Recommen
 - **Signature**: `GetRecommenderSchema(GetRecommenderSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `RecommenderSchemaName`
 - **Returns**: `GetRecommenderSchemaResponse`
+- **Result**: `Task<ApiResult<GetRecommenderSchemaResponse, GetRecommenderSchemaError>> GetRecommenderSchemaAsResult(GetRecommenderSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRecommenderSchemaError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +80,7 @@ Accessor: `client.RecommenderSchemas` · Source: `src/AmazonConnect/Api/Recommen
   - required: `DomainName`
 - **Query params (wire ← C#)**: `max-results` ← `MaxResults`, `next-token` ← `NextToken`
 - **Returns**: `ListRecommenderSchemasResponse`
+- **Result**: `Task<ApiResult<ListRecommenderSchemasResponse, ListRecommenderSchemasError>> ListRecommenderSchemasAsResult(ListRecommenderSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRecommenderSchemasError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

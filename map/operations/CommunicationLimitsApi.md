@@ -14,6 +14,7 @@ Accessor: `client.CommunicationLimitsApi` · Source: `src/AmazonConnect/Api/Comm
   - required: `Id`, `Config`
 - **Query params (wire ← C#)**: `config` ← `Config`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteCampaignCommunicationLimitsError>> DeleteCampaignCommunicationLimitsAsResult(DeleteCampaignCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCampaignCommunicationLimitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.CommunicationLimitsApi` · Source: `src/AmazonConnect/Api/Comm
 - **Signature**: `GetInstanceCommunicationLimits(GetInstanceCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `GetInstanceCommunicationLimitsResponse`
+- **Result**: `Task<ApiResult<GetInstanceCommunicationLimitsResponse, GetInstanceCommunicationLimitsError>> GetInstanceCommunicationLimitsAsResult(GetInstanceCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInstanceCommunicationLimitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.CommunicationLimitsApi` · Source: `src/AmazonConnect/Api/Comm
 - **Signature**: `PutInstanceCommunicationLimits(PutInstanceCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConnectInstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, PutInstanceCommunicationLimitsError>> PutInstanceCommunicationLimitsAsResult(PutInstanceCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutInstanceCommunicationLimitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.CommunicationLimitsApi` · Source: `src/AmazonConnect/Api/Comm
 - **Signature**: `UpdateCampaignCommunicationLimits(UpdateCampaignCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateCampaignCommunicationLimitsError>> UpdateCampaignCommunicationLimitsAsResult(UpdateCampaignCommunicationLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignCommunicationLimitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

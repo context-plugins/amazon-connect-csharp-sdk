@@ -13,6 +13,7 @@ Accessor: `client.SpeakerEnrollmentJobApi` · Source: `src/AmazonConnect/Api/Spe
 - **Signature**: `DescribeSpeakerEnrollmentJob(DescribeSpeakerEnrollmentJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeSpeakerEnrollmentJobError>> DescribeSpeakerEnrollmentJobAsResult(DescribeSpeakerEnrollmentJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeSpeakerEnrollmentJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SpeakerEnrollmentJobApi` · Source: `src/AmazonConnect/Api/Spe
 - **Signature**: `ListSpeakerEnrollmentJobs(ListSpeakerEnrollmentJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListSpeakerEnrollmentJobsError>> ListSpeakerEnrollmentJobsAsResult(ListSpeakerEnrollmentJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSpeakerEnrollmentJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.SpeakerEnrollmentJobApi` · Source: `src/AmazonConnect/Api/Spe
 - **Signature**: `StartSpeakerEnrollmentJob(StartSpeakerEnrollmentJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartSpeakerEnrollmentJobError>> StartSpeakerEnrollmentJobAsResult(StartSpeakerEnrollmentJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartSpeakerEnrollmentJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 402, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

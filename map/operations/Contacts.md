@@ -12,6 +12,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `BatchPutContact(BatchPutContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `BatchPutContactResponse`
+- **Result**: `Task<ApiResult<BatchPutContactResponse, BatchPutContactError>> BatchPutContactAsResult(BatchPutContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchPutContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateContact(CreateContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateContactResponse`
+- **Result**: `Task<ApiResult<CreateContactResponse, CreateContactError>> CreateContactAsResult(CreateContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateParticipant(CreateParticipantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateParticipantResponse`
+- **Result**: `Task<ApiResult<CreateParticipantResponse, CreateParticipantError>> CreateParticipantAsResult(CreateParticipantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateParticipantError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +80,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `CreatePersistentContactAssociation(CreatePersistentContactAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `InitialContactId`
 - **Returns**: `CreatePersistentContactAssociationResponse`
+- **Result**: `Task<ApiResult<CreatePersistentContactAssociationResponse, CreatePersistentContactAssociationError>> CreatePersistentContactAssociationAsResult(CreatePersistentContactAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePersistentContactAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -98,6 +102,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `DeleteContactData(DeleteContactDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteContactDataError>> DeleteContactDataAsResult(DeleteContactDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteContactDataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetContactNotTerminatedException([NotNullWhen(true)] out ContactNotTerminatedException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -118,6 +123,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `DescribeContact(DescribeContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactId`
 - **Returns**: `DescribeContactResponse`
+- **Result**: `Task<ApiResult<DescribeContactResponse, DescribeContactError>> DescribeContactAsResult(DescribeContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -137,6 +143,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `DismissUserContact(DismissUserContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `InstanceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DismissUserContactError>> DismissUserContactAsResult(DismissUserContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DismissUserContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -157,6 +164,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `GetContactAttributes(GetContactAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `InitialContactId`
 - **Returns**: `GetContactAttributesResponse`
+- **Result**: `Task<ApiResult<GetContactAttributesResponse, GetContactAttributesError>> GetContactAttributesAsResult(GetContactAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetContactAttributesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -176,6 +184,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
   - required: `InstanceId`, `ContactId`
 - **Query params (wire ← C#)**: `contactId` ← `ContactId`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListAssociatedContactsResponse`
+- **Result**: `Task<ApiResult<ListAssociatedContactsResponse, ListAssociatedContactsError>> ListAssociatedContactsAsResult(ListAssociatedContactsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssociatedContactsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -196,6 +205,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
   - required: `InstanceId`, `ContactId`, `ReferenceTypes`
 - **Query params (wire ← C#)**: `referenceTypes` ← `ReferenceTypes`, `nextToken` ← `NextToken`
 - **Returns**: `ListContactReferencesResponse`
+- **Result**: `Task<ApiResult<ListContactReferencesResponse, ListContactReferencesError>> ListContactReferencesAsResult(ListContactReferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListContactReferencesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -216,6 +226,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `ListRealtimeContactAnalysisSegmentsV2(ListRealtimeContactAnalysisSegmentsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactId`
 - **Returns**: `ListRealtimeContactAnalysisSegmentsV2Response`
+- **Result**: `Task<ApiResult<ListRealtimeContactAnalysisSegmentsV2Response, ListRealtimeContactAnalysisSegmentsV2Error>> ListRealtimeContactAnalysisSegmentsV2AsResult(ListRealtimeContactAnalysisSegmentsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRealtimeContactAnalysisSegmentsV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetOutputTypeNotFoundException([NotNullWhen(true)] out OutputTypeNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -236,6 +247,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `MonitorContact(MonitorContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `MonitorContactResponse`
+- **Result**: `Task<ApiResult<MonitorContactResponse, MonitorContactError>> MonitorContactAsResult(MonitorContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MonitorContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -258,6 +270,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `PauseContact(PauseContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, PauseContactError>> PauseContactAsResult(PauseContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PauseContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -278,6 +291,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `ResumeContact(ResumeContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, ResumeContactError>> ResumeContactAsResult(ResumeContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResumeContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -298,6 +312,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `ResumeContactRecording(ResumeContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, ResumeContactRecordingError>> ResumeContactRecordingAsResult(ResumeContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResumeContactRecordingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -315,6 +330,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchContacts(SearchContactsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchContactsResponse`
+- **Result**: `Task<ApiResult<SearchContactsResponse, SearchContactsError>> SearchContactsAsResult(SearchContactsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchContactsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -334,6 +350,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartAssistantContact(StartAssistantContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartAssistantContactResponse`
+- **Result**: `Task<ApiResult<StartAssistantContactResponse, StartAssistantContactError>> StartAssistantContactAsResult(StartAssistantContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartAssistantContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -354,6 +371,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartChatContact(StartChatContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartChatContactResponse`
+- **Result**: `Task<ApiResult<StartChatContactResponse, StartChatContactError>> StartChatContactAsResult(StartChatContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartChatContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -374,6 +392,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `StartContactConversationalAnalyticsJob(StartContactConversationalAnalyticsJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactId`
 - **Returns**: `StartContactConversationalAnalyticsJobResponse`
+- **Result**: `Task<ApiResult<StartContactConversationalAnalyticsJobResponse, StartContactConversationalAnalyticsJobError>> StartContactConversationalAnalyticsJobAsResult(StartContactConversationalAnalyticsJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartContactConversationalAnalyticsJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -395,6 +414,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartContactMediaProcessing(StartContactMediaProcessingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StartContactMediaProcessingError>> StartContactMediaProcessingAsResult(StartContactMediaProcessingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartContactMediaProcessingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -415,6 +435,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartContactRecording(StartContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StartContactRecordingError>> StartContactRecordingAsResult(StartContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartContactRecordingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -432,6 +453,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartContactStreaming(StartContactStreamingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartContactStreamingResponse`
+- **Result**: `Task<ApiResult<StartContactStreamingResponse, StartContactStreamingError>> StartContactStreamingAsResult(StartContactStreamingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartContactStreamingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -451,6 +473,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartEmailContact(StartEmailContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartEmailContactResponse`
+- **Result**: `Task<ApiResult<StartEmailContactResponse, StartEmailContactError>> StartEmailContactAsResult(StartEmailContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartEmailContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -473,6 +496,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartOutboundChatContact(StartOutboundChatContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartOutboundChatContactResponse`
+- **Result**: `Task<ApiResult<StartOutboundChatContactResponse, StartOutboundChatContactError>> StartOutboundChatContactAsResult(StartOutboundChatContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartOutboundChatContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -494,6 +518,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartOutboundEmailContact(StartOutboundEmailContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartOutboundEmailContactResponse`
+- **Result**: `Task<ApiResult<StartOutboundEmailContactResponse, StartOutboundEmailContactError>> StartOutboundEmailContactAsResult(StartOutboundEmailContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartOutboundEmailContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -516,6 +541,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartOutboundVoiceContact(StartOutboundVoiceContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartOutboundVoiceContactResponse`
+- **Result**: `Task<ApiResult<StartOutboundVoiceContactResponse, StartOutboundVoiceContactError>> StartOutboundVoiceContactAsResult(StartOutboundVoiceContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartOutboundVoiceContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetDestinationNotAllowedException([NotNullWhen(true)] out DestinationNotAllowedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -536,6 +562,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartScreenSharing(StartScreenSharingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StartScreenSharingError>> StartScreenSharingAsResult(StartScreenSharingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartScreenSharingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -555,6 +582,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartTaskContact(StartTaskContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartTaskContactResponse`
+- **Result**: `Task<ApiResult<StartTaskContactResponse, StartTaskContactError>> StartTaskContactAsResult(StartTaskContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartTaskContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -575,6 +603,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartWebRtcContact(StartWebRtcContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartWebRtcContactResponse`
+- **Result**: `Task<ApiResult<StartWebRtcContactResponse, StartWebRtcContactError>> StartWebRtcContactAsResult(StartWebRtcContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartWebRtcContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -595,6 +624,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StopContact(StopContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopContactError>> StopContactAsResult(StopContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetContactNotFoundException([NotNullWhen(true)] out ContactNotFoundException? value)` [410] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -613,6 +643,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StopContactMediaProcessing(StopContactMediaProcessingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopContactMediaProcessingError>> StopContactMediaProcessingAsResult(StopContactMediaProcessingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopContactMediaProcessingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -632,6 +663,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StopContactRecording(StopContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopContactRecordingError>> StopContactRecordingAsResult(StopContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopContactRecordingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -649,6 +681,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `StopContactStreaming(StopContactStreamingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopContactStreamingError>> StopContactStreamingAsResult(StopContactStreamingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopContactStreamingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -666,6 +699,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `SuspendContactRecording(SuspendContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, SuspendContactRecordingError>> SuspendContactRecordingAsResult(SuspendContactRecordingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SuspendContactRecordingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -683,6 +717,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `TagContact(TagContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, TagContactError>> TagContactAsResult(TagContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -701,6 +736,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `TransferContact(TransferContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TransferContactResponse`
+- **Result**: `Task<ApiResult<TransferContactResponse, TransferContactError>> TransferContactAsResult(TransferContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TransferContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -725,6 +761,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
   - required: `ContactId`, `InstanceId`, `TagKeys`
 - **Query params (wire ← C#)**: `TagKeys` ← `TagKeys`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UntagContactError>> UntagContactAsResult(UntagContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -743,6 +780,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `UpdateContact(UpdateContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateContactError>> UpdateContactAsResult(UpdateContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -763,6 +801,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateContactAttributes(UpdateContactAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateContactAttributesError>> UpdateContactAttributesAsResult(UpdateContactAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContactAttributesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -780,6 +819,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateContactSchedule(UpdateContactScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateContactScheduleError>> UpdateContactScheduleAsResult(UpdateContactScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContactScheduleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -798,6 +838,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateContactTaskTemplate(UpdateContactTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateContactTaskTemplateError>> UpdateContactTaskTemplateAsResult(UpdateContactTaskTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContactTaskTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -818,6 +859,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateParticipantAuthentication(UpdateParticipantAuthenticationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateParticipantAuthenticationError>> UpdateParticipantAuthenticationAsResult(UpdateParticipantAuthenticationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateParticipantAuthenticationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -838,6 +880,7 @@ Accessor: `client.Contacts` · Source: `src/AmazonConnect/Api/Contacts.cs` · 43
 - **Signature**: `UpdateParticipantRoleConfig(UpdateParticipantRoleConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateParticipantRoleConfigError>> UpdateParticipantRoleConfigAsResult(UpdateParticipantRoleConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateParticipantRoleConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

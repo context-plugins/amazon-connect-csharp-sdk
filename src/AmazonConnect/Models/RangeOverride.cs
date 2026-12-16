@@ -21,8 +21,9 @@ public record RangeOverride
     /// <summary>
     /// The unit for start and end.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Unit")]
-    public string Unit { get; } = "DAYS";
+    public string Unit { get; private init; } = "DAYS";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

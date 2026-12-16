@@ -12,6 +12,7 @@ Accessor: `client.ContactEvaluations` · Source: `src/AmazonConnect/Api/ContactE
 - **Signature**: `DeleteContactEvaluation(DeleteContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `EvaluationId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteContactEvaluationError>> DeleteContactEvaluationAsResult(DeleteContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteContactEvaluationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.ContactEvaluations` · Source: `src/AmazonConnect/Api/ContactE
 - **Signature**: `DescribeContactEvaluation(DescribeContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `EvaluationId`
 - **Returns**: `DescribeContactEvaluationResponse`
+- **Result**: `Task<ApiResult<DescribeContactEvaluationResponse, DescribeContactEvaluationError>> DescribeContactEvaluationAsResult(DescribeContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeContactEvaluationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.ContactEvaluations` · Source: `src/AmazonConnect/Api/ContactE
   - required: `InstanceId`, `ContactId`
 - **Query params (wire ← C#)**: `contactId` ← `ContactId`, `nextToken` ← `NextToken`
 - **Returns**: `ListContactEvaluationsResponse`
+- **Result**: `Task<ApiResult<ListContactEvaluationsResponse, ListContactEvaluationsError>> ListContactEvaluationsAsResult(ListContactEvaluationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListContactEvaluationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +73,7 @@ Accessor: `client.ContactEvaluations` · Source: `src/AmazonConnect/Api/ContactE
 - **Signature**: `StartContactEvaluation(StartContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `StartContactEvaluationResponse`
+- **Result**: `Task<ApiResult<StartContactEvaluationResponse, StartContactEvaluationError>> StartContactEvaluationAsResult(StartContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartContactEvaluationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.ContactEvaluations` · Source: `src/AmazonConnect/Api/ContactE
 - **Signature**: `UpdateContactEvaluation(UpdateContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `EvaluationId`
 - **Returns**: `UpdateContactEvaluationResponse`
+- **Result**: `Task<ApiResult<UpdateContactEvaluationResponse, UpdateContactEvaluationError>> UpdateContactEvaluationAsResult(UpdateContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContactEvaluationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

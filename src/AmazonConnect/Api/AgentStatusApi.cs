@@ -54,6 +54,32 @@ public sealed class AgentStatusApi
             cancellationToken);
 
     /// <summary>
+    /// Create Agent Status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateAgentStatusResponse"/> of <see cref="CreateAgentStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Creates an agent status for the specified Connect Customer instance.
+    /// </remarks>
+    public Task<ApiResult<CreateAgentStatusResponse, CreateAgentStatusError>> CreateAgentStatusAsResult(CreateAgentStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/agent-status/{InstanceId}"),
+            [new TemplateParam("InstanceId", request.InstanceId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateAgentStatusResponse>(),
+            CreateAgentStatusError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Describe Agent Status
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,35 @@ public sealed class AgentStatusApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/agent-status/{InstanceId}/{AgentStatusId}"),
+            [
+                new TemplateParam("InstanceId", request.InstanceId),
+                new TemplateParam("AgentStatusId", request.AgentStatusId),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeAgentStatusResponse>(),
+            DescribeAgentStatusError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Agent Status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeAgentStatusResponse"/> of <see cref="DescribeAgentStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Describes an agent status.
+    /// </remarks>
+    public Task<ApiResult<DescribeAgentStatusResponse, DescribeAgentStatusError>> DescribeAgentStatusAsResult(DescribeAgentStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/agent-status/{InstanceId}/{AgentStatusId}"),
             [
                 new TemplateParam("InstanceId", request.InstanceId),
@@ -115,6 +170,36 @@ public sealed class AgentStatusApi
             cancellationToken);
 
     /// <summary>
+    /// List Agent Statuses
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListAgentStatusResponse"/> of <see cref="ListAgentStatusesError"/> instance.</returns>
+    /// <remarks>
+    /// Lists agent statuses.
+    /// </remarks>
+    public Task<ApiResult<ListAgentStatusResponse, ListAgentStatusesError>> ListAgentStatusesAsResult(ListAgentStatusesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/agent-status/{InstanceId}"),
+            [new TemplateParam("InstanceId", request.InstanceId)],
+            [
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+                new Param("AgentStatusTypes", request.AgentStatusTypes),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListAgentStatusResponse>(),
+            ListAgentStatusesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Agent Status
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -129,6 +214,35 @@ public sealed class AgentStatusApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/agent-status/{InstanceId}/{AgentStatusId}"),
+            [
+                new TemplateParam("InstanceId", request.InstanceId),
+                new TemplateParam("AgentStatusId", request.AgentStatusId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            UpdateAgentStatusError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Agent Status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="UpdateAgentStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Updates agent status.
+    /// </remarks>
+    public Task<ApiResult<string, UpdateAgentStatusError>> UpdateAgentStatusAsResult(UpdateAgentStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/agent-status/{InstanceId}/{AgentStatusId}"),
             [
                 new TemplateParam("InstanceId", request.InstanceId),

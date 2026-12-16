@@ -53,6 +53,32 @@ public sealed class FraudsterRegistrationJobApi
             cancellationToken);
 
     /// <summary>
+    /// Describe Fraudster Registration Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DescribeFraudsterRegistrationJobError"/> instance.</returns>
+    /// <remarks>
+    /// Describes the specified fraudster registration job.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DescribeFraudsterRegistrationJobError>> DescribeFraudsterRegistrationJobAsResult(DescribeFraudsterRegistrationJobOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/#DescribeFraudsterRegistrationJob"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DescribeFraudsterRegistrationJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Fraudster Registration Jobs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -80,6 +106,32 @@ public sealed class FraudsterRegistrationJobApi
             cancellationToken);
 
     /// <summary>
+    /// List Fraudster Registration Jobs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ListFraudsterRegistrationJobsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all the fraudster registration jobs in the domain with the given JobStatus. If JobStatus is not provided, this lists all fraudster registration jobs in the given domain.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ListFraudsterRegistrationJobsError>> ListFraudsterRegistrationJobsAsResult(ListFraudsterRegistrationJobsOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/#ListFraudsterRegistrationJobs"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            ListFraudsterRegistrationJobsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Start Fraudster Registration Job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -94,6 +146,32 @@ public sealed class FraudsterRegistrationJobApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/#StartFraudsterRegistrationJob"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            StartFraudsterRegistrationJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Start Fraudster Registration Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="StartFraudsterRegistrationJobError"/> instance.</returns>
+    /// <remarks>
+    /// Starts a new batch fraudster registration job using provided details.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, StartFraudsterRegistrationJobError>> StartFraudsterRegistrationJobAsResult(StartFraudsterRegistrationJobOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/#StartFraudsterRegistrationJob"),
             [],
             [],

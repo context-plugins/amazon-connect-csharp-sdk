@@ -20,8 +20,9 @@ public record PreEvaluationFilter
     /// <summary>
     /// The type of filter to apply. Valid values: TAG.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("FilterType")]
-    public string FilterType { get; } = "TAG";
+    public string FilterType { get; private init; } = "TAG";
 
     /// <summary>
     /// The key of the attribute to filter on. For tag filters, this is the tag key.
@@ -46,8 +47,9 @@ public record PreEvaluationFilter
     /// <summary>
     /// The comparison operator for the filter condition. Valid values: EQUALS.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Operator")]
-    public string Operator { get; } = "EQUALS";
+    public string Operator { get; private init; } = "EQUALS";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

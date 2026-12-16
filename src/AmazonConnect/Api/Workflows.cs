@@ -56,6 +56,32 @@ public sealed class Workflows
             cancellationToken);
 
     /// <summary>
+    /// Create Integration Workflow
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateIntegrationWorkflowResponse"/> of <see cref="CreateIntegrationWorkflowError"/> instance.</returns>
+    /// <remarks>
+    /// Creates an integration workflow. An integration workflow is an async process which ingests historic data and sets up an integration for ongoing updates. The supported Amazon AppFlow sources are Salesforce, ServiceNow, and Marketo.
+    /// </remarks>
+    public Task<ApiResult<CreateIntegrationWorkflowResponse, CreateIntegrationWorkflowError>> CreateIntegrationWorkflowAsResult(CreateIntegrationWorkflowRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Secondary("/domains/{DomainName}/workflows/integrations"),
+            [new TemplateParam("DomainName", request.DomainName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateIntegrationWorkflowResponse>(),
+            CreateIntegrationWorkflowError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Workflow
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,32 @@ public sealed class Workflows
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Secondary("/domains/{DomainName}/workflows/{WorkflowId}"),
+            [new TemplateParam("DomainName", request.DomainName), new TemplateParam("WorkflowId", request.WorkflowId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteWorkflowError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Workflow
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteWorkflowError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the specified workflow and all its corresponding resources. This is an async process.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteWorkflowError>> DeleteWorkflowAsResult(DeleteWorkflowRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Secondary("/domains/{DomainName}/workflows/{WorkflowId}"),
             [new TemplateParam("DomainName", request.DomainName), new TemplateParam("WorkflowId", request.WorkflowId)],
             [],
@@ -110,6 +162,32 @@ public sealed class Workflows
             cancellationToken);
 
     /// <summary>
+    /// Get Workflow
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetWorkflowResponse"/> of <see cref="GetWorkflowError"/> instance.</returns>
+    /// <remarks>
+    /// Get details of specified workflow.
+    /// </remarks>
+    public Task<ApiResult<GetWorkflowResponse, GetWorkflowError>> GetWorkflowAsResult(GetWorkflowRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Secondary("/domains/{DomainName}/workflows/{WorkflowId}"),
+            [new TemplateParam("DomainName", request.DomainName), new TemplateParam("WorkflowId", request.WorkflowId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetWorkflowResponse>(),
+            GetWorkflowError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Workflows
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -124,6 +202,32 @@ public sealed class Workflows
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Secondary("/domains/{DomainName}/workflows"),
+            [new TemplateParam("DomainName", request.DomainName)],
+            [new Param("next-token", request.NextToken), new Param("max-results", request.MaxResults)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListWorkflowsResponse>(),
+            ListWorkflowsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Workflows
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListWorkflowsResponse"/> of <see cref="ListWorkflowsError"/> instance.</returns>
+    /// <remarks>
+    /// Query to list all workflows.
+    /// </remarks>
+    public Task<ApiResult<ListWorkflowsResponse, ListWorkflowsError>> ListWorkflowsAsResult(ListWorkflowsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Secondary("/domains/{DomainName}/workflows"),
             [new TemplateParam("DomainName", request.DomainName)],
             [new Param("next-token", request.NextToken), new Param("max-results", request.MaxResults)],

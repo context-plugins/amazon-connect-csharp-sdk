@@ -12,6 +12,7 @@ Accessor: `client.UserHierarchyGroups` · Source: `src/AmazonConnect/Api/UserHie
 - **Signature**: `CreateUserHierarchyGroup(CreateUserHierarchyGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateUserHierarchyGroupResponse`
+- **Result**: `Task<ApiResult<CreateUserHierarchyGroupResponse, CreateUserHierarchyGroupError>> CreateUserHierarchyGroupAsResult(CreateUserHierarchyGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateUserHierarchyGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.UserHierarchyGroups` · Source: `src/AmazonConnect/Api/UserHie
 - **Signature**: `DeleteUserHierarchyGroup(DeleteUserHierarchyGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `HierarchyGroupId`, `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteUserHierarchyGroupError>> DeleteUserHierarchyGroupAsResult(DeleteUserHierarchyGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteUserHierarchyGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseException([NotNullWhen(true)] out ResourceInUseException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.UserHierarchyGroups` · Source: `src/AmazonConnect/Api/UserHie
 - **Signature**: `DescribeUserHierarchyGroup(DescribeUserHierarchyGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `HierarchyGroupId`, `InstanceId`
 - **Returns**: `DescribeUserHierarchyGroupResponse`
+- **Result**: `Task<ApiResult<DescribeUserHierarchyGroupResponse, DescribeUserHierarchyGroupError>> DescribeUserHierarchyGroupAsResult(DescribeUserHierarchyGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeUserHierarchyGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

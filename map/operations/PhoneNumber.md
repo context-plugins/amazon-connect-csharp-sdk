@@ -11,6 +11,7 @@ Accessor: `client.PhoneNumber` · Source: `src/AmazonConnect/Api/PhoneNumber.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `ClaimPhoneNumber(ClaimPhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ClaimPhoneNumberResponse`
+- **Result**: `Task<ApiResult<ClaimPhoneNumberResponse, ClaimPhoneNumberError>> ClaimPhoneNumberAsResult(ClaimPhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ClaimPhoneNumberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.PhoneNumber` · Source: `src/AmazonConnect/Api/PhoneNumber.cs`
 - **Signature**: `DescribePhoneNumber(DescribePhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PhoneNumberId`
 - **Returns**: `DescribePhoneNumberResponse`
+- **Result**: `Task<ApiResult<DescribePhoneNumberResponse, DescribePhoneNumberError>> DescribePhoneNumberAsResult(DescribePhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePhoneNumberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.PhoneNumber` · Source: `src/AmazonConnect/Api/PhoneNumber.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `ImportPhoneNumber(ImportPhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ImportPhoneNumberResponse`
+- **Result**: `Task<ApiResult<ImportPhoneNumberResponse, ImportPhoneNumberError>> ImportPhoneNumberAsResult(ImportPhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ImportPhoneNumberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.PhoneNumber` · Source: `src/AmazonConnect/Api/PhoneNumber.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListPhoneNumbersV2(ListPhoneNumbersV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListPhoneNumbersV2Response`
+- **Result**: `Task<ApiResult<ListPhoneNumbersV2Response, ListPhoneNumbersV2Error>> ListPhoneNumbersV2AsResult(ListPhoneNumbersV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPhoneNumbersV2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +99,7 @@ Accessor: `client.PhoneNumber` · Source: `src/AmazonConnect/Api/PhoneNumber.cs`
   - required: `PhoneNumberId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, ReleasePhoneNumberError>> ReleasePhoneNumberAsResult(ReleasePhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReleasePhoneNumberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +119,7 @@ Accessor: `client.PhoneNumber` · Source: `src/AmazonConnect/Api/PhoneNumber.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchAvailablePhoneNumbers(SearchAvailablePhoneNumbersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchAvailablePhoneNumbersResponse`
+- **Result**: `Task<ApiResult<SearchAvailablePhoneNumbersResponse, SearchAvailablePhoneNumbersError>> SearchAvailablePhoneNumbersAsResult(SearchAvailablePhoneNumbersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchAvailablePhoneNumbersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -134,6 +140,7 @@ Accessor: `client.PhoneNumber` · Source: `src/AmazonConnect/Api/PhoneNumber.cs`
 - **Signature**: `UpdatePhoneNumber(UpdatePhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PhoneNumberId`
 - **Returns**: `UpdatePhoneNumberResponse`
+- **Result**: `Task<ApiResult<UpdatePhoneNumberResponse, UpdatePhoneNumberError>> UpdatePhoneNumberAsResult(UpdatePhoneNumberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePhoneNumberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

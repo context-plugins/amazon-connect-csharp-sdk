@@ -12,6 +12,7 @@ Accessor: `client.StorageConfig` · Source: `src/AmazonConnect/Api/StorageConfig
 - **Signature**: `AssociateInstanceStorageConfig(AssociateInstanceStorageConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `AssociateInstanceStorageConfigResponse`
+- **Result**: `Task<ApiResult<AssociateInstanceStorageConfigResponse, AssociateInstanceStorageConfigError>> AssociateInstanceStorageConfigAsResult(AssociateInstanceStorageConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateInstanceStorageConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.StorageConfig` · Source: `src/AmazonConnect/Api/StorageConfig
   - required: `InstanceId`, `AssociationId`, `ResourceType`
 - **Query params (wire ← C#)**: `resourceType` ← `ResourceType`
 - **Returns**: `DescribeInstanceStorageConfigResponse`
+- **Result**: `Task<ApiResult<DescribeInstanceStorageConfigResponse, DescribeInstanceStorageConfigError>> DescribeInstanceStorageConfigAsResult(DescribeInstanceStorageConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeInstanceStorageConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.StorageConfig` · Source: `src/AmazonConnect/Api/StorageConfig
   - required: `InstanceId`, `AssociationId`, `ResourceType`
 - **Query params (wire ← C#)**: `resourceType` ← `ResourceType`, `clientToken` ← `ClientToken`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateInstanceStorageConfigError>> DisassociateInstanceStorageConfigAsResult(DisassociateInstanceStorageConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateInstanceStorageConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.StorageConfig` · Source: `src/AmazonConnect/Api/StorageConfig
   - required: `InstanceId`, `ResourceType`
 - **Query params (wire ← C#)**: `resourceType` ← `ResourceType`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListInstanceStorageConfigsResponse`
+- **Result**: `Task<ApiResult<ListInstanceStorageConfigsResponse, ListInstanceStorageConfigs2Error>> ListInstanceStorageConfigs2AsResult(ListInstanceStorageConfigs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInstanceStorageConfigs2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +100,7 @@ Accessor: `client.StorageConfig` · Source: `src/AmazonConnect/Api/StorageConfig
   - required: `InstanceId`, `AssociationId`, `ResourceType`
 - **Query params (wire ← C#)**: `resourceType` ← `ResourceType`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateInstanceStorageConfigError>> UpdateInstanceStorageConfigAsResult(UpdateInstanceStorageConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateInstanceStorageConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

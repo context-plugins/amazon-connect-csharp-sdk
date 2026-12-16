@@ -54,6 +54,32 @@ public sealed class SecurityProfiles
             cancellationToken);
 
     /// <summary>
+    /// Create Security Profile
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateSecurityProfileResponse"/> of <see cref="CreateSecurityProfileError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a security profile. For information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
+    /// </remarks>
+    public Task<ApiResult<CreateSecurityProfileResponse, CreateSecurityProfileError>> CreateSecurityProfileAsResult(CreateSecurityProfileRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/security-profiles/{InstanceId}"),
+            [new TemplateParam("InstanceId", request.InstanceId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateSecurityProfileResponse>(),
+            CreateSecurityProfileError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Security Profile
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,35 @@ public sealed class SecurityProfiles
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/security-profiles/{InstanceId}/{SecurityProfileId}"),
+            [
+                new TemplateParam("InstanceId", request.InstanceId),
+                new TemplateParam("SecurityProfileId", request.SecurityProfileId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<string>(),
+            DeleteSecurityProfileError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Security Profile
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="DeleteSecurityProfileError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a security profile.
+    /// </remarks>
+    public Task<ApiResult<string, DeleteSecurityProfileError>> DeleteSecurityProfileAsResult(DeleteSecurityProfileRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/security-profiles/{InstanceId}/{SecurityProfileId}"),
             [
                 new TemplateParam("InstanceId", request.InstanceId),
@@ -114,6 +169,35 @@ public sealed class SecurityProfiles
             cancellationToken);
 
     /// <summary>
+    /// Describe Security Profile
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeSecurityProfileResponse"/> of <see cref="DescribeSecurityProfileError"/> instance.</returns>
+    /// <remarks>
+    /// Gets basic information about the security profile. For information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
+    /// </remarks>
+    public Task<ApiResult<DescribeSecurityProfileResponse, DescribeSecurityProfileError>> DescribeSecurityProfileAsResult(DescribeSecurityProfileRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/security-profiles/{InstanceId}/{SecurityProfileId}"),
+            [
+                new TemplateParam("SecurityProfileId", request.SecurityProfileId),
+                new TemplateParam("InstanceId", request.InstanceId),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeSecurityProfileResponse>(),
+            DescribeSecurityProfileError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Security Profiles
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -128,6 +212,32 @@ public sealed class SecurityProfiles
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/security-profiles-summary/{InstanceId}"),
+            [new TemplateParam("InstanceId", request.InstanceId)],
+            [new Param("nextToken", request.NextToken), new Param("maxResults", request.MaxResults)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListSecurityProfilesResponse>(),
+            ListSecurityProfiles2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Security Profiles
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListSecurityProfilesResponse"/> of <see cref="ListSecurityProfiles2Error"/> instance.</returns>
+    /// <remarks>
+    /// Provides summary information about the security profiles for the specified Connect Customer instance. For more information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
+    /// </remarks>
+    public Task<ApiResult<ListSecurityProfilesResponse, ListSecurityProfiles2Error>> ListSecurityProfiles2AsResult(ListSecurityProfiles2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/security-profiles-summary/{InstanceId}"),
             [new TemplateParam("InstanceId", request.InstanceId)],
             [new Param("nextToken", request.NextToken), new Param("maxResults", request.MaxResults)],
@@ -171,6 +281,35 @@ public sealed class SecurityProfiles
             cancellationToken);
 
     /// <summary>
+    /// Update Security Profile
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="UpdateSecurityProfileError"/> instance.</returns>
+    /// <remarks>
+    /// Updates a security profile. For information about security profiles, see Security Profiles in the Connect Customer Administrator Guide. For a mapping of the API name and user interface name of the security profile permissions, see List of security profile permissions.
+    /// </remarks>
+    public Task<ApiResult<string, UpdateSecurityProfileError>> UpdateSecurityProfileAsResult(UpdateSecurityProfileRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/security-profiles/{InstanceId}/{SecurityProfileId}"),
+            [
+                new TemplateParam("SecurityProfileId", request.SecurityProfileId),
+                new TemplateParam("InstanceId", request.InstanceId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            UpdateSecurityProfileError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update User Security Profiles
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -185,6 +324,32 @@ public sealed class SecurityProfiles
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/users/{InstanceId}/{UserId}/security-profiles"),
+            [new TemplateParam("UserId", request.UserId), new TemplateParam("InstanceId", request.InstanceId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            UpdateUserSecurityProfilesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update User Security Profiles
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="UpdateUserSecurityProfilesError"/> instance.</returns>
+    /// <remarks>
+    /// Assigns the specified security profiles to the specified user.
+    /// </remarks>
+    public Task<ApiResult<string, UpdateUserSecurityProfilesError>> UpdateUserSecurityProfilesAsResult(UpdateUserSecurityProfilesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/users/{InstanceId}/{UserId}/security-profiles"),
             [new TemplateParam("UserId", request.UserId), new TemplateParam("InstanceId", request.InstanceId)],
             [],

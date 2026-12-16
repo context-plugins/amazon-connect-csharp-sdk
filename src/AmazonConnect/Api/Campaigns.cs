@@ -59,6 +59,32 @@ public sealed class Campaigns
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateCampaignResponse"/> of <see cref="CreateCampaignError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a campaign for the specified Amazon Connect account. This API is idempotent.
+    /// </remarks>
+    public Task<ApiResult<CreateCampaignResponse, CreateCampaignError>> CreateCampaignAsResult(CreateCampaignRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonConnectServiceCampaignsApi("/campaigns"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateCampaignResponse>(),
+            CreateCampaignError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create Campaign
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CreateCampaignResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateCampaign1Error"/> when the server returns an error response.</exception>
     /// <remarks>
@@ -68,6 +94,32 @@ public sealed class Campaigns
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonConnectServiceCampaignsApi("/v2/campaigns"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateCampaignResponse>(),
+            CreateCampaign1Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create Campaign
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateCampaignResponse"/> of <see cref="CreateCampaign1Error"/> instance.</returns>
+    /// <remarks>
+    /// Creates a campaign for the specified Amazon Connect account. This API is idempotent.
+    /// </remarks>
+    public Task<ApiResult<CreateCampaignResponse, CreateCampaign1Error>> CreateCampaign1AsResult(CreateCampaign1Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonConnectServiceCampaignsApi("/v2/campaigns"),
             [],
             [],
@@ -113,6 +165,32 @@ public sealed class Campaigns
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="DeleteCampaignError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a campaign from the specified Amazon Connect account.
+    /// </remarks>
+    public Task<ApiResult<string, DeleteCampaignError>> DeleteCampaignAsResult(DeleteCampaignRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonConnectServiceCampaignsApi("/campaigns/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<string>(),
+            DeleteCampaignError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Campaign
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteCampaign1Error"/> when the server returns an error response.</exception>
     /// <remarks>
@@ -122,6 +200,32 @@ public sealed class Campaigns
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonConnectServiceCampaignsApi("/v2/campaigns/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<string>(),
+            DeleteCampaign1Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Campaign
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="DeleteCampaign1Error"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a campaign from the specified Amazon Connect account.
+    /// </remarks>
+    public Task<ApiResult<string, DeleteCampaign1Error>> DeleteCampaign1AsResult(DeleteCampaign1Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonConnectServiceCampaignsApi("/v2/campaigns/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -167,6 +271,32 @@ public sealed class Campaigns
     /// <param name="request">The operation's inputs</param>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeCampaignResponse"/> of <see cref="DescribeCampaignError"/> instance.</returns>
+    /// <remarks>
+    /// Describes the specific campaign.
+    /// </remarks>
+    public Task<ApiResult<DescribeCampaignResponse, DescribeCampaignError>> DescribeCampaignAsResult(DescribeCampaignRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.DefaultAmazonConnectServiceCampaignsApi("/campaigns/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeCampaignResponse>(),
+            DescribeCampaignError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Campaign
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ConnectCampaignsDescribeCampaignResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DescribeCampaign1Error"/> when the server returns an error response.</exception>
     /// <remarks>
@@ -176,6 +306,32 @@ public sealed class Campaigns
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.DefaultAmazonConnectServiceCampaignsApi("/v2/campaigns/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ConnectCampaignsDescribeCampaignResponse>(),
+            DescribeCampaign1Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Campaign
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ConnectCampaignsDescribeCampaignResponse"/> of <see cref="DescribeCampaign1Error"/> instance.</returns>
+    /// <remarks>
+    /// Describes the specific campaign.
+    /// </remarks>
+    public Task<ApiResult<ConnectCampaignsDescribeCampaignResponse, DescribeCampaign1Error>> DescribeCampaign1AsResult(DescribeCampaign1Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.DefaultAmazonConnectServiceCampaignsApi("/v2/campaigns/{id}"),
             [new TemplateParam("id", request.Id)],
             [],

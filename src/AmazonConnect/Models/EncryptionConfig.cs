@@ -9,8 +9,9 @@ public record EncryptionConfig
     /// <summary>
     /// The type of encryption.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("EncryptionType")]
-    public string EncryptionType { get; } = "KMS";
+    public string EncryptionType { get; private init; } = "KMS";
 
     /// <summary>
     /// The full ARN of the encryption key. Be sure to provide the full ARN of the encryption key, not just the ID. Connect Customer supports only KMS keys with the default key spec of SYMMETRIC_DEFAULT .

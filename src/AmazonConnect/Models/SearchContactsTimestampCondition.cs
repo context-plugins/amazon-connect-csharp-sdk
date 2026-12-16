@@ -20,8 +20,9 @@ public record SearchContactsTimestampCondition
     /// <summary>
     /// Condition of the timestamp on the contact.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("ConditionType")]
-    public string ConditionType { get; } = "NOT_EXISTS";
+    public string ConditionType { get; private init; } = "NOT_EXISTS";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

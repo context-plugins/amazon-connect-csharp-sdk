@@ -13,6 +13,7 @@ Accessor: `client.CalculatedAttributes` · Source: `src/AmazonConnect/Api/Calcul
 - **Signature**: `CreateCalculatedAttributeDefinition(CreateCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `CalculatedAttributeName`
 - **Returns**: `CreateCalculatedAttributeDefinitionResponse`
+- **Result**: `Task<ApiResult<CreateCalculatedAttributeDefinitionResponse, CreateCalculatedAttributeDefinitionError>> CreateCalculatedAttributeDefinitionAsResult(CreateCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCalculatedAttributeDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.CalculatedAttributes` · Source: `src/AmazonConnect/Api/Calcul
 - **Signature**: `DeleteCalculatedAttributeDefinition(DeleteCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `CalculatedAttributeName`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteCalculatedAttributeDefinitionError>> DeleteCalculatedAttributeDefinitionAsResult(DeleteCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCalculatedAttributeDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.CalculatedAttributes` · Source: `src/AmazonConnect/Api/Calcul
 - **Signature**: `GetCalculatedAttributeDefinition(GetCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `CalculatedAttributeName`
 - **Returns**: `GetCalculatedAttributeDefinitionResponse`
+- **Result**: `Task<ApiResult<GetCalculatedAttributeDefinitionResponse, GetCalculatedAttributeDefinitionError>> GetCalculatedAttributeDefinitionAsResult(GetCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCalculatedAttributeDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +79,7 @@ Accessor: `client.CalculatedAttributes` · Source: `src/AmazonConnect/Api/Calcul
 - **Signature**: `GetCalculatedAttributeForProfile(GetCalculatedAttributeForProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `ProfileId`, `CalculatedAttributeName`
 - **Returns**: `GetCalculatedAttributeForProfileResponse`
+- **Result**: `Task<ApiResult<GetCalculatedAttributeForProfileResponse, GetCalculatedAttributeForProfileError>> GetCalculatedAttributeForProfileAsResult(GetCalculatedAttributeForProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCalculatedAttributeForProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -98,6 +102,7 @@ Accessor: `client.CalculatedAttributes` · Source: `src/AmazonConnect/Api/Calcul
   - required: `DomainName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `ListCalculatedAttributeDefinitionsResponse`
+- **Result**: `Task<ApiResult<ListCalculatedAttributeDefinitionsResponse, ListCalculatedAttributeDefinitionsError>> ListCalculatedAttributeDefinitionsAsResult(ListCalculatedAttributeDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCalculatedAttributeDefinitionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -120,6 +125,7 @@ Accessor: `client.CalculatedAttributes` · Source: `src/AmazonConnect/Api/Calcul
   - required: `DomainName`, `ProfileId`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `ListCalculatedAttributesForProfileResponse`
+- **Result**: `Task<ApiResult<ListCalculatedAttributesForProfileResponse, ListCalculatedAttributesForProfileError>> ListCalculatedAttributesForProfileAsResult(ListCalculatedAttributesForProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCalculatedAttributesForProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -141,6 +147,7 @@ Accessor: `client.CalculatedAttributes` · Source: `src/AmazonConnect/Api/Calcul
 - **Signature**: `UpdateCalculatedAttributeDefinition(UpdateCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `CalculatedAttributeName`
 - **Returns**: `UpdateCalculatedAttributeDefinitionResponse`
+- **Result**: `Task<ApiResult<UpdateCalculatedAttributeDefinitionResponse, UpdateCalculatedAttributeDefinitionError>> UpdateCalculatedAttributeDefinitionAsResult(UpdateCalculatedAttributeDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCalculatedAttributeDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

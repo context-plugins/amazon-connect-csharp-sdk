@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `ActivateEvaluationForm(ActivateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `EvaluationFormId`
 - **Returns**: `ActivateEvaluationFormResponse`
+- **Result**: `Task<ApiResult<ActivateEvaluationFormResponse, ActivateEvaluationFormError>> ActivateEvaluationFormAsResult(ActivateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ActivateEvaluationFormError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateApprovedOrigin(AssociateApprovedOriginRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateApprovedOriginError>> AssociateApprovedOriginAsResult(AssociateApprovedOriginRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateApprovedOriginError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateBot(AssociateBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateBotError>> AssociateBotAsResult(AssociateBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateBotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateContactWithUser(AssociateContactWithUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AssociateContactWithUserError>> AssociateContactWithUserAsResult(AssociateContactWithUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateContactWithUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +99,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateDefaultVocabulary(AssociateDefaultVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `LanguageCode`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AssociateDefaultVocabularyError>> AssociateDefaultVocabularyAsResult(AssociateDefaultVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateDefaultVocabularyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -116,6 +121,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateEmailAddressAlias(AssociateEmailAddressAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EmailAddressId`, `InstanceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AssociateEmailAddressAliasError>> AssociateEmailAddressAliasAsResult(AssociateEmailAddressAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateEmailAddressAliasError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -137,6 +143,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateHoursOfOperations(AssociateHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `HoursOfOperationId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateHoursOfOperationsError>> AssociateHoursOfOperationsAsResult(AssociateHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateHoursOfOperationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConditionalOperationFailedException([NotNullWhen(true)] out ConditionalOperationFailedException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -158,6 +165,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateLambdaFunction(AssociateLambdaFunctionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateLambdaFunctionError>> AssociateLambdaFunctionAsResult(AssociateLambdaFunctionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateLambdaFunctionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -179,6 +187,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateLexBot(AssociateLexBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateLexBotError>> AssociateLexBotAsResult(AssociateLexBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateLexBotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -200,6 +209,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateQueueEmailAddresses(AssociateQueueEmailAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateQueueEmailAddressesError>> AssociateQueueEmailAddressesAsResult(AssociateQueueEmailAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateQueueEmailAddressesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -220,6 +230,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateQueueQuickConnects(AssociateQueueQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateQueueQuickConnectsError>> AssociateQueueQuickConnectsAsResult(AssociateQueueQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateQueueQuickConnectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -239,6 +250,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateRoutingProfileQueues(AssociateRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `RoutingProfileId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateRoutingProfileQueuesError>> AssociateRoutingProfileQueuesAsResult(AssociateRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateRoutingProfileQueuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -258,6 +270,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateSecurityKey(AssociateSecurityKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `AssociateSecurityKeyResponse`
+- **Result**: `Task<ApiResult<AssociateSecurityKeyResponse, AssociateSecurityKeyError>> AssociateSecurityKeyAsResult(AssociateSecurityKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateSecurityKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -280,6 +293,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateSecurityProfiles(AssociateSecurityProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateSecurityProfilesError>> AssociateSecurityProfilesAsResult(AssociateSecurityProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateSecurityProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConditionalOperationFailedException([NotNullWhen(true)] out ConditionalOperationFailedException? value)` [409] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -300,6 +314,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateUserProficiencies(AssociateUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `UserId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateUserProficienciesError>> AssociateUserProficienciesAsResult(AssociateUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateUserProficienciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -319,6 +334,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `AssociateWorkspace(AssociateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `WorkspaceId`
 - **Returns**: `AssociateWorkspaceResponse`
+- **Result**: `Task<ApiResult<AssociateWorkspaceResponse, AssociateWorkspaceError>> AssociateWorkspaceAsResult(AssociateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetDuplicateResourceException([NotNullWhen(true)] out DuplicateResourceException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -341,6 +357,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchCreateRelatedItem(BatchCreateRelatedItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchCreateRelatedItemResponse`
+- **Result**: `Task<ApiResult<BatchCreateRelatedItemResponse, BatchCreateRelatedItemError>> BatchCreateRelatedItemAsResult(BatchCreateRelatedItemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchCreateRelatedItemError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesServiceQuotaExceededException([NotNullWhen(true)] out CasesServiceQuotaExceededException? value)` [402] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesConflictException([NotNullWhen(true)] out CasesConflictException? value)` [409] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -365,6 +382,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `BatchGetCalculatedAttributeForProfile(BatchGetCalculatedAttributeForProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CalculatedAttributeName`, `DomainName`
 - **Returns**: `BatchGetCalculatedAttributeForProfileResponse`
+- **Result**: `Task<ApiResult<BatchGetCalculatedAttributeForProfileResponse, BatchGetCalculatedAttributeForProfileApiError>> BatchGetCalculatedAttributeForProfileAsResult(BatchGetCalculatedAttributeForProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetCalculatedAttributeForProfileApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -387,6 +405,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `BatchGetCaseRule(BatchGetCaseRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`
 - **Returns**: `BatchGetCaseRuleResponse`
+- **Result**: `Task<ApiResult<BatchGetCaseRuleResponse, BatchGetCaseRuleError>> BatchGetCaseRuleAsResult(BatchGetCaseRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetCaseRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -409,6 +428,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `BatchGetField(BatchGetFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`
 - **Returns**: `BatchGetFieldResponse`
+- **Result**: `Task<ApiResult<BatchGetFieldResponse, BatchGetFieldError>> BatchGetFieldAsResult(BatchGetFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetFieldError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -430,6 +450,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `BatchGetFlowAssociation(BatchGetFlowAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `BatchGetFlowAssociationResponse`
+- **Result**: `Task<ApiResult<BatchGetFlowAssociationResponse, BatchGetFlowAssociationError>> BatchGetFlowAssociationAsResult(BatchGetFlowAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetFlowAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -452,6 +473,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `BatchGetProfile(BatchGetProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `BatchGetProfileResponse`
+- **Result**: `Task<ApiResult<BatchGetProfileResponse, BatchGetProfileApiError>> BatchGetProfileAsResult(BatchGetProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetProfileApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -474,6 +496,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `BatchPutFieldOptions(BatchPutFieldOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`, `FieldId`
 - **Returns**: `BatchPutFieldOptionsResponse`
+- **Result**: `Task<ApiResult<BatchPutFieldOptionsResponse, BatchPutFieldOptionsError>> BatchPutFieldOptionsAsResult(BatchPutFieldOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchPutFieldOptionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesServiceQuotaExceededException([NotNullWhen(true)] out CasesServiceQuotaExceededException? value)` [402] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -496,6 +519,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchUpdateCase(BatchUpdateCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchUpdateCaseResponse`
+- **Result**: `Task<ApiResult<BatchUpdateCaseResponse, BatchUpdateCaseError>> BatchUpdateCaseAsResult(BatchUpdateCaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchUpdateCaseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesConflictException([NotNullWhen(true)] out CasesConflictException? value)` [409] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -519,6 +543,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `AssociatedResourceArn`
 - **Query params (wire ← C#)**: `associatedResourceArn` ← `AssociatedResourceArn`
 - **Returns**: `CreateAttachedFileResponse`
+- **Result**: `Task<ApiResult<CreateAttachedFileResponse, CreateAttachedFileError>> CreateAttachedFileAsResult(CreateAttachedFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAttachedFileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -541,6 +566,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `CreateAuthCode(CreateAuthCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateAuthCodeResponse`
+- **Result**: `Task<ApiResult<CreateAuthCodeResponse, CreateAuthCodeError>> CreateAuthCodeAsResult(CreateAuthCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAuthCodeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -562,6 +588,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `CreatePushNotificationRegistration(CreatePushNotificationRegistrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreatePushNotificationRegistrationResponse`
+- **Result**: `Task<ApiResult<CreatePushNotificationRegistrationResponse, CreatePushNotificationRegistrationError>> CreatePushNotificationRegistrationAsResult(CreatePushNotificationRegistrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePushNotificationRegistrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -585,6 +612,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `CreateSegmentEstimate(CreateSegmentEstimateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `CreateSegmentEstimateResponse`
+- **Result**: `Task<ApiResult<CreateSegmentEstimateResponse, CreateSegmentEstimateError>> CreateSegmentEstimateAsResult(CreateSegmentEstimateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSegmentEstimateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -607,6 +635,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `CreateSegmentSnapshot(CreateSegmentSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `SegmentDefinitionName`
 - **Returns**: `CreateSegmentSnapshotResponse`
+- **Result**: `Task<ApiResult<CreateSegmentSnapshotResponse, CreateSegmentSnapshotError>> CreateSegmentSnapshotAsResult(CreateSegmentSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSegmentSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -628,6 +657,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `CreateVocabulary(CreateVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `CreateVocabularyResponse`
+- **Result**: `Task<ApiResult<CreateVocabularyResponse, CreateVocabularyError>> CreateVocabularyAsResult(CreateVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateVocabularyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -651,6 +681,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DeactivateEvaluationForm(DeactivateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `EvaluationFormId`
 - **Returns**: `DeactivateEvaluationFormResponse`
+- **Result**: `Task<ApiResult<DeactivateEvaluationFormResponse, DeactivateEvaluationFormError>> DeactivateEvaluationFormAsResult(DeactivateEvaluationFormRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeactivateEvaluationFormError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -674,6 +705,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `Id`, `ChannelSubtype`
 - **Query params (wire ← C#)**: `channelSubtype` ← `ChannelSubtype`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteCampaignChannelSubtypeConfigError>> DeleteCampaignChannelSubtypeConfigAsResult(DeleteCampaignChannelSubtypeConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCampaignChannelSubtypeConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -695,6 +727,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `Id`, `Config`
 - **Query params (wire ← C#)**: `config` ← `Config`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteCampaignCommunicationTimeError>> DeleteCampaignCommunicationTimeAsResult(DeleteCampaignCommunicationTimeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCampaignCommunicationTimeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -715,6 +748,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DeleteCampaignEntryLimits(DeleteCampaignEntryLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteCampaignEntryLimitsError>> DeleteCampaignEntryLimitsAsResult(DeleteCampaignEntryLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCampaignEntryLimitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -735,6 +769,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `RegistrationId`, `ContactId`
 - **Query params (wire ← C#)**: `contactId` ← `ContactId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeletePushNotificationRegistrationError>> DeletePushNotificationRegistrationAsResult(DeletePushNotificationRegistrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePushNotificationRegistrationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -754,6 +789,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DeleteSession(DeleteSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `SessionId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteSessionError>> DeleteSessionAsResult(DeleteSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -773,6 +809,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DeleteVocabulary(DeleteVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `VocabularyId`
 - **Returns**: `DeleteVocabularyResponse`
+- **Result**: `Task<ApiResult<DeleteVocabularyResponse, DeleteVocabularyError>> DeleteVocabularyAsResult(DeleteVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteVocabularyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseExceptionAmazonConnectServiceOperationsApi([NotNullWhen(true)] out ResourceInUseExceptionAmazonConnectServiceOperationsApi? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -794,6 +831,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DescribeAuthenticationProfile(DescribeAuthenticationProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AuthenticationProfileId`, `InstanceId`
 - **Returns**: `DescribeAuthenticationProfileResponse`
+- **Result**: `Task<ApiResult<DescribeAuthenticationProfileResponse, DescribeAuthenticationProfileError>> DescribeAuthenticationProfileAsResult(DescribeAuthenticationProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAuthenticationProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -813,6 +851,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DescribeUserHierarchyStructure(DescribeUserHierarchyStructureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `DescribeUserHierarchyStructureResponse`
+- **Result**: `Task<ApiResult<DescribeUserHierarchyStructureResponse, DescribeUserHierarchyStructureError>> DescribeUserHierarchyStructureAsResult(DescribeUserHierarchyStructureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeUserHierarchyStructureError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -832,6 +871,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DescribeVocabulary(DescribeVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `VocabularyId`
 - **Returns**: `DescribeVocabularyResponse`
+- **Result**: `Task<ApiResult<DescribeVocabularyResponse, DescribeVocabularyError>> DescribeVocabularyAsResult(DescribeVocabularyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeVocabularyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -853,6 +893,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DetectProfileObjectType(DetectProfileObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DetectProfileObjectTypeResponse`
+- **Result**: `Task<ApiResult<DetectProfileObjectTypeResponse, DetectProfileObjectTypeError>> DetectProfileObjectTypeAsResult(DetectProfileObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DetectProfileObjectTypeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -875,6 +916,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `Origin`
 - **Query params (wire ← C#)**: `origin` ← `Origin`, `clientToken` ← `ClientToken`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateApprovedOriginError>> DisassociateApprovedOriginAsResult(DisassociateApprovedOriginRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateApprovedOriginError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -893,6 +935,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DisassociateBot(DisassociateBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateBotError>> DisassociateBotAsResult(DisassociateBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateBotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -912,6 +955,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DisassociateEmailAddressAlias(DisassociateEmailAddressAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EmailAddressId`, `InstanceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateEmailAddressAliasError>> DisassociateEmailAddressAliasAsResult(DisassociateEmailAddressAliasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateEmailAddressAliasError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -933,6 +977,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DisassociateHoursOfOperations(DisassociateHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `HoursOfOperationId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateHoursOfOperationsError>> DisassociateHoursOfOperationsAsResult(DisassociateHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateHoursOfOperationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConditionalOperationFailedException([NotNullWhen(true)] out ConditionalOperationFailedException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -954,6 +999,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `FunctionArn`
 - **Query params (wire ← C#)**: `functionArn` ← `FunctionArn`, `clientToken` ← `ClientToken`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateLambdaFunctionError>> DisassociateLambdaFunctionAsResult(DisassociateLambdaFunctionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateLambdaFunctionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -973,6 +1019,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `BotName`, `LexRegion`
 - **Query params (wire ← C#)**: `botName` ← `BotName`, `lexRegion` ← `LexRegion`, `clientToken` ← `ClientToken`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateLexBotError>> DisassociateLexBotAsResult(DisassociateLexBotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateLexBotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -991,6 +1038,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DisassociateQueueEmailAddresses(DisassociateQueueEmailAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateQueueEmailAddressesError>> DisassociateQueueEmailAddressesAsResult(DisassociateQueueEmailAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateQueueEmailAddressesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1011,6 +1059,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DisassociateQueueQuickConnects(DisassociateQueueQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateQueueQuickConnectsError>> DisassociateQueueQuickConnectsAsResult(DisassociateQueueQuickConnectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateQueueQuickConnectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1030,6 +1079,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DisassociateRoutingProfileQueues(DisassociateRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `RoutingProfileId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateRoutingProfileQueuesError>> DisassociateRoutingProfileQueuesAsResult(DisassociateRoutingProfileQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateRoutingProfileQueuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1050,6 +1100,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `AssociationId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateSecurityKeyError>> DisassociateSecurityKeyAsResult(DisassociateSecurityKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateSecurityKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1068,6 +1119,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DisassociateSecurityProfiles(DisassociateSecurityProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateSecurityProfilesError>> DisassociateSecurityProfilesAsResult(DisassociateSecurityProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateSecurityProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConditionalOperationFailedException([NotNullWhen(true)] out ConditionalOperationFailedException? value)` [409] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1088,6 +1140,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DisassociateUserProficiencies(DisassociateUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `UserId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateUserProficienciesError>> DisassociateUserProficienciesAsResult(DisassociateUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateUserProficienciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1107,6 +1160,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `DisassociateWorkspace(DisassociateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `WorkspaceId`
 - **Returns**: `DisassociateWorkspaceResponse`
+- **Result**: `Task<ApiResult<DisassociateWorkspaceResponse, DisassociateWorkspaceError>> DisassociateWorkspaceAsResult(DisassociateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateWorkspaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1129,6 +1183,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `EvaluateSession(EvaluateSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, EvaluateSessionError>> EvaluateSessionAsResult(EvaluateSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EvaluateSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1145,6 +1200,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetCampaignState(GetCampaignStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GetCampaignStateResponse`
+- **Result**: `Task<ApiResult<GetCampaignStateResponse, GetCampaignStateError>> GetCampaignStateAsResult(GetCampaignStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCampaignStateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1166,6 +1222,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetCampaignState1(GetCampaignState1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GetCampaignStateResponse`
+- **Result**: `Task<ApiResult<GetCampaignStateResponse, GetCampaignState1Error>> GetCampaignState1AsResult(GetCampaignState1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCampaignState1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1186,6 +1243,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetCampaignStateBatch(GetCampaignStateBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetCampaignStateBatchResponse`
+- **Result**: `Task<ApiResult<GetCampaignStateBatchResponse, GetCampaignStateBatchError>> GetCampaignStateBatchAsResult(GetCampaignStateBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCampaignStateBatchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1206,6 +1264,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetCampaignStateBatch1(GetCampaignStateBatch1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetCampaignStateBatchResponse`
+- **Result**: `Task<ApiResult<GetCampaignStateBatchResponse, GetCampaignStateBatch1Error>> GetCampaignStateBatch1AsResult(GetCampaignStateBatch1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCampaignStateBatch1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1227,6 +1286,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetCaseAuditEvents(GetCaseAuditEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CaseId`, `DomainId`
 - **Returns**: `GetCaseAuditEventsResponse`
+- **Result**: `Task<ApiResult<GetCaseAuditEventsResponse, GetCaseAuditEventsError>> GetCaseAuditEventsAsResult(GetCaseAuditEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCaseAuditEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1249,6 +1309,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetCaseEventConfiguration(GetCaseEventConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`
 - **Returns**: `GetCaseEventConfigurationResponse`
+- **Result**: `Task<ApiResult<GetCaseEventConfigurationResponse, GetCaseEventConfigurationError>> GetCaseEventConfigurationAsResult(GetCaseEventConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCaseEventConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1269,6 +1330,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetCrossRegionRouting(GetCrossRegionRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `GetCrossRegionRoutingResponse`
+- **Result**: `Task<ApiResult<GetCrossRegionRoutingResponse, GetCrossRegionRoutingError>> GetCrossRegionRoutingAsResult(GetCrossRegionRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCrossRegionRoutingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1290,6 +1352,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `HoursOfOperationId`, `FromDate`, `ToDate`
 - **Query params (wire ← C#)**: `fromDate` ← `FromDate`, `toDate` ← `ToDate`
 - **Returns**: `GetEffectiveHoursOfOperationsResponse`
+- **Result**: `Task<ApiResult<GetEffectiveHoursOfOperationsResponse, GetEffectiveHoursOfOperationsError>> GetEffectiveHoursOfOperationsAsResult(GetEffectiveHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEffectiveHoursOfOperationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1310,6 +1373,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `EvaluationFormId`
 - **Query params (wire ← C#)**: `version` ← `Version`
 - **Returns**: `GetEvaluationFormValidationResponse`
+- **Result**: `Task<ApiResult<GetEvaluationFormValidationResponse, GetEvaluationFormValidationError>> GetEvaluationFormValidationAsResult(GetEvaluationFormValidationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEvaluationFormValidationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1331,6 +1395,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `DomainName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `GetMatchesResponse`
+- **Result**: `Task<ApiResult<GetMatchesResponse, GetMatchesError>> GetMatchesAsResult(GetMatchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMatchesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1352,6 +1417,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetMergeCasesStatus(GetMergeCasesStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`, `CaseId`
 - **Returns**: `GetMergeCasesStatusResponse`
+- **Result**: `Task<ApiResult<GetMergeCasesStatusResponse, GetMergeCasesStatusError>> GetMergeCasesStatusAsResult(GetMergeCasesStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMergeCasesStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1373,6 +1439,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetObjectTypeAttributeStatistics(GetObjectTypeAttributeStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `ObjectTypeName`, `AttributeName`
 - **Returns**: `GetObjectTypeAttributeStatisticsResponse`
+- **Result**: `Task<ApiResult<GetObjectTypeAttributeStatisticsResponse, GetObjectTypeAttributeStatisticsError>> GetObjectTypeAttributeStatisticsAsResult(GetObjectTypeAttributeStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetObjectTypeAttributeStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1394,6 +1461,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetProfileHistoryRecord(GetProfileHistoryRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `ProfileId`, `Id`
 - **Returns**: `GetProfileHistoryRecordResponse`
+- **Result**: `Task<ApiResult<GetProfileHistoryRecordResponse, GetProfileHistoryRecordError>> GetProfileHistoryRecordAsResult(GetProfileHistoryRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetProfileHistoryRecordError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1415,6 +1483,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetProfileRecommendations(GetProfileRecommendationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `ProfileId`
 - **Returns**: `GetProfileRecommendationsResponse`
+- **Result**: `Task<ApiResult<GetProfileRecommendationsResponse, GetProfileRecommendationsError>> GetProfileRecommendationsAsResult(GetProfileRecommendationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetProfileRecommendationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1436,6 +1505,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetPromptFile(GetPromptFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `PromptId`
 - **Returns**: `GetPromptFileResponse`
+- **Result**: `Task<ApiResult<GetPromptFileResponse, GetPromptFileError>> GetPromptFileAsResult(GetPromptFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPromptFileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1456,6 +1526,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetSegmentEstimate(GetSegmentEstimateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `EstimateId`
 - **Returns**: `GetSegmentEstimateResponse`
+- **Result**: `Task<ApiResult<GetSegmentEstimateResponse, GetSegmentEstimateError>> GetSegmentEstimateAsResult(GetSegmentEstimateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSegmentEstimateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1477,6 +1548,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetSegmentMembership(GetSegmentMembershipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `SegmentDefinitionName`
 - **Returns**: `GetSegmentMembershipResponse`
+- **Result**: `Task<ApiResult<GetSegmentMembershipResponse, GetSegmentMembershipError>> GetSegmentMembershipAsResult(GetSegmentMembershipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSegmentMembershipError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1499,6 +1571,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetSegmentSnapshot(GetSegmentSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `SegmentDefinitionName`, `SnapshotId`
 - **Returns**: `GetSegmentSnapshotResponse`
+- **Result**: `Task<ApiResult<GetSegmentSnapshotResponse, GetSegmentSnapshotError>> GetSegmentSnapshotAsResult(GetSegmentSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSegmentSnapshotError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1521,6 +1594,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `DomainName`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `GetSimilarProfilesResponse`
+- **Result**: `Task<ApiResult<GetSimilarProfilesResponse, GetSimilarProfilesError>> GetSimilarProfilesAsResult(GetSimilarProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSimilarProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1542,6 +1616,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetTestCaseExecutionSummary(GetTestCaseExecutionSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `TestCaseId`, `TestCaseExecutionId`
 - **Returns**: `GetTestCaseExecutionSummaryResponse`
+- **Result**: `Task<ApiResult<GetTestCaseExecutionSummaryResponse, GetTestCaseExecutionSummaryError>> GetTestCaseExecutionSummaryAsResult(GetTestCaseExecutionSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTestCaseExecutionSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1562,6 +1637,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetTrafficDistribution(GetTrafficDistributionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `GetTrafficDistributionResponse`
+- **Result**: `Task<ApiResult<GetTrafficDistributionResponse, GetTrafficDistributionError>> GetTrafficDistributionAsResult(GetTrafficDistributionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTrafficDistributionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1583,6 +1659,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `GetUploadJobPath(GetUploadJobPathRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `JobId`
 - **Returns**: `GetUploadJobPathResponse`
+- **Result**: `Task<ApiResult<GetUploadJobPathResponse, GetUploadJobPathError>> GetUploadJobPathAsResult(GetUploadJobPathRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUploadJobPathError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1605,6 +1682,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `DomainName`, `WorkflowId`
 - **Query params (wire ← C#)**: `next-token` ← `NextToken`, `max-results` ← `MaxResults`
 - **Returns**: `GetWorkflowStepsResponse`
+- **Result**: `Task<ApiResult<GetWorkflowStepsResponse, GetWorkflowStepsError>> GetWorkflowStepsAsResult(GetWorkflowStepsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWorkflowStepsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1626,6 +1704,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListAnalyticsDataLakeDataSetsResponse`
+- **Result**: `Task<ApiResult<ListAnalyticsDataLakeDataSetsResponse, ListAnalyticsDataLakeDataSetsError>> ListAnalyticsDataLakeDataSetsAsResult(ListAnalyticsDataLakeDataSetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAnalyticsDataLakeDataSetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1646,6 +1725,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListApprovedOriginsResponse`
+- **Result**: `Task<ApiResult<ListApprovedOriginsResponse, ListApprovedOriginsError>> ListApprovedOriginsAsResult(ListApprovedOriginsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListApprovedOriginsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1666,6 +1746,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListAuthenticationProfilesResponse`
+- **Result**: `Task<ApiResult<ListAuthenticationProfilesResponse, ListAuthenticationProfilesError>> ListAuthenticationProfilesAsResult(ListAuthenticationProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAuthenticationProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1686,6 +1767,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `LexVersion`
 - **Query params (wire ← C#)**: `lexVersion` ← `LexVersion`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListBotsResponse`
+- **Result**: `Task<ApiResult<ListBotsResponse, ListBotsError>> ListBotsAsResult(ListBotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1706,6 +1788,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListCampaigns(ListCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListCampaignsResponse`
+- **Result**: `Task<ApiResult<ListCampaignsResponse, ListCampaignsError>> ListCampaignsAsResult(ListCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCampaignsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1725,6 +1808,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListCampaigns1(ListCampaigns1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListCampaignsResponse`
+- **Result**: `Task<ApiResult<ListCampaignsResponse, ListCampaigns1Error>> ListCampaigns1AsResult(ListCampaigns1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCampaigns1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1746,6 +1830,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `DomainId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListCaseRulesResponse`
+- **Result**: `Task<ApiResult<ListCaseRulesResponse, ListCaseRulesError>> ListCaseRulesAsResult(ListCaseRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCaseRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1767,6 +1852,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `ListCasesForContact(ListCasesForContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`
 - **Returns**: `ListCasesForContactResponse`
+- **Result**: `Task<ApiResult<ListCasesForContactResponse, ListCasesForContactError>> ListCasesForContactAsResult(ListCasesForContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCasesForContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1789,6 +1875,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `HoursOfOperationId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListChildHoursOfOperationsResponse`
+- **Result**: `Task<ApiResult<ListChildHoursOfOperationsResponse, ListChildHoursOfOperationsError>> ListChildHoursOfOperationsAsResult(ListChildHoursOfOperationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListChildHoursOfOperationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1809,6 +1896,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `ContactFlowId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListContactFlowAliasesResponse`
+- **Result**: `Task<ApiResult<ListContactFlowAliasesResponse, ListContactFlowAliasesError>> ListContactFlowAliasesAsResult(ListContactFlowAliasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListContactFlowAliasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1830,6 +1918,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `ContactFlowModuleId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListContactFlowModuleAliasesResponse`
+- **Result**: `Task<ApiResult<ListContactFlowModuleAliasesResponse, ListContactFlowModuleAliasesError>> ListContactFlowModuleAliasesAsResult(ListContactFlowModuleAliasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListContactFlowModuleAliasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1851,6 +1940,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `state` ← `State`
 - **Returns**: `ListContactFlowModulesResponse`
+- **Result**: `Task<ApiResult<ListContactFlowModulesResponse, ListContactFlowModulesError>> ListContactFlowModulesAsResult(ListContactFlowModulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListContactFlowModulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1872,6 +1962,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `ListDefaultVocabularies(ListDefaultVocabulariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `ListDefaultVocabulariesResponse`
+- **Result**: `Task<ApiResult<ListDefaultVocabulariesResponse, ListDefaultVocabulariesError>> ListDefaultVocabulariesAsResult(ListDefaultVocabulariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDefaultVocabulariesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1892,6 +1983,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `ListEntitySecurityProfiles(ListEntitySecurityProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `ListEntitySecurityProfilesResponse`
+- **Result**: `Task<ApiResult<ListEntitySecurityProfilesResponse, ListEntitySecurityProfilesError>> ListEntitySecurityProfilesAsResult(ListEntitySecurityProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEntitySecurityProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1913,6 +2005,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `ContactInteractionType`
 - **Query params (wire ← C#)**: `contactInteractionType` ← `ContactInteractionType`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListEvaluationFormAiVersionsResponse`
+- **Result**: `Task<ApiResult<ListEvaluationFormAiVersionsResponse, ListEvaluationFormAiVersionsError>> ListEvaluationFormAiVersionsAsResult(ListEvaluationFormAiVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEvaluationFormAiVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1935,6 +2028,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `DomainId`, `FieldId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `values` ← `Values`
 - **Returns**: `ListFieldOptionsResponse`
+- **Result**: `Task<ApiResult<ListFieldOptionsResponse, ListFieldOptionsError>> ListFieldOptionsAsResult(ListFieldOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFieldOptionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1957,6 +2051,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `DomainId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListFieldsResponse`
+- **Result**: `Task<ApiResult<ListFieldsResponse, ListFieldsError>> ListFieldsAsResult(ListFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFieldsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1978,6 +2073,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `ResourceType` ← `ResourceType`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListFlowAssociationsResponse`
+- **Result**: `Task<ApiResult<ListFlowAssociationsResponse, ListFlowAssociationsError>> ListFlowAssociationsAsResult(ListFlowAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFlowAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2000,6 +2096,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `ResourceType`
 - **Query params (wire ← C#)**: `resourceType` ← `ResourceType`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListInstanceStorageConfigsResponse`
+- **Result**: `Task<ApiResult<ListInstanceStorageConfigsResponse, ListInstanceStorageConfigsError>> ListInstanceStorageConfigsAsResult(ListInstanceStorageConfigsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInstanceStorageConfigsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2021,6 +2118,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListLambdaFunctionsResponse`
+- **Result**: `Task<ApiResult<ListLambdaFunctionsResponse, ListLambdaFunctionsError>> ListLambdaFunctionsAsResult(ListLambdaFunctionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLambdaFunctionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2042,6 +2140,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `DomainId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListLayoutsResponse`
+- **Result**: `Task<ApiResult<ListLayoutsResponse, ListLayoutsError>> ListLayoutsAsResult(ListLayoutsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLayoutsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2063,6 +2162,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListLexBotsResponse`
+- **Result**: `Task<ApiResult<ListLexBotsResponse, ListLexBotsError>> ListLexBotsAsResult(ListLexBotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLexBotsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2083,6 +2183,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `phoneNumberTypes` ← `PhoneNumberTypes`, `phoneNumberCountryCodes` ← `PhoneNumberCountryCodes`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListPhoneNumbersResponse`
+- **Result**: `Task<ApiResult<ListPhoneNumbersResponse, ListPhoneNumbersError>> ListPhoneNumbersAsResult(ListPhoneNumbersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPhoneNumbersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2105,6 +2206,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListPromptsResponse`
+- **Result**: `Task<ApiResult<ListPromptsResponse, ListPromptsError>> ListPromptsAsResult(ListPromptsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPromptsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2125,6 +2227,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `queueTypes` ← `QueueTypes`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListQueuesResponse`
+- **Result**: `Task<ApiResult<ListQueuesResponse, ListQueuesError>> ListQueuesAsResult(ListQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListQueuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2145,6 +2248,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListRealtimeContactAnalysisSegments(ListRealtimeContactAnalysisSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListRealtimeContactAnalysisSegmentsResponse`
+- **Result**: `Task<ApiResult<ListRealtimeContactAnalysisSegmentsResponse, ListRealtimeContactAnalysisSegmentsError>> ListRealtimeContactAnalysisSegmentsAsResult(ListRealtimeContactAnalysisSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRealtimeContactAnalysisSegmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetContactLensInvalidRequestException([NotNullWhen(true)] out ContactLensInvalidRequestException? value)` [400] · `TryGetContactLensAccessDeniedException([NotNullWhen(true)] out ContactLensAccessDeniedException? value)` [403] · `TryGetContactLensResourceNotFoundException([NotNullWhen(true)] out ContactLensResourceNotFoundException? value)` [404] · `TryGetContactLensThrottlingException([NotNullWhen(true)] out ContactLensThrottlingException? value)` [429] · `TryGetContactLensInternalServiceException([NotNullWhen(true)] out ContactLensInternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2167,6 +2271,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `ListRecommenderRecipes(ListRecommenderRecipesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `max-results` ← `MaxResults`, `next-token` ← `NextToken`
 - **Returns**: `ListRecommenderRecipesResponse`
+- **Result**: `Task<ApiResult<ListRecommenderRecipesResponse, ListRecommenderRecipesError>> ListRecommenderRecipesAsResult(ListRecommenderRecipesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRecommenderRecipesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2187,6 +2292,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `ResourceType`
 - **Query params (wire ← C#)**: `resourceType` ← `ResourceType`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListReplicationFindingsResponse`
+- **Result**: `Task<ApiResult<ListReplicationFindingsResponse, ListReplicationFindingsError>> ListReplicationFindingsAsResult(ListReplicationFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReplicationFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2208,6 +2314,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `RoutingProfileId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListRoutingProfileManualAssignmentQueuesResponse`
+- **Result**: `Task<ApiResult<ListRoutingProfileManualAssignmentQueuesResponse, ListRoutingProfileManualAssignmentQueuesError>> ListRoutingProfileManualAssignmentQueuesAsResult(ListRoutingProfileManualAssignmentQueuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRoutingProfileManualAssignmentQueuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2228,6 +2335,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListRoutingProfilesResponse`
+- **Result**: `Task<ApiResult<ListRoutingProfilesResponse, ListRoutingProfilesError>> ListRoutingProfilesAsResult(ListRoutingProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRoutingProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2248,6 +2356,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListSecurityKeysResponse`
+- **Result**: `Task<ApiResult<ListSecurityKeysResponse, ListSecurityKeysError>> ListSecurityKeysAsResult(ListSecurityKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSecurityKeysError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2268,6 +2377,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `SecurityProfileId`, `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListSecurityProfileAiAgentsResponse`
+- **Result**: `Task<ApiResult<ListSecurityProfileAiAgentsResponse, ListSecurityProfileAiAgentsError>> ListSecurityProfileAiAgentsAsResult(ListSecurityProfileAiAgentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSecurityProfileAiAgentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2288,6 +2398,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `SecurityProfileId`, `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListSecurityProfileApplicationsResponse`
+- **Result**: `Task<ApiResult<ListSecurityProfileApplicationsResponse, ListSecurityProfileApplicationsError>> ListSecurityProfileApplicationsAsResult(ListSecurityProfileApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSecurityProfileApplicationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2308,6 +2419,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `SecurityProfileId`, `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListSecurityProfileFlowModulesResponse`
+- **Result**: `Task<ApiResult<ListSecurityProfileFlowModulesResponse, ListSecurityProfileFlowModulesError>> ListSecurityProfileFlowModulesAsResult(ListSecurityProfileFlowModulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSecurityProfileFlowModulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2328,6 +2440,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `SecurityProfileId`, `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListSecurityProfilePermissionsResponse`
+- **Result**: `Task<ApiResult<ListSecurityProfilePermissionsResponse, ListSecurityProfilePermissionsError>> ListSecurityProfilePermissionsAsResult(ListSecurityProfilePermissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSecurityProfilePermissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2348,6 +2461,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListSecurityProfilesResponse`
+- **Result**: `Task<ApiResult<ListSecurityProfilesResponse, ListSecurityProfilesError>> ListSecurityProfilesAsResult(ListSecurityProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSecurityProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2369,6 +2483,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `DomainName`, `SegmentDefinitionName`
 - **Query params (wire ← C#)**: `max-results` ← `MaxResults`, `next-token` ← `NextToken`
 - **Returns**: `ListSegmentSubscriptionEventsResponse`
+- **Result**: `Task<ApiResult<ListSegmentSubscriptionEventsResponse, ListSegmentSubscriptionEventsError>> ListSegmentSubscriptionEventsAsResult(ListSegmentSubscriptionEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSegmentSubscriptionEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2391,6 +2506,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `DomainId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `status` ← `Status`
 - **Returns**: `ListTemplatesResponse`
+- **Result**: `Task<ApiResult<ListTemplatesResponse, ListTemplatesError>> ListTemplatesAsResult(ListTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTemplatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2412,6 +2528,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `TestCaseId`, `TestCaseExecutionId`
 - **Query params (wire ← C#)**: `status` ← `Status`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListTestCaseExecutionRecordsResponse`
+- **Result**: `Task<ApiResult<ListTestCaseExecutionRecordsResponse, ListTestCaseExecutionRecordsError>> ListTestCaseExecutionRecordsAsResult(ListTestCaseExecutionRecordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTestCaseExecutionRecordsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2434,6 +2551,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `testCaseId` ← `TestCaseId`, `testCaseName` ← `TestCaseName`, `startTime` ← `StartTime`, `endTime` ← `EndTime`, `status` ← `Status`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListTestCaseExecutionsResponse`
+- **Result**: `Task<ApiResult<ListTestCaseExecutionsResponse, ListTestCaseExecutionsError>> ListTestCaseExecutionsAsResult(ListTestCaseExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTestCaseExecutionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2456,6 +2574,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListTestCasesResponse`
+- **Result**: `Task<ApiResult<ListTestCasesResponse, ListTestCasesError>> ListTestCasesAsResult(ListTestCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTestCasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2476,6 +2595,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `ListTrafficDistributionGroups(ListTrafficDistributionGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `instanceId` ← `InstanceId`
 - **Returns**: `ListTrafficDistributionGroupsResponse`
+- **Result**: `Task<ApiResult<ListTrafficDistributionGroupsResponse, ListTrafficDistributionGroupsError>> ListTrafficDistributionGroupsAsResult(ListTrafficDistributionGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTrafficDistributionGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2496,6 +2616,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListUserHierarchyGroupsResponse`
+- **Result**: `Task<ApiResult<ListUserHierarchyGroupsResponse, ListUserHierarchyGroupsError>> ListUserHierarchyGroupsAsResult(ListUserHierarchyGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListUserHierarchyGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2516,6 +2637,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`, `UserId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListUserProficienciesResponse`
+- **Result**: `Task<ApiResult<ListUserProficienciesResponse, ListUserProficienciesError>> ListUserProficienciesAsResult(ListUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListUserProficienciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2536,6 +2658,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
   - required: `InstanceId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListUsersResponse`
+- **Result**: `Task<ApiResult<ListUsersResponse, ListUsersError>> ListUsersAsResult(ListUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListUsersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2556,6 +2679,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `OptOutSpeaker(OptOutSpeakerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, OptOutSpeakerError>> OptOutSpeakerAsResult(OptOutSpeakerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<OptOutSpeakerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 402, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2572,6 +2696,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `PauseCampaign(PauseCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, PauseCampaignError>> PauseCampaignAsResult(PauseCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PauseCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2593,6 +2718,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `PauseCampaign1(PauseCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, PauseCampaign1Error>> PauseCampaign1AsResult(PauseCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PauseCampaign1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2614,6 +2740,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `PutCaseEventConfiguration(PutCaseEventConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, PutCaseEventConfigurationError>> PutCaseEventConfigurationAsResult(PutCaseEventConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutCaseEventConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesConflictException([NotNullWhen(true)] out CasesConflictException? value)` [409] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2636,6 +2763,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `PutDialRequestBatch(PutDialRequestBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `PutDialRequestBatchResponse`
+- **Result**: `Task<ApiResult<PutDialRequestBatchResponse, PutDialRequestBatchError>> PutDialRequestBatchAsResult(PutDialRequestBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutDialRequestBatchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2659,6 +2787,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `PutOutboundRequestBatch(PutOutboundRequestBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `PutOutboundRequestBatchResponse`
+- **Result**: `Task<ApiResult<PutOutboundRequestBatchResponse, PutOutboundRequestBatchError>> PutOutboundRequestBatchAsResult(PutOutboundRequestBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutOutboundRequestBatchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2682,6 +2811,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `PutProfileOutboundRequestBatch(PutProfileOutboundRequestBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `PutProfileOutboundRequestBatchResponse`
+- **Result**: `Task<ApiResult<PutProfileOutboundRequestBatchResponse, PutProfileOutboundRequestBatchError>> PutProfileOutboundRequestBatchAsResult(PutProfileOutboundRequestBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutProfileOutboundRequestBatchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2704,6 +2834,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `ReplicateInstance(ReplicateInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `ReplicateInstanceResponse`
+- **Result**: `Task<ApiResult<ReplicateInstanceResponse, ReplicateInstanceError>> ReplicateInstanceAsResult(ReplicateInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReplicateInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2728,6 +2859,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `ResumeCampaign(ResumeCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, ResumeCampaignError>> ResumeCampaignAsResult(ResumeCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResumeCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2749,6 +2881,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `ResumeCampaign1(ResumeCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, ResumeCampaign1Error>> ResumeCampaign1AsResult(ResumeCampaign1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResumeCampaign1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2768,6 +2901,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchAgentStatuses(SearchAgentStatusesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchAgentStatusesResponse`
+- **Result**: `Task<ApiResult<SearchAgentStatusesResponse, SearchAgentStatusesError>> SearchAgentStatusesAsResult(SearchAgentStatusesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchAgentStatusesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2789,6 +2923,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `SearchAllRelatedItems(SearchAllRelatedItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`
 - **Returns**: `SearchAllRelatedItemsResponse`
+- **Result**: `Task<ApiResult<SearchAllRelatedItemsResponse, SearchAllRelatedItemsError>> SearchAllRelatedItemsAsResult(SearchAllRelatedItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchAllRelatedItemsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2811,6 +2946,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `SearchCases(SearchCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`
 - **Returns**: `SearchCasesResponse`
+- **Result**: `Task<ApiResult<SearchCasesResponse, SearchCasesError>> SearchCasesAsResult(SearchCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchCasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2831,6 +2967,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchContactEvaluations(SearchContactEvaluationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchContactEvaluationsResponse`
+- **Result**: `Task<ApiResult<SearchContactEvaluationsResponse, SearchContactEvaluationsError>> SearchContactEvaluationsAsResult(SearchContactEvaluationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchContactEvaluationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2850,6 +2987,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchContactFlowModules(SearchContactFlowModulesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchContactFlowModulesResponse`
+- **Result**: `Task<ApiResult<SearchContactFlowModulesResponse, SearchContactFlowModulesError>> SearchContactFlowModulesAsResult(SearchContactFlowModulesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchContactFlowModulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2869,6 +3007,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchContactFlows(SearchContactFlowsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchContactFlowsResponse`
+- **Result**: `Task<ApiResult<SearchContactFlowsResponse, SearchContactFlowsError>> SearchContactFlowsAsResult(SearchContactFlowsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchContactFlowsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2888,6 +3027,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchDataTables(SearchDataTablesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchDataTablesResponse`
+- **Result**: `Task<ApiResult<SearchDataTablesResponse, SearchDataTablesError>> SearchDataTablesAsResult(SearchDataTablesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchDataTablesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2907,6 +3047,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchEmailAddresses(SearchEmailAddressesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchEmailAddressesResponse`
+- **Result**: `Task<ApiResult<SearchEmailAddressesResponse, SearchEmailAddressesError>> SearchEmailAddressesAsResult(SearchEmailAddressesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchEmailAddressesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2927,6 +3068,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchEvaluationForms(SearchEvaluationFormsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchEvaluationFormsResponse`
+- **Result**: `Task<ApiResult<SearchEvaluationFormsResponse, SearchEvaluationFormsError>> SearchEvaluationFormsAsResult(SearchEvaluationFormsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchEvaluationFormsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2946,6 +3088,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchHoursOfOperationOverrides(SearchHoursOfOperationOverridesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchHoursOfOperationOverridesResponse`
+- **Result**: `Task<ApiResult<SearchHoursOfOperationOverridesResponse, SearchHoursOfOperationOverridesError>> SearchHoursOfOperationOverridesAsResult(SearchHoursOfOperationOverridesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchHoursOfOperationOverridesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2965,6 +3108,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchHoursOfOperations(SearchHoursOfOperationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchHoursOfOperationsResponse`
+- **Result**: `Task<ApiResult<SearchHoursOfOperationsResponse, SearchHoursOfOperationsError>> SearchHoursOfOperationsAsResult(SearchHoursOfOperationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchHoursOfOperationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -2984,6 +3128,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchMetrics(SearchMetricsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchMetricsResponse`
+- **Result**: `Task<ApiResult<SearchMetricsResponse, SearchMetricsError>> SearchMetricsAsResult(SearchMetricsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchMetricsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3004,6 +3149,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchNotifications(SearchNotificationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchNotificationsResponse`
+- **Result**: `Task<ApiResult<SearchNotificationsResponse, SearchNotificationsError>> SearchNotificationsAsResult(SearchNotificationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchNotificationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3024,6 +3170,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchPredefinedAttributes(SearchPredefinedAttributesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchPredefinedAttributesResponse`
+- **Result**: `Task<ApiResult<SearchPredefinedAttributesResponse, SearchPredefinedAttributesError>> SearchPredefinedAttributesAsResult(SearchPredefinedAttributesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchPredefinedAttributesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3043,6 +3190,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchPrompts(SearchPromptsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchPromptsResponse`
+- **Result**: `Task<ApiResult<SearchPromptsResponse, SearchPromptsError>> SearchPromptsAsResult(SearchPromptsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchPromptsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3062,6 +3210,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchQueues(SearchQueuesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchQueuesResponse`
+- **Result**: `Task<ApiResult<SearchQueuesResponse, SearchQueuesError>> SearchQueuesAsResult(SearchQueuesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchQueuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3081,6 +3230,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchQuickConnects(SearchQuickConnectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchQuickConnectsResponse`
+- **Result**: `Task<ApiResult<SearchQuickConnectsResponse, SearchQuickConnectsError>> SearchQuickConnectsAsResult(SearchQuickConnectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchQuickConnectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3102,6 +3252,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `SearchRecommendations(SearchRecommendationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `SearchRecommendationsResponse`
+- **Result**: `Task<ApiResult<SearchRecommendationsResponse, SearchRecommendationsError>> SearchRecommendationsAsResult(SearchRecommendationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchRecommendationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetProfileResourceNotFoundException([NotNullWhen(true)] out ProfileResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetProfileInternalServerException([NotNullWhen(true)] out ProfileInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3124,6 +3275,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `SearchRelatedItems(SearchRelatedItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`, `CaseId`
 - **Returns**: `SearchRelatedItemsResponse`
+- **Result**: `Task<ApiResult<SearchRelatedItemsResponse, SearchRelatedItemsError>> SearchRelatedItemsAsResult(SearchRelatedItemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchRelatedItemsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3144,6 +3296,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchResourceTags(SearchResourceTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchResourceTagsResponse`
+- **Result**: `Task<ApiResult<SearchResourceTagsResponse, SearchResourceTagsError>> SearchResourceTagsAsResult(SearchResourceTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchResourceTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3163,6 +3316,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchRoutingProfiles(SearchRoutingProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchRoutingProfilesResponse`
+- **Result**: `Task<ApiResult<SearchRoutingProfilesResponse, SearchRoutingProfilesError>> SearchRoutingProfilesAsResult(SearchRoutingProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchRoutingProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3182,6 +3336,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchRules(SearchRulesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchRulesResponse`
+- **Result**: `Task<ApiResult<SearchRulesResponse, SearchRulesError>> SearchRulesAsResult(SearchRulesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3202,6 +3357,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchSecurityProfiles(SearchSecurityProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchSecurityProfilesResponse`
+- **Result**: `Task<ApiResult<SearchSecurityProfilesResponse, SearchSecurityProfilesError>> SearchSecurityProfilesAsResult(SearchSecurityProfilesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchSecurityProfilesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3221,6 +3377,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchTestCases(SearchTestCasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchTestCasesResponse`
+- **Result**: `Task<ApiResult<SearchTestCasesResponse, SearchTestCasesError>> SearchTestCasesAsResult(SearchTestCasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchTestCasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3241,6 +3398,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchUserHierarchyGroups(SearchUserHierarchyGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchUserHierarchyGroupsResponse`
+- **Result**: `Task<ApiResult<SearchUserHierarchyGroupsResponse, SearchUserHierarchyGroupsError>> SearchUserHierarchyGroupsAsResult(SearchUserHierarchyGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchUserHierarchyGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3260,6 +3418,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchUsers(SearchUsersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchUsersResponse`
+- **Result**: `Task<ApiResult<SearchUsersResponse, SearchUsersError>> SearchUsersAsResult(SearchUsersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchUsersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3279,6 +3438,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchViews(SearchViewsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchViewsResponse`
+- **Result**: `Task<ApiResult<SearchViewsResponse, SearchViewsError>> SearchViewsAsResult(SearchViewsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchViewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3300,6 +3460,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `SearchVocabularies(SearchVocabulariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `SearchVocabulariesResponse`
+- **Result**: `Task<ApiResult<SearchVocabulariesResponse, SearchVocabulariesError>> SearchVocabulariesAsResult(SearchVocabulariesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchVocabulariesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3319,6 +3480,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchWorkspaceAssociations(SearchWorkspaceAssociationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchWorkspaceAssociationsResponse`
+- **Result**: `Task<ApiResult<SearchWorkspaceAssociationsResponse, SearchWorkspaceAssociationsError>> SearchWorkspaceAssociationsAsResult(SearchWorkspaceAssociationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchWorkspaceAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3339,6 +3501,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SearchWorkspaces(SearchWorkspacesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SearchWorkspacesResponse`
+- **Result**: `Task<ApiResult<SearchWorkspacesResponse, SearchWorkspacesError>> SearchWorkspacesAsResult(SearchWorkspacesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchWorkspacesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3359,6 +3522,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `SendChatIntegrationEvent(SendChatIntegrationEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SendChatIntegrationEventResponse`
+- **Result**: `Task<ApiResult<SendChatIntegrationEventResponse, SendChatIntegrationEventError>> SendChatIntegrationEventAsResult(SendChatIntegrationEventRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendChatIntegrationEventError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3380,6 +3544,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `SendOutboundEmail(SendOutboundEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, SendOutboundEmailError>> SendOutboundEmailAsResult(SendOutboundEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendOutboundEmailError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetIdempotencyException([NotNullWhen(true)] out IdempotencyException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3402,6 +3567,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `SendOutboundWebNotification(SendOutboundWebNotificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, SendOutboundWebNotificationError>> SendOutboundWebNotificationAsResult(SendOutboundWebNotificationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendOutboundWebNotificationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3422,6 +3588,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `StartEvaluationFormValidation(StartEvaluationFormValidationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `EvaluationFormId`
 - **Returns**: `StartEvaluationFormValidationResponse`
+- **Result**: `Task<ApiResult<StartEvaluationFormValidationResponse, StartEvaluationFormValidationError>> StartEvaluationFormValidationAsResult(StartEvaluationFormValidationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartEvaluationFormValidationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3445,6 +3612,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `StartMergeCases(StartMergeCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainId`, `CaseId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StartMergeCasesError>> StartMergeCasesAsResult(StartMergeCasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMergeCasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetCasesServiceQuotaExceededException([NotNullWhen(true)] out CasesServiceQuotaExceededException? value)` [402] · `TryGetCasesAccessDeniedException([NotNullWhen(true)] out CasesAccessDeniedException? value)` [403] · `TryGetCasesResourceNotFoundException([NotNullWhen(true)] out CasesResourceNotFoundException? value)` [404] · `TryGetCasesConflictException([NotNullWhen(true)] out CasesConflictException? value)` [409] · `TryGetCasesThrottlingException([NotNullWhen(true)] out CasesThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3467,6 +3635,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `StartTestCaseExecution(StartTestCaseExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `TestCaseId`
 - **Returns**: `StartTestCaseExecutionResponse`
+- **Result**: `Task<ApiResult<StartTestCaseExecutionResponse, StartTestCaseExecutionError>> StartTestCaseExecutionAsResult(StartTestCaseExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartTestCaseExecutionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3489,6 +3658,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `StopTestCaseExecution(StopTestCaseExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `TestCaseExecutionId`, `TestCaseId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, StopTestCaseExecutionError>> StopTestCaseExecutionAsResult(StopTestCaseExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopTestCaseExecutionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3509,6 +3679,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `SubmitContactEvaluation(SubmitContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `EvaluationId`
 - **Returns**: `SubmitContactEvaluationResponse`
+- **Result**: `Task<ApiResult<SubmitContactEvaluationResponse, SubmitContactEvaluationError>> SubmitContactEvaluationAsResult(SubmitContactEvaluationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SubmitContactEvaluationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3530,6 +3701,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateAuthenticationProfile(UpdateAuthenticationProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AuthenticationProfileId`, `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateAuthenticationProfileError>> UpdateAuthenticationProfileAsResult(UpdateAuthenticationProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAuthenticationProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3550,6 +3722,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateCampaignChannelSubtypeConfig(UpdateCampaignChannelSubtypeConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateCampaignChannelSubtypeConfigError>> UpdateCampaignChannelSubtypeConfigAsResult(UpdateCampaignChannelSubtypeConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignChannelSubtypeConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3571,6 +3744,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateCampaignCommunicationTime(UpdateCampaignCommunicationTimeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateCampaignCommunicationTimeError>> UpdateCampaignCommunicationTimeAsResult(UpdateCampaignCommunicationTimeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignCommunicationTimeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3592,6 +3766,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateCampaignDialerConfig(UpdateCampaignDialerConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateCampaignDialerConfigError>> UpdateCampaignDialerConfigAsResult(UpdateCampaignDialerConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignDialerConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3613,6 +3788,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateCampaignEntryLimits(UpdateCampaignEntryLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateCampaignEntryLimitsError>> UpdateCampaignEntryLimitsAsResult(UpdateCampaignEntryLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignEntryLimitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3634,6 +3810,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateCampaignFlowAssociation(UpdateCampaignFlowAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateCampaignFlowAssociationError>> UpdateCampaignFlowAssociationAsResult(UpdateCampaignFlowAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignFlowAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3655,6 +3832,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateCampaignOutboundCallConfig(UpdateCampaignOutboundCallConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateCampaignOutboundCallConfigError>> UpdateCampaignOutboundCallConfigAsResult(UpdateCampaignOutboundCallConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignOutboundCallConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsThrottlingException([NotNullWhen(true)] out ConnectCampaignsThrottlingException? value)` [429] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3677,6 +3855,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateCampaignSchedule(UpdateCampaignScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateCampaignScheduleError>> UpdateCampaignScheduleAsResult(UpdateCampaignScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignScheduleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3698,6 +3877,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateCampaignSource(UpdateCampaignSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateCampaignSourceError>> UpdateCampaignSourceAsResult(UpdateCampaignSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignSourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConnectCampaignsValidationException([NotNullWhen(true)] out ConnectCampaignsValidationException? value)` [400] · `TryGetConnectCampaignsAccessDeniedException([NotNullWhen(true)] out ConnectCampaignsAccessDeniedException? value)` [403] · `TryGetConnectCampaignsResourceNotFoundException([NotNullWhen(true)] out ConnectCampaignsResourceNotFoundException? value)` [404] · `TryGetConnectCampaignsConflictException([NotNullWhen(true)] out ConnectCampaignsConflictException? value)` [409] · `TryGetConnectCampaignsInternalServerException([NotNullWhen(true)] out ConnectCampaignsInternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3718,6 +3898,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateContactRoutingData(UpdateContactRoutingDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateContactRoutingDataError>> UpdateContactRoutingDataAsResult(UpdateContactRoutingDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContactRoutingDataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidActiveRegionException([NotNullWhen(true)] out InvalidActiveRegionException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3739,6 +3920,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateCrossRegionRouting(UpdateCrossRegionRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateCrossRegionRoutingError>> UpdateCrossRegionRoutingAsResult(UpdateCrossRegionRoutingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCrossRegionRoutingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3760,6 +3942,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateOutboundEmailContactMessage(UpdateOutboundEmailContactMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `ContactId`
 - **Returns**: `UpdateOutboundEmailContactMessageResponse`
+- **Result**: `Task<ApiResult<UpdateOutboundEmailContactMessageResponse, UpdateOutboundEmailContactMessageError>> UpdateOutboundEmailContactMessageAsResult(UpdateOutboundEmailContactMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateOutboundEmailContactMessageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3782,6 +3965,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateQueueMaxContacts(UpdateQueueMaxContactsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateQueueMaxContactsError>> UpdateQueueMaxContactsAsResult(UpdateQueueMaxContactsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateQueueMaxContactsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3801,6 +3985,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateQueueOutboundCallerConfig(UpdateQueueOutboundCallerConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateQueueOutboundCallerConfigError>> UpdateQueueOutboundCallerConfigAsResult(UpdateQueueOutboundCallerConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateQueueOutboundCallerConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3820,6 +4005,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateQueueOutboundEmailConfig(UpdateQueueOutboundEmailConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateQueueOutboundEmailConfigError>> UpdateQueueOutboundEmailConfigAsResult(UpdateQueueOutboundEmailConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateQueueOutboundEmailConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConditionalOperationFailedException([NotNullWhen(true)] out ConditionalOperationFailedException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3841,6 +4027,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateQueueStatus(UpdateQueueStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `QueueId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateQueueStatusError>> UpdateQueueStatusAsResult(UpdateQueueStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateQueueStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3860,6 +4047,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateRoutingProfileAgentAvailabilityTimer(UpdateRoutingProfileAgentAvailabilityTimerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `RoutingProfileId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateRoutingProfileAgentAvailabilityTimerError>> UpdateRoutingProfileAgentAvailabilityTimerAsResult(UpdateRoutingProfileAgentAvailabilityTimerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRoutingProfileAgentAvailabilityTimerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3879,6 +4067,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateRoutingProfileConcurrency(UpdateRoutingProfileConcurrencyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `RoutingProfileId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateRoutingProfileConcurrencyError>> UpdateRoutingProfileConcurrencyAsResult(UpdateRoutingProfileConcurrencyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRoutingProfileConcurrencyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3898,6 +4087,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateRoutingProfileDefaultOutboundQueue(UpdateRoutingProfileDefaultOutboundQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `RoutingProfileId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateRoutingProfileDefaultOutboundQueueError>> UpdateRoutingProfileDefaultOutboundQueueAsResult(UpdateRoutingProfileDefaultOutboundQueueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRoutingProfileDefaultOutboundQueueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3917,6 +4107,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateTrafficDistribution(UpdateTrafficDistributionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateTrafficDistributionError>> UpdateTrafficDistributionAsResult(UpdateTrafficDistributionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTrafficDistributionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceConflictException([NotNullWhen(true)] out ResourceConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3938,6 +4129,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateUserHierarchy(UpdateUserHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateUserHierarchyError>> UpdateUserHierarchyAsResult(UpdateUserHierarchyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateUserHierarchyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3957,6 +4149,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateUserHierarchyStructure(UpdateUserHierarchyStructureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateUserHierarchyStructureError>> UpdateUserHierarchyStructureAsResult(UpdateUserHierarchyStructureRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateUserHierarchyStructureError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetResourceInUseExceptionAmazonConnectServiceOperationsApi([NotNullWhen(true)] out ResourceInUseExceptionAmazonConnectServiceOperationsApi? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3977,6 +4170,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateUserPhoneConfig(UpdateUserPhoneConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `UserId`, `InstanceId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateUserPhoneConfigError>> UpdateUserPhoneConfigAsResult(UpdateUserPhoneConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateUserPhoneConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -3996,6 +4190,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateUserProficiencies(UpdateUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `UserId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateUserProficienciesError>> UpdateUserProficienciesAsResult(UpdateUserProficienciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateUserProficienciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -4015,6 +4210,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateWorkspaceTheme(UpdateWorkspaceThemeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `WorkspaceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateWorkspaceThemeError>> UpdateWorkspaceThemeAsResult(UpdateWorkspaceThemeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWorkspaceThemeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -4035,6 +4231,7 @@ Accessor: `client.Operations` · Source: `src/AmazonConnect/Api/Operations.cs` �
 - **Signature**: `UpdateWorkspaceVisibility(UpdateWorkspaceVisibilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `InstanceId`, `WorkspaceId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateWorkspaceVisibilityError>> UpdateWorkspaceVisibilityAsResult(UpdateWorkspaceVisibilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWorkspaceVisibilityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServiceException([NotNullWhen(true)] out InternalServiceException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

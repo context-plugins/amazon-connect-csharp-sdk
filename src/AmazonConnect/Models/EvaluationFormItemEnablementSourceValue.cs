@@ -8,8 +8,9 @@ public record EvaluationFormItemEnablementSourceValue
     /// <summary>
     /// A type of source item value.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Type")]
-    public string Type { get; } = "OPTION_REF_ID";
+    public string Type { get; private init; } = "OPTION_REF_ID";
 
     /// <summary>
     /// A referenceId of the source value.

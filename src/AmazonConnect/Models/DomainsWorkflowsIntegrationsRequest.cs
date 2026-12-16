@@ -11,8 +11,9 @@ public record DomainsWorkflowsIntegrationsRequest
     /// <summary>
     /// The type of workflow. The only supported value is APPFLOW_INTEGRATION.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("WorkflowType")]
-    public string WorkflowType { get; } = "APPFLOW_INTEGRATION";
+    public string WorkflowType { get; private init; } = "APPFLOW_INTEGRATION";
 
     [JsonPropertyName("IntegrationConfig")]
     public required ProfileIntegrationConfig IntegrationConfig
